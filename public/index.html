@@ -100,8 +100,8 @@
   .seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
   .seg button{flex:1;min-width:0;overflow-wrap:break-word;border:0;background:transparent;border-radius:9px;padding:10px 6px;font-weight:700;font-size:14px;min-height:44px;color:var(--muted);line-height:1.3}
   .seg button small{display:block;font-weight:500;font-size:11.5px}
-  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.10)}
-  .seg button[aria-pressed="true"] small{color:var(--accent)}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.10)}
+  .seg button[aria-pressed="true"] small{color:inherit;opacity:.75}
 
   .fee-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .fee-val{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:20px;color:var(--accent);white-space:nowrap}
@@ -292,8 +292,17 @@
   </div>
 
   <div class="grid">
-    <!-- CALCULATOR: one input first, everything else folded away -->
+    <!-- CALCULATOR: product type + amount first, everything else folded away -->
     <section class="card" id="calculator" aria-label="Calculator">
+      <div class="field">
+        <label class="lab" id="catLab" data-i18n="catLab">What are you buying?</label>
+        <div class="seg" id="catSeg" role="group" aria-labelledby="catLab">
+          <button type="button" data-val="std" aria-pressed="true"><span data-i18n="catStd">General goods · 10%</span><small data-i18n="catStdSub">clothes, electronics, cosmetics, alcohol…</small></button>
+          <button type="button" data-val="red" aria-pressed="false"><span data-i18n="catRed">Food &amp; drinks · 8%</span><small data-i18n="catRedSub">food &amp; non-alcoholic drinks</small></button>
+          <button type="button" data-val="mix" aria-pressed="false"><span data-i18n="catMix">Mixed basket</span><small data-i18n="catMixSub">both rates in one receipt</small></button>
+        </div>
+      </div>
+
       <label class="lab" for="amount1" id="amount1Lab">Shopping amount · standard 10% (¥)</label>
       <div class="amount-row">
         <span class="yen" aria-hidden="true">¥</span>
@@ -323,15 +332,6 @@
             <div class="seg" id="priceTypeSeg" role="group">
               <button type="button" data-val="incl" aria-pressed="true"><span data-i18n="incl">Tax included</span><small data-i18n="inclSub">price on the tag / receipt</small></button>
               <button type="button" data-val="excl" aria-pressed="false"><span data-i18n="excl">Tax excluded</span><small data-i18n="exclSub">pre-tax price</small></button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="lab" data-i18n="catLab">What are you buying?</label>
-            <div class="seg" id="catSeg" role="group">
-              <button type="button" data-val="std" aria-pressed="true"><span data-i18n="catStd">Standard · 10%</span><small data-i18n="catStdSub">clothes, electronics, cosmetics, alcohol…</small></button>
-              <button type="button" data-val="red" aria-pressed="false"><span data-i18n="catRed">Reduced · 8%</span><small data-i18n="catRedSub">food &amp; non-alcoholic drinks</small></button>
-              <button type="button" data-val="mix" aria-pressed="false"><span data-i18n="catMix">Mixed basket</span><small data-i18n="catMixSub">both rates in one receipt</small></button>
             </div>
           </div>
 
@@ -548,8 +548,8 @@
       incl:"Tax included", inclSub:"price on the tag / receipt",
       excl:"Tax excluded", exclSub:"pre-tax price",
       catLab:"What are you buying?",
-      catStd:"Standard · 10%", catStdSub:"clothes, electronics, cosmetics, alcohol…",
-      catRed:"Reduced · 8%", catRedSub:"food & non-alcoholic drinks",
+      catStd:"General goods · 10%", catStdSub:"clothes, electronics, cosmetics, alcohol…",
+      catRed:"Food & drinks · 8%", catRedSub:"food & non-alcoholic drinks",
       catMix:"Mixed basket", catMixSub:"both rates in one receipt",
       amountStd:"Shopping amount · standard 10% (¥)",
       amountRed:"Shopping amount · food & drinks 8% (¥)",
@@ -1492,10 +1492,9 @@
     lab.textContent = state.cat==="std" ? t.amountStd : state.cat==="red" ? t.amountRed : t.amountMix1;
     $("amount2Field").hidden = state.cat!=="mix";
     var u = UI[state.lang] || UI.en;
-    var rateTxt = state.cat==="std" ? "10%" : state.cat==="red" ? "8%" : "10% + 8%";
     var feeTxt = picked ? storeName(picked) : u.feeWord+" "+state.fee.toFixed(0)+"%";
     var priceTxt = state.lang==="en" ? (state.priceType==="incl" ? "Tax incl." : "Tax excl.") : (state.priceType==="incl" ? t.incl : t.excl);
-    $("advSummary").textContent = priceTxt+" · "+rateTxt+" · "+feeTxt;
+    $("advSummary").textContent = priceTxt+" · "+feeTxt;
   }
 
   function renderLists(){
