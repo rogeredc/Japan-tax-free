@@ -1151,15 +1151,23 @@
     }
   });
 
-  $("langEn").addEventListener("click", function(){ applyLang("en"); });
-  $("langZh").addEventListener("click", function(){ applyLang("zh"); });
+  $("langEn").addEventListener("click", function(){ try{localStorage.setItem("jtf-lang","en")}catch(e){} applyLang("en"); });
+  $("langZh").addEventListener("click", function(){ try{localStorage.setItem("jtf-lang","zh")}catch(e){} applyLang("zh"); });
 
   var sticky = document.querySelector(".stickybar");
   function onScroll(){ sticky.classList.toggle("show", window.scrollY > 520); }
   window.addEventListener("scroll", onScroll, {passive:true});
   onScroll();
 
-  applyLang("en");
+  var savedLang = null;
+  try{ savedLang = localStorage.getItem("jtf-lang"); }catch(e){}
+  if(savedLang === "en" || savedLang === "zh"){
+    applyLang(savedLang);
+  } else {
+    var navLangs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
+    var prefersZh = navLangs.some(function(l){ return /^zh/i.test(l); });
+    applyLang(prefersZh ? "zh" : "en");
+  }
 })();
 </script>
 </body>
