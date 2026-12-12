@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Japan Tax Refund Calculator 2026 — Japan Tax Free Calculator (New Refund System)</title>
-<meta name="description" content="Free Japan tax refund calculator for the new November 2026 refund system. Enter your shopping amount to see the consumption tax refund, handling fee, net amount back, and how it compares with the old tax-free system. 日本退稅計算機：2026 新制先付後退，輸入購物金額即算實退金額。" />
-<meta name="keywords" content="Japan tax refund calculator, Japan tax free calculator 2026, Japan consumption tax refund, tax free shopping Japan November 2026, 日本退稅計算機, 日本免稅新制" />
+<meta name="description" content="Free Japan tax refund calculator for the November 2026 refund system: refund, handling fee and net amount back, with fees for 45 stores. 日本退稅計算機・日本退税计算器・일본 택스리펀 계산기・消費税還付シミュレーション（2026年新制度）。" />
+<meta name="keywords" content="Japan tax refund calculator, Japan tax free calculator 2026, 日本退稅計算機, 日本免稅新制, 日本退税计算器, 日本免税新政, 일본 택스리펀 계산기, 일본 면세 환급, 消費税還付 計算, 免税還付 手数料" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Serif+KR:wght@600;700;900&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f6f0e2; --surface:#fffdf6; --surface2:#efe5d0;
@@ -52,8 +52,9 @@
     font-family:"Noto Sans TC",sans-serif; transform:rotate(-4deg);
   }
   .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.04em}
-  .lang{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
-  .lang button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;min-height:36px;color:var(--muted)}
+  .topbar{flex-wrap:wrap}
+  .lang{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;max-width:100%}
+  .lang button{border:0;background:transparent;padding:8px 11px;border-radius:999px;font-weight:700;font-size:13.5px;min-height:36px;color:var(--muted);white-space:nowrap}
   .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
   h1{font-size:clamp(30px,5.4vw,50px);line-height:1.08;margin:8px 0 12px;font-weight:800;letter-spacing:-.015em;max-width:16em}
@@ -228,7 +229,7 @@
 
   /* ===== Japanese theme: washi, shu-iro, sumi, seigaiha ===== */
   body{
-    font-family:"Noto Sans TC","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+    font-family:"Noto Sans TC","Noto Sans SC","Noto Sans JP","Noto Sans KR","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
     background-image:
       radial-gradient(rgba(122,92,58,.055) 1px,transparent 1.4px),
       radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.4px),
@@ -242,7 +243,7 @@
       radial-gradient(rgba(0,0,0,.35) 1px,transparent 1.4px);}
   }
   h1,.card h2,section.block>h2,.step h3,summary,.brand .bname{
-    font-family:"Shippori Mincho","Noto Serif TC","Hiragino Mincho ProN",serif;
+    font-family:"Shippori Mincho","Noto Serif TC","Noto Serif SC","Noto Serif KR","Hiragino Mincho ProN",serif;
   }
   h1{font-weight:800;letter-spacing:.01em}
   .brand .bname{font-size:18px;font-weight:800}
@@ -291,7 +292,7 @@
   .slot{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px}
   .slot .tag{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line));border-radius:4px}
   .copybtn{width:100%;margin-top:14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);
-    border-radius:8px;padding:11px;font-weight:700;min-height:46px;font-family:"Noto Sans TC",sans-serif}
+    border-radius:8px;padding:11px;font-weight:700;min-height:46px;font-family:"Noto Sans TC","Noto Sans SC","Noto Sans JP","Noto Sans KR",sans-serif}
   .copybtn:hover{border-color:var(--accent);color:var(--accent)}
 
   /* ===== store fee database ===== */
@@ -328,9 +329,12 @@
   .store-note{color:var(--muted);font-size:12.5px;margin:8px 0 0;line-height:1.6}
   .lang{flex:none}.lang button{white-space:nowrap}
   .brand{min-width:0}.brand small{white-space:nowrap}
+  @media(max-width:640px){
+    .lang{order:2;width:100%}
+    .lang button{flex:1;padding:8px 2px;font-size:13px}
+  }
   @media(max-width:560px){
     .brand .bname{font-size:16px;white-space:nowrap}
-    .lang button{padding:8px 12px}
     .store-tools{grid-template-columns:1fr}
     .fee-badge{min-width:66px;font-size:13px}
     .receipt::before{right:10px;top:10px;font-size:12px}
@@ -346,9 +350,12 @@
       <div class="stamp" aria-hidden="true">税</div>
       <div><span class="bname">Japan Tax Refund</span><small data-i18n="brandSub">Calculator · 2026 new system</small></div>
     </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="langEn" aria-pressed="true">EN</button>
-      <button type="button" id="langZh" aria-pressed="false">繁中</button>
+    <div class="lang" id="langGroup" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+      <button type="button" data-lang="cn" aria-pressed="false">简中</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
     </div>
   </div>
 
@@ -467,6 +474,7 @@
             <option value="SGD">SGD — Singapore dollar</option>
             <option value="KRW">KRW — Korean won</option>
             <option value="CNY">CNY — Chinese yuan</option>
+            <option value="JPY">JPY — Japanese yen</option>
           </select>
           <input id="fxRate" type="text" inputmode="decimal" value="155" aria-label="JPY per unit">
         </div>
@@ -514,11 +522,11 @@
 
   <div class="slot-row">
     <div class="slot">
-      <span class="tag">Ad placeholder</span>
+      <span class="tag" data-i18n="adTag">Ad placeholder</span>
       <p data-i18n="adSlot">Advertisement slot — reserved for AdSense / display ads.</p>
     </div>
     <div class="slot">
-      <span class="tag">Affiliate placeholder</span>
+      <span class="tag" data-i18n="affTag">Affiliate placeholder</span>
       <p data-i18n="affSlot">Travel affiliate slot — eSIM, hotels, airport transfers, attraction tickets.</p>
     </div>
   </div>
@@ -562,7 +570,7 @@
   </section>
 
   <div class="slot" style="margin-top:36px">
-    <span class="tag">Affiliate placeholder</span>
+    <span class="tag" data-i18n="affTag">Affiliate placeholder</span>
     <p data-i18n="affSlot2">Travel affiliate slot — Japan rail passes, hotels near the airport, travel insurance.</p>
   </div>
 
@@ -699,7 +707,17 @@
       footSrc:"Sources",
       foot2:"Japan tax refund calculator · Japan tax free calculator 2026 · 日本退稅計算機 · 日本免稅新制試算",
       stickyBtn:"See breakdown",
-      docTitle:"Japan Tax Refund Calculator 2026 — Japan Tax Free Calculator (New Refund System)"
+      docTitle:"Japan Tax Refund Calculator 2026 — Japan Tax Free Calculator (New Refund System)",
+      adTag:"Ad placeholder", affTag:"Affiliate placeholder",
+      feeUnknown:"Not disclosed", feeZero:"0% no fee", feePerReceipt:" / receipt",
+      feeOfTax:"of tax", feeOfPre:"of pre-tax", feeOfIncl:"of tax-incl.",
+      badgeUnknown:"undisclosed", badgeNoFee:"no fee", badgeFlat:"flat / receipt",
+      badgeTax:"of tax", badgePre:"of pre-tax", badgeIncl:"of tax-incl.",
+      couponLabel:"Coupon: ", srcOfficial:"official", srcReported:"reported · reference",
+      copyTitle:"Japan tax refund estimate (2026 system)", fxRef:" (reference rate — edit to match your card)",
+      ariaLang:"Language", ariaSort:"Sort stores", ariaStoreCat:"Store category",
+      ariaCurrency:"Currency", ariaFxRate:"JPY per unit", ariaStores:"Stores",
+      curNames:{USD:"US dollar",TWD:"Taiwan dollar",EUR:"Euro",GBP:"British pound",AUD:"Australian dollar",HKD:"Hong Kong dollar",SGD:"Singapore dollar",KRW:"Korean won",CNY:"Chinese yuan",JPY:"Japanese yen"}
     },
     zh: {
       brandSub:"計算機 · 2026 退稅新制",
@@ -807,12 +825,379 @@
       footSrc:"資料來源",
       foot2:"Japan tax refund calculator · Japan tax free calculator 2026 · 日本退稅計算機 · 日本免稅新制試算",
       stickyBtn:"看明細",
-      docTitle:"日本退稅計算機 2026 — Japan Tax Refund Calculator（先付後退新制）"
+      docTitle:"日本退稅計算機 2026 — Japan Tax Refund Calculator（先付後退新制）",
+      adTag:"廣告版位", affTag:"聯盟版位",
+      feeUnknown:"未公布", feeZero:"0% 免手續費", feePerReceipt:"／筆",
+      feeOfTax:"退稅額", feeOfPre:"未稅價", feeOfIncl:"含稅價",
+      badgeUnknown:"未公布", badgeNoFee:"免手續費", badgeFlat:"每筆定額",
+      badgeTax:"退稅額", badgePre:"未稅價", badgeIncl:"含稅價",
+      couponLabel:"優惠：", srcOfficial:"官方公布", srcReported:"公開整理・僅供參考",
+      copyTitle:"日本退稅試算（2026 新制）", fxRef:"（參考匯率，可修改）",
+      ariaLang:"語言", ariaSort:"店家排序", ariaStoreCat:"店家分類",
+      ariaCurrency:"幣別", ariaFxRate:"每單位外幣兌日圓", ariaStores:"店家列表",
+      curNames:{USD:"美元",TWD:"新台幣",EUR:"歐元",GBP:"英鎊",AUD:"澳幣",HKD:"港幣",SGD:"新加坡幣",KRW:"韓元",CNY:"人民幣",JPY:"日圓"}
+    },
+    cn: {
+      brandSub:"计算器 · 2026 退税新政",
+      h1:'日本退税计算器：<span class="hl">2026 先付后退新政</span>实际退多少？',
+      lede:"2026 年 11 月 1 日起，日本免税购物不再在结账时直接扣税：先付含税全额，离境时经海关确认商品出境后，再由商家或退税机构退回消费税，并扣除各店自定的手续费。输入购物金额，立刻算出实际能拿回多少。",
+      fact1:'门槛：同店同日未税 <b>¥5,000</b>',
+      fact2:'税率：一般商品 <b>10%</b> · 食品饮料 <b>8%</b>',
+      fact3:'购物后 <b>90 天</b>内完成海关确认',
+      fact4:'手续费：退税额的 <b>0–25%</b>，各店自定',
+      calcTitle:"计算你的退税",
+      calcSub:"即时计算。金额以「同一家店、同一天」为单位，因为 ¥5,000 门槛就是这样认定的。",
+      priceTypeLab:"你输入的价格是…",
+      incl:"含税价", inclSub:"标价／收据上的金额",
+      excl:"未税价", exclSub:"税拔价格",
+      catLab:"买的是什么？",
+      catStd:"一般商品 · 10%", catStdSub:"服饰、家电、化妆品、酒类…",
+      catRed:"食品饮料 · 8%", catRedSub:"食品与不含酒精饮料",
+      catMix:"混合购物", catMixSub:"同一张收据两种税率",
+      amountStd:"购物金额 · 一般商品 10%（¥）",
+      amountRed:"购物金额 · 食品饮料 8%（¥）",
+      amountMix1:"一般商品部分 · 10%（¥）",
+      amount2Lab:"食品饮料部分 · 8%（¥）",
+      mixedNote:"新政取消一般品／消耗品分类，两种税率合并计算 ¥5,000 门槛。",
+      feeLab:'手续费 <span class="hint">（占退税额比例）</span>',
+      fee0:"唐吉诃德 — 商家免收",
+      fee10:"常见水平／机场现金",
+      fee23:"高岛屋百货",
+      storeLab:"选择商家 — 手续费自动带入",
+      storeHint:"（45 家店 · 2026/12 核实）",
+      storeSearchPh:"搜索商家，如：高岛屋／唐吉诃德／Bic…",
+      sortRec:"推荐排序", sortLow:"手续费低到高",
+      catAll:"全部", catDept:"百货商场", catElec:"电器店", catDrug:"药妆店",
+      catDiscount:"折扣・生活杂货", catMall:"商场／奥特莱斯", catDuty:"免税店",
+      storeNote:"手续费按各店真实计费基准计算——退税额％、未税价％、含税价％或每笔定额——所以 10% 与 8% 税率都算得准。机场领现金与信用卡／汇率费用另计。优惠券常变动，以结账当下商家说明为准。",
+      storeNone:"尚未选店 — 使用下方手动手续费。选一家店，就会套用它真实的计费基准。",
+      storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — 拖动下方滑杆可改手动调整。";},
+      storeUnknown:function(name){return "⚠ "+name+" 未公布手续费率，目前使用下方手动费率 — 结账时请问清楚收几％、以什么为基准。";},
+      storeEmpty:"找不到符合的商家，换个关键词或分类试试。",
+      rStore:"商家／计费基准", manualFee:"手动费率",
+      copyBtn:"复制计算结果", copied:"已复制 ✓",
+      feeNote:"手续费没有政府定价，由各店或其退税机构自定：公开费率从唐吉诃德的 0% 到部分百货约退税额的 23–25%。结账前先问清楚——那一刻就决定了。",
+      fxLab:'换算成你的币种 <span class="hint">（汇率可手动调整）</span>',
+      rTitle:"退税计算结果",
+      rSub:"新政（先付后退）· 2026/11/1 起购买适用",
+      rPay:"店内支付（含税全额）",
+      rPre:"未税金额",
+      rTax:"可申请退回的消费税",
+      rFee:function(p){return "手续费（"+p+"%）";},
+      rNet:"实际退回",
+      rCost:"实际总成本",
+      rCostFx:"实际成本（你的币种）",
+      rSave:"相对含税价的实际节省比例",
+      verdictOk:function(pre){return "✓ 符合资格 — 未税总额 "+pre+" 已达同店同日 ¥5,000 门槛。";},
+      verdictNo:function(pre,short){return "✕ 尚未达门槛 — 未税总额 "+pre+"，同店同日再买 "+short+"（未税）即可达 ¥5,000。以上为达门槛时的试算。";},
+      cmpTitle:"与旧制比较（2026/10/31 前购买）",
+      cmpOld:"旧制：结账直接付未税价",
+      cmpUp:"新政：退税前多垫的现金",
+      cmpDiff:"新政多付的成本（手续费）",
+      rFine:"仅供估算。退税额以含税价 × 10/110（或 8/108）计算；各店进位方式可能不同，信用卡与换汇费用也可能再扣减退款。",
+      adTag:"广告位", affTag:"联盟推广位",
+      adSlot:"广告位 — 预留 AdSense／联盟广告。",
+      affSlot:"旅行联盟推广位 — eSIM、酒店、机场接送、景点门票。",
+      affSlot2:"旅行联盟推广位 — JR Pass、机场周边酒店、旅行保险。",
+      howTitle:"日本退税新政流程",
+      howSub:"省下的税一样多，只是时机往后移。四个步骤，机场那步最容易漏掉。",
+      s1t:"店内先付含税全额",
+      s1p:"结账前先告知要办理退税、出示护照，并登记退款方式（信用卡、支付宝、微信支付或机场现金）。店内支付含税价，柜台不再直接扣税。",
+      s2t:"商品与收据留好",
+      s2p:"不再需要密封袋，消耗品 ¥500,000 上限也取消。但在日本境内使用或消耗掉的商品不能退税，且只能买本人离境时带得走的数量。",
+      s3t:"托运前完成海关确认",
+      s3p:"在机场或港口离境大厅的自助终端刷护照，带着每张收据上的所有商品，在托运行李前完成确认，且须在购物后 90 天内。少带一件，整张收据可能无法退税。",
+      s4t:"退款事后入账",
+      s4p:"海关只负责确认、不发钱。确认后由商家或退税机构按登记方式退回税金并扣除手续费，通常需数周，不是在机场当场领。日元现金仅特定机场提供，且通常另收费用。",
+      tblTitle:"旧制免税 vs. 新政退税",
+      tblSub:"适用哪套制度以「购买日」判定，新旧制不并行。",
+      thRule:"项目", thOld:"2026/10/31 前", thNew:"2026/11/1 起",
+      table:[
+        ["结账价格","直接扣税，付未税价","付含税全额，海关确认后退税"],
+        ["最低消费","未税 ¥5,000，一般品与消耗品分开计算","未税 ¥5,000，同店同日合并计算"],
+        ["消耗品上限","每店每日 ¥500,000，须密封包装","上限与密封包装皆取消"],
+        ["离境期限","离境时携带出境（消耗品 30 天内）","购物后 90 天内完成海关确认"],
+        ["手续费","百货集中柜台约 1.5%","各店自定：退税额的 0% 至约 25%"],
+        ["拿到钱的时机","结账当下","离境后退回信用卡／电子钱包／机场现金"]
+      ],
+      notesTitle:"购物前必看：细则",
+      notesSub:"决定退款能不能顺利入账的关键细节。",
+      notes:[
+        "<b>资格：</b>以短期停留（如观光）入境的非居民；旅居海外 2 年以上的日本国籍者备齐证明也可办理。",
+        "<b>购买当下登记：</b>退税与退款方式必须在购物时办理，事后不能补登记。主要退税机构约给 180 天完成登记资料。",
+        "<b>一张收据一笔交易：</b>海关确认时要带齐收据上所有商品；少一件或已消耗，整张收据可能失去退税资格。",
+        "<b>不适用：</b>金条、白金条与金币等贵金属、本来就不课消费税的商品、在日本境内使用／消耗的商品，以及邮寄回国的商品——必须本人携带离境。",
+        "<b>高价商品：</b>单价未税 ¥1,000,000 以上，商家须登记商品详细信息，海关可能要求出示真品证明或保修书。",
+        "<b>退货可能破坏资格：</b>若退换货使同日未税总额低于 ¥5,000，即失去退税资格；许多商家在办理退税手续后不接受退货。"
+      ],
+      faqTitle:"日本退税新政常见问题",
+      faqSub:"2026 先付后退制度快速解答。",
+      faq:[
+        ["在日本买东西实际能退多少？","退回你付的消费税：一般商品 10%、食品与不含酒精饮料 8%，再扣商家手续费。例如含税 ¥55,000（10% 税率），价格内含的税是 ¥5,000（以含税价 × 10/110 计，是实付金额的 9.09%，不是 10%）；若手续费 10%，实际退回 ¥4,500。"],
+        ["¥5,000 门槛还在吗？","还在：同店同日未税满 ¥5,000。改变的是一般品与消耗品不再分开计算，全部合并。注意门槛以未税价认定——含税 ¥5,280 的商品（10%）未税只有 ¥4,800，单买并不符合资格。"],
+        ["手续费大概多少？","完全看商家，政府不收费也不定价。公开例子：唐吉诃德商家免收（机场现金除外）、UNIQLO 约扣退税额 10%、机场现金柜台约 10%、高岛屋扣退税额 23%（未税总额达 ¥1,000,000 降为 21%），另可能加信用卡与换汇费用。"],
+        ["钱在哪里领、多久入账？","机场海关只确认商品离境、不发钱。确认后由商家或退税机构按登记方式退款（信用卡、支付宝、微信支付、银行汇款），通常数周至约两个月。日元现金仅特定机场提供，且通常另收手续费。"],
+        ["离境时要准备什么？","护照、收据，以及购买的全部商品，在购物后 90 天内、托运行李前，于离境大厅自助终端完成海关确认。部分机场可使用 Visit Japan Web 申报。"],
+        ["还能结账直接免税吗？","不能。2026 年 11 月 1 日起购买的商品一律适用先付后退新政；10 月 31 日前购买的则照旧制，不论何时离境。"]
+      ],
+      foot1:"规则于 2026 年 12 月依日本国税厅与观光厅说明核对（来源如下）。各店手续费会变动，以购物当天商家说明为准。本页仅供试算，非税务或法律建议。",
+      footSrc:"资料来源",
+      foot2:"Japan tax refund calculator · 日本退稅計算機 · 日本退税计算器 · 일본 택스리펀 계산기 · 消費税還付シミュレーション",
+      stickyBtn:"看明细",
+      docTitle:"日本退税计算器 2026 — Japan Tax Refund Calculator（先付后退新政）",
+      feeUnknown:"未公布", feeZero:"0% 免手续费", feePerReceipt:"／笔",
+      feeOfTax:"退税额", feeOfPre:"未税价", feeOfIncl:"含税价",
+      badgeUnknown:"未公布", badgeNoFee:"免手续费", badgeFlat:"每笔定额",
+      badgeTax:"退税额", badgePre:"未税价", badgeIncl:"含税价",
+      couponLabel:"优惠：", srcOfficial:"官方公布", srcReported:"公开整理・仅供参考",
+      copyTitle:"日本退税试算（2026 新政）", fxRef:"（参考汇率，可修改）",
+      ariaLang:"语言", ariaSort:"商家排序", ariaStoreCat:"商家分类",
+      ariaCurrency:"币种", ariaFxRate:"每单位外币兑日元", ariaStores:"商家列表",
+      curNames:{USD:"美元",TWD:"新台币",EUR:"欧元",GBP:"英镑",AUD:"澳元",HKD:"港币",SGD:"新加坡元",KRW:"韩元",CNY:"人民币",JPY:"日元"}
+    },
+    ko: {
+      brandSub:"계산기 · 2026 환급 신제도",
+      h1:'일본 택스리펀 계산기: <span class="hl">2026 환급 신제도</span>에서 실제로 얼마를 돌려받을까요?',
+      lede:"2026년 11월 1일부터 일본에서는 계산대에서 소비세를 바로 빼주지 않습니다. 세금 포함 전액을 먼저 내고, 출국 시 세관이 상품 반출을 확인한 뒤 상점이나 환급 사업자가 소비세를 돌려주며, 상점마다 정한 수수료가 차감됩니다. 쇼핑 금액을 입력하면 실제로 돌려받는 금액을 바로 확인할 수 있습니다.",
+      fact1:'최소 금액: 같은 상점·같은 날 세전 <b>¥5,000</b>',
+      fact2:'세율: 일반 <b>10%</b> · 식품·음료 <b>8%</b>',
+      fact3:'구매 후 <b>90일</b> 이내 세관 확인',
+      fact4:'수수료: 환급액의 <b>0–25%</b>, 상점마다 다름',
+      calcTitle:"환급액 계산하기",
+      calcSub:"결과가 즉시 업데이트됩니다. 금액은 「같은 상점, 같은 날」 기준입니다. ¥5,000 최소 금액이 그렇게 판정되기 때문입니다.",
+      priceTypeLab:"입력하는 가격은…",
+      incl:"세금 포함", inclSub:"가격표/영수증 금액",
+      excl:"세금 제외", exclSub:"세전 가격",
+      catLab:"무엇을 사시나요?",
+      catStd:"일반 상품 · 10%", catStdSub:"의류, 가전, 화장품, 주류…",
+      catRed:"식품·음료 · 8%", catRedSub:"식품과 무알코올 음료",
+      catMix:"혼합 구매", catMixSub:"한 영수증에 두 세율",
+      amountStd:"쇼핑 금액 · 일반 상품 10% (¥)",
+      amountRed:"쇼핑 금액 · 식품·음료 8% (¥)",
+      amountMix1:"일반 상품 부분 · 10% (¥)",
+      amount2Lab:"식품·음료 부분 · 8% (¥)",
+      mixedNote:"신제도에서는 일반 상품과 소모품을 나누지 않고 두 세율을 합쳐 ¥5,000 최소 금액을 판정합니다.",
+      feeLab:'수수료 <span class="hint">(환급액 대비 비율)</span>',
+      fee0:"돈키호테 — 상점 수수료 없음",
+      fee10:"일반 수준/공항 현금",
+      fee23:"다카시마야 백화점",
+      storeLab:"상점을 선택하세요 — 수수료가 자동으로 입력됩니다",
+      storeHint:"(45개 상점 · 2026년 12월 확인)",
+      storeSearchPh:"상점 검색, 예: 다카시마야 / 돈키호테 / Bic…",
+      sortRec:"추천순", sortLow:"수수료 낮은 순",
+      catAll:"전체", catDept:"백화점", catElec:"가전 매장", catDrug:"드럭스토어",
+      catDiscount:"할인·생활잡화", catMall:"쇼핑몰/아울렛", catDuty:"면세점",
+      storeNote:"수수료는 각 상점의 실제 산정 기준(환급액 %, 세전 가격 %, 세금 포함 가격 %, 또는 건당 정액)으로 계산하므로 10%와 8% 세율 모두 정확합니다. 공항 현금 수령과 카드/환전 수수료는 별도입니다. 쿠폰은 자주 바뀌니 계산대 안내가 우선합니다.",
+      storeNone:"상점을 선택하지 않았습니다 — 아래 수동 수수료를 사용합니다. 상점을 고르면 실제 산정 기준이 적용됩니다.",
+      storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — 아래 슬라이더를 움직이면 수동으로 조정할 수 있습니다.";},
+      storeUnknown:function(name){return "⚠ "+name+"은(는) 수수료율을 공개하지 않습니다. 아래 수동 수수료를 사용 중이니, 계산대에서 몇 %를 무엇 기준으로 받는지 확인하세요.";},
+      storeEmpty:"일치하는 상점이 없습니다. 다른 검색어나 카테고리를 시도해 보세요.",
+      rStore:"상점/산정 기준", manualFee:"수동 수수료",
+      copyBtn:"결과 요약 복사", copied:"복사됨 ✓",
+      feeNote:"수수료는 정부가 정하지 않습니다. 각 상점이나 환급 사업자가 정하며, 공개된 수수료는 돈키호테 0%부터 일부 백화점의 환급액 약 23–25%까지입니다. 결제 전에 계산대에서 꼭 확인하세요. 그 순간 결정됩니다.",
+      fxLab:'내 통화로 표시 <span class="hint">(환율은 수정 가능)</span>',
+      rTitle:"환급 예상액",
+      rSub:"신제도(선결제 후 환급) · 2026/11/1 이후 구매 적용",
+      rPay:"상점에서 내는 금액 (세금 포함)",
+      rPre:"세전 금액",
+      rTax:"돌려받을 수 있는 소비세",
+      rFee:function(p){return "수수료 ("+p+"%)";},
+      rNet:"실제로 돌려받는 금액",
+      rCost:"실제 총비용",
+      rCostFx:"실제 비용 (내 통화)",
+      rSave:"세금 포함 가격 대비 실제 절약률",
+      verdictOk:function(pre){return "✓ 자격 충족 — 세전 합계 "+pre+"로 같은 상점·같은 날 ¥5,000 최소 금액을 넘었습니다.";},
+      verdictNo:function(pre,short){return "✕ 아직 자격 미달 — 세전 합계가 "+pre+"입니다. 같은 상점에서 같은 날 세전 "+short+"를 더 사면 ¥5,000에 도달합니다. 위 금액은 자격 충족 시 예상액입니다.";},
+      cmpTitle:"구제도와 비교 (2026/10/31 이전 구매)",
+      cmpOld:"구제도: 계산대에서 세전 가격만 결제",
+      cmpUp:"신제도: 환급 전까지 묶이는 추가 현금",
+      cmpDiff:"신제도에서 더 드는 비용 (수수료)",
+      rFine:"예상액입니다. 세액은 세금 포함 가격 × 10/110(또는 8/108)으로 계산하며, 상점마다 반올림이 다를 수 있고 카드·환전 수수료가 추가로 차감될 수 있습니다.",
+      adTag:"광고 슬롯", affTag:"제휴 슬롯",
+      adSlot:"광고 슬롯 — AdSense/디스플레이 광고용으로 예약됨.",
+      affSlot:"여행 제휴 슬롯 — eSIM, 호텔, 공항 이동, 관광지 티켓.",
+      affSlot2:"여행 제휴 슬롯 — 일본 레일패스, 공항 근처 호텔, 여행자보험.",
+      howTitle:"일본 소비세 환급 신제도 절차",
+      howSub:"절약되는 세금은 같고, 시점만 뒤로 옮겨졌습니다. 네 단계 중 공항 단계를 놓치기 쉽습니다.",
+      s1t:"상점에서 전액 결제",
+      s1p:"결제 전에 면세 쇼핑을 하겠다고 알리고 여권을 제시한 뒤 환급 방식(카드, 알리페이, 위챗페이, 공항 현금)을 등록하세요. 세금 포함 가격을 내며 계산대에서 차감되는 금액은 없습니다.",
+      s2t:"상품과 영수증 보관",
+      s2p:"밀봉 포장도, 소모품 ¥500,000 상한도 없어졌습니다. 다만 일본에서 사용하거나 소비한 상품은 환급받을 수 없고, 본인이 직접 들고 나갈 수 있는 양만 살 수 있습니다.",
+      s3t:"수하물 위탁 전 세관 확인",
+      s3p:"공항이나 항구 출국 로비의 세관 키오스크에서 여권을 스캔하고, 각 영수증의 모든 상품을 지참한 채 수하물을 부치기 전에 확인받으세요. 구매 후 90일 이내여야 하며, 한 품목이라도 빠지면 영수증 전체가 무효가 될 수 있습니다.",
+      s4t:"환급은 나중에 입금",
+      s4p:"세관은 확인만 하고 돈을 주지 않습니다. 확인 후 상점이나 환급 사업자가 등록한 방식으로 수수료를 뺀 세금을 보내주며, 보통 몇 주가 걸립니다. 엔화 현금은 일부 공항에서만 가능하고 별도 수수료가 붙는 경우가 많습니다.",
+      tblTitle:"구 면세 제도 vs. 신 환급 제도",
+      tblSub:"어느 제도가 적용되는지는 구매 날짜로 정해지며, 겹치는 기간은 없습니다.",
+      thRule:"규칙", thOld:"2026/10/31까지", thNew:"2026/11/1부터",
+      table:[
+        ["계산대 가격","세금 차감 후 세전 가격만 결제","세금 포함 전액 결제, 세금은 나중에 환급"],
+        ["최소 구매액","세전 ¥5,000, 일반 상품과 소모품 별도 계산","세전 ¥5,000, 같은 상점·같은 날 합산"],
+        ["소모품 상한","상점·하루당 ¥500,000, 밀봉 포장 필수","상한과 밀봉 포장 폐지"],
+        ["반출 기한","출국 시 반출 (소모품은 30일 이내)","구매 후 90일 이내 세관 확인"],
+        ["수수료","백화점 통합 카운터 약 1.5%","상점마다 결정: 환급액의 0%~약 25%"],
+        ["돈을 받는 시점","계산대 즉시","출국 후 카드/지갑/공항 현금으로"]
+      ],
+      notesTitle:"쇼핑 전 확인: 세부 규정",
+      notesSub:"환급이 실제로 입금되는지를 결정하는 디테일입니다.",
+      notes:[
+        "<b>자격:</b> 단기 체류(관광 등)로 입국한 비거주자. 해외에 2년 이상 거주한 일본 국적자도 증빙을 갖추면 가능합니다.",
+        "<b>구매 시 등록:</b> 면세 신청과 환급 방식 등록은 구매할 때 해야 하며 나중에 추가할 수 없습니다. 주요 사업자는 등록 정보 완성에 약 180일을 줍니다.",
+        "<b>영수증 1장 = 거래 1건:</b> 세관 확인 때 영수증의 모든 상품을 가져가세요. 하나라도 없거나 이미 소비했으면 영수증 전체의 환급을 잃을 수 있습니다.",
+        "<b>대상 제외:</b> 금·백금 괴와 금화, 원래 소비세가 붙지 않는 상품, 일본에서 사용·소비한 상품, 우편으로 보낸 상품 — 본인이 직접 들고 나가야 합니다.",
+        "<b>고가 상품:</b> 세전 단가 ¥1,000,000 이상이면 상점이 상세 정보를 기록하고, 세관이 정품 증명서나 보증서를 요구할 수 있습니다.",
+        "<b>반품 주의:</b> 반품으로 같은 날 세전 합계가 ¥5,000 아래로 떨어지면 환급 자격을 잃습니다. 면세 절차 후 반품을 받지 않는 상점도 많습니다."
+      ],
+      faqTitle:"일본 택스리펀 2026 — 자주 묻는 질문",
+      faqSub:"신 환급 방식에 대한 빠른 답변입니다.",
+      faq:[
+        ["일본에서 세금을 얼마 돌려받나요?","낸 소비세를 돌려받습니다. 대부분 10%, 식품과 무알코올 음료는 8%이며 여기서 상점 수수료가 빠집니다. 세금 포함 ¥55,000(10%) 구매 시 가격 속 세금은 ¥5,000(세금 포함 가격 × 10/110, 즉 낸 금액의 9.09%이지 10%가 아닙니다)이고, 수수료 10%면 ¥4,500을 돌려받습니다."],
+        ["¥5,000 최소 금액은 그대로인가요?","네. 같은 상점·같은 날 세전 ¥5,000이 유지됩니다. 바뀐 점은 일반 상품과 소모품을 나누지 않고 모두 합산한다는 것입니다. 세금 포함 ¥5,280 상품(10%)은 세전이 ¥4,800뿐이라 단독으로는 자격이 안 됩니다."],
+        ["수수료는 얼마인가요?","전적으로 상점에 달렸습니다. 정부는 수수료를 정하지도 받지 않습니다. 공개 사례: 돈키호테는 상점 수수료 없음(공항 현금 제외), 유니클로는 환급액의 약 10%, 공항 현금 카운터 약 10%, 다카시마야는 세액의 23%(세전 ¥1,000,000 이상이면 21%)를 차감합니다. 카드·환전 수수료가 추가될 수 있습니다."],
+        ["돈은 어디서, 언제 받나요?","공항 세관은 상품 반출만 확인하고 돈을 주지 않습니다. 확인 후 상점이나 환급 사업자가 등록한 방식(신용/체크카드, 알리페이, 위챗페이, 은행 송금)으로 보통 몇 주에서 약 두 달 안에 지급합니다. 엔화 현금은 일부 공항에서만 가능하고 별도 수수료가 있는 경우가 많습니다."],
+        ["공항에서 무엇이 필요한가요?","여권, 영수증, 구매한 모든 상품을 지참하고 구매 후 90일 이내, 수하물을 부치기 전에 출국 로비 세관 키오스크에서 확인받으세요. 일부 공항은 Visit Japan Web 신고를 지원합니다."],
+        ["계산대에서 바로 면세받을 수 있나요?","아니요. 2026년 11월 1일 이후 구매는 환급 방식만 적용됩니다. 2026년 10월 31일 이전 구매는 출국 날짜와 관계없이 구제도를 따릅니다."]
+      ],
+      foot1:"규정은 2026년 12월 일본 국세청과 관광청 안내를 아래 출처를 통해 확인했습니다. 상점 수수료는 바뀌므로 구매 당일 상점 안내가 우선합니다. 이 페이지는 예상 도구이며 세무·법률 조언이 아닙니다.",
+      footSrc:"출처",
+      foot2:"Japan tax refund calculator · 日本退稅計算機 · 日本退税计算器 · 일본 택스리펀 계산기 · 消費税還付シミュレーション",
+      stickyBtn:"내역 보기",
+      docTitle:"일본 택스리펀 계산기 2026 — Japan Tax Refund Calculator (환급 신제도)",
+      feeUnknown:"미공개", feeZero:"0% 수수료 없음", feePerReceipt:" / 건",
+      feeOfTax:"환급액 기준", feeOfPre:"세전 가격 기준", feeOfIncl:"세금 포함 가격 기준",
+      badgeUnknown:"미공개", badgeNoFee:"수수료 없음", badgeFlat:"건당 정액",
+      badgeTax:"환급액", badgePre:"세전 가격", badgeIncl:"세금 포함",
+      couponLabel:"쿠폰: ", srcOfficial:"공식 공개", srcReported:"공개 자료·참고용",
+      copyTitle:"일본 택스리펀 예상액 (2026 신제도)", fxRef:" (참고 환율 — 카드 환율에 맞게 수정하세요)",
+      ariaLang:"언어", ariaSort:"상점 정렬", ariaStoreCat:"상점 카테고리",
+      ariaCurrency:"통화", ariaFxRate:"통화 1단위당 엔", ariaStores:"상점 목록",
+      curNames:{USD:"미국 달러",TWD:"대만 달러",EUR:"유로",GBP:"영국 파운드",AUD:"호주 달러",HKD:"홍콩 달러",SGD:"싱가포르 달러",KRW:"대한민국 원",CNY:"중국 위안",JPY:"일본 엔"}
+    },
+    ja: {
+      brandSub:"計算ツール · 2026年 還付新制度",
+      h1:'消費税還付シミュレーション：<span class="hl">2026年 新制度</span>でいくら戻る？',
+      lede:"2026年11月1日から、日本の免税ショッピングではレジで消費税が差し引かれなくなります。税込価格を全額支払い、出国時に税関が商品の持ち出しを確認した後、店舗または還付事業者が消費税を返金し、店舗ごとに定めた手数料が差し引かれます。購入金額を入力すると、実際に戻る金額がすぐわかります。",
+      fact1:'最低額：同店・同日で税抜 <b>¥5,000</b>',
+      fact2:'税率：標準 <b>10%</b> · 食品・飲料 <b>8%</b>',
+      fact3:'購入後 <b>90日</b>以内に税関確認',
+      fact4:'手数料：還付額の <b>0–25%</b>、店舗ごとに設定',
+      calcTitle:"還付額を計算する",
+      calcSub:"結果は即時更新されます。金額は「同じ店舗・同じ日」単位です。¥5,000の最低額はそのように判定されます。",
+      priceTypeLab:"入力する価格は…",
+      incl:"税込価格", inclSub:"値札／レシートの金額",
+      excl:"税抜価格", exclSub:"税抜きの価格",
+      catLab:"何を買いますか？",
+      catStd:"一般商品 · 10%", catStdSub:"衣類、家電、化粧品、酒類…",
+      catRed:"食品・飲料 · 8%", catRedSub:"食品とアルコールを含まない飲料",
+      catMix:"混合購入", catMixSub:"1枚のレシートに2つの税率",
+      amountStd:"購入金額 · 一般商品 10%（¥）",
+      amountRed:"購入金額 · 食品・飲料 8%（¥）",
+      amountMix1:"一般商品の部分 · 10%（¥）",
+      amount2Lab:"食品・飲料の部分 · 8%（¥）",
+      mixedNote:"新制度では一般物品と消耗品を分けず、2つの税率を合算して¥5,000の最低額を判定します。",
+      feeLab:'手数料 <span class="hint">（還付額に対する割合）</span>',
+      fee0:"ドン・キホーテ — 店舗手数料なし",
+      fee10:"一般的な水準／空港現金",
+      fee23:"高島屋",
+      storeLab:"店舗を選ぶ — 手数料が自動入力されます",
+      storeHint:"（45店舗 · 2026年12月確認）",
+      storeSearchPh:"店舗を検索（例：高島屋／ドン・キホーテ／Bic…）",
+      sortRec:"おすすめ順", sortLow:"手数料が安い順",
+      catAll:"すべて", catDept:"百貨店", catElec:"家電量販店", catDrug:"ドラッグストア",
+      catDiscount:"ディスカウント・生活雑貨", catMall:"モール／アウトレット", catDuty:"免税店",
+      storeNote:"手数料は各店舗の実際の算定基準（還付額％、税抜価格％、税込価格％、または1件あたり定額）で計算するため、10％と8％どちらの税率でも正確です。空港での現金受取やカード・為替手数料は別途かかります。クーポンは頻繁に変わるため、レジでの案内が優先します。",
+      storeNone:"店舗が選択されていません — 下の手動手数料を使用します。店舗を選ぶと実際の算定基準が適用されます。",
+      storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — 下のスライダーを動かすと手動調整に切り替わります。";},
+      storeUnknown:function(name){return "⚠ "+name+"は手数料率を公表していません。下の手動手数料を使用中です。レジで何％を何の基準で取るか確認してください。";},
+      storeEmpty:"一致する店舗がありません。別のキーワードやカテゴリをお試しください。",
+      rStore:"店舗／算定基準", manualFee:"手動手数料",
+      copyBtn:"結果の要約をコピー", copied:"コピーしました ✓",
+      feeNote:"手数料に政府の定価はありません。各店舗または還付事業者が決め、公表されている手数料はドン・キホーテの0％から一部の百貨店の還付額約23–25％までです。支払う前にレジで確認してください。その時点で決まります。",
+      fxLab:'あなたの通貨で表示 <span class="hint">（レートは編集可能）</span>',
+      rTitle:"還付額の見積もり",
+      rSub:"新制度（先払い・後還付）· 2026/11/1以降の購入に適用",
+      rPay:"店舗で支払う金額（税込）",
+      rPre:"税抜金額",
+      rTax:"還付を請求できる消費税",
+      rFee:function(p){return "手数料（"+p+"%）";},
+      rNet:"実際に戻る金額",
+      rCost:"実際の総コスト",
+      rCostFx:"実際の総コスト（あなたの通貨）",
+      rSave:"税込価格に対する実際の節約率",
+      verdictOk:function(pre){return "✓ 対象です — 税抜合計 "+pre+" が同店・同日の¥5,000最低額を満たしています。";},
+      verdictNo:function(pre,short){return "✕ まだ対象外です — 税抜合計は "+pre+" です。同じ店舗で同じ日に税抜 "+short+" 分を追加購入すると¥5,000に届きます。上の金額は対象になった場合の見積もりです。";},
+      cmpTitle:"旧制度との比較（2026/10/31までの購入）",
+      cmpOld:"旧制度：レジで税抜価格のみ支払い",
+      cmpUp:"新制度：還付まで拘束される追加現金",
+      cmpDiff:"新制度で余分にかかるコスト（手数料）",
+      rFine:"見積もりです。税額は税込価格 × 10/110（または 8/108）で計算します。店舗により端数処理が異なる場合があり、カードや為替の手数料で還付がさらに減ることがあります。",
+      adTag:"広告枠", affTag:"アフィリエイト枠",
+      adSlot:"広告枠 — AdSense／ディスプレイ広告用に確保しています。",
+      affSlot:"旅行アフィリエイト枠 — eSIM、ホテル、空港送迎、観光チケット。",
+      affSlot2:"旅行アフィリエイト枠 — ジャパンレールパス、空港周辺ホテル、旅行保険。",
+      howTitle:"消費税還付の新制度の流れ",
+      howSub:"節約できる税金は同じで、タイミングだけが後ろに移りました。4つのステップのうち、空港のステップを見落としがちです。",
+      s1t:"店舗で全額を支払う",
+      s1p:"支払う前に免税ショッピングを希望する旨を伝え、パスポートを提示し、還付方法（カード、Alipay、WeChat Pay、空港現金）を登録します。税込価格を支払い、レジで差し引かれる金額はありません。",
+      s2t:"商品とレシートを保管する",
+      s2p:"密封包装も、消耗品の¥500,000上限もなくなりました。ただし日本国内で使用・消費した商品は還付対象外で、本人が持ち出せる量しか購入できません。",
+      s3t:"手荷物を預ける前に税関確認",
+      s3p:"空港や港の出発ロビーにある税関キオスクでパスポートをスキャンし、各レシートの全商品を持参して、手荷物を預ける前に確認を受けてください。購入後90日以内が条件で、1点でも欠けるとレシート全体が無効になる場合があります。",
+      s4t:"還付は後日入金",
+      s4p:"税関は確認のみで、支払いはしません。確認後、店舗または還付事業者が登録した方法で手数料を差し引いた税金を送金し、通常数週間かかります。円の現金は一部の空港のみで、別途手数料がかかることが多いです。",
+      tblTitle:"旧免税制度 vs. 新還付制度",
+      tblSub:"どちらの制度が適用されるかは購入日で決まり、重なる期間はありません。",
+      thRule:"ルール", thOld:"2026/10/31まで", thNew:"2026/11/1から",
+      table:[
+        ["レジでの価格","税金が差し引かれ税抜価格のみ支払い","税込全額を支払い、税金は後日還付"],
+        ["最低購入金額","税抜¥5,000、一般物品と消耗品は別々に計算","税抜¥5,000、同店・同日で合算"],
+        ["消耗品の上限","1店舗・1日あたり¥500,000、密封包装が必要","上限と密封包装を廃止"],
+        ["持ち出し期限","出国時に持ち出し（消耗品は30日以内）","購入後90日以内に税関確認"],
+        ["手数料","百貨店の集中カウンターで約1.5%","店舗ごとに設定：還付額の0%〜約25%"],
+        ["お金を受け取る時期","レジで即時","出国後、カード／ウォレット／空港現金で"]
+      ],
+      notesTitle:"買い物前に確認：細則",
+      notesSub:"還付が実際に入金されるかを決める細部です。",
+      notes:[
+        "<b>対象者：</b>短期滞在（観光など）で入国した非居住者。海外に2年以上居住する日本国籍の方も、証明があれば対象になります。",
+        "<b>購入時に登録：</b>免税の申告と還付方法の登録は購入時に行う必要があり、後から追加できません。主要事業者は登録情報の完了に約180日を認めています。",
+        "<b>レシート1枚＝取引1件：</b>税関確認ではレシートの全商品を持参してください。1点でも欠けていたり消費済みだったりすると、レシート全体の還付を失う場合があります。",
+        "<b>対象外：</b>金・プラチナの地金や金貨、もともと消費税がかからない商品、日本国内で使用・消費した商品、郵送した商品 — 本人が直接持ち出す必要があります。",
+        "<b>高額商品：</b>税抜単価¥1,000,000以上の場合、店舗が詳細情報を記録し、税関が真贋証明書や保証書の提示を求める場合があります。",
+        "<b>返品に注意：</b>返品で同日の税抜合計が¥5,000を下回ると還付資格を失います。免税手続き後の返品を受け付けない店舗も多くあります。"
+      ],
+      faqTitle:"日本の免税ショッピング2026 — よくある質問",
+      faqSub:"新還付方式についての簡単な回答です。",
+      faq:[
+        ["日本では税金がいくら戻りますか？","支払った消費税が戻ります。ほとんどの商品は10％、食品とアルコールを含まない飲料は8％で、そこから店舗手数料が差し引かれます。税込¥55,000（10％）の購入では、価格に含まれる税金は¥5,000（税込価格 × 10/110、つまり支払額の9.09％で10％ではありません）で、手数料10％なら¥4,500が戻ります。"],
+        ["¥5,000の最低額は残りますか？","はい。同店・同日で税抜¥5,000が維持されます。変わったのは、一般物品と消耗品を分けずすべて合算する点です。税込¥5,280の商品（10％）は税抜¥4,800しかないため、単独では対象になりません。"],
+        ["手数料はいくらですか？","完全に店舗次第です。政府は手数料を定めず、徴収もしません。公表例：ドン・キホーテは店舗手数料なし（空港現金は除く）、ユニクロは還付額の約10％、空港現金カウンターは約10％、高島屋は税額の23％（税抜¥1,000,000以上で21％）を差し引きます。カードや為替の手数料が追加される場合があります。"],
+        ["お金はどこで、いつ受け取れますか？","空港の税関は商品の持ち出しを確認するだけで、支払いはしません。確認後、店舗または還付事業者が登録した方法（クレジット／デビットカード、Alipay、WeChat Pay、銀行振込）で、通常数週間から約2か月以内に支払います。円の現金は一部の空港のみで、別途手数料がかかることが多いです。"],
+        ["空港では何が必要ですか？","パスポート、レシート、購入した全商品を持参し、購入後90日以内、手荷物を預ける前に出発ロビーの税関キオスクで確認を受けてください。一部の空港ではVisit Japan Webでの申告に対応しています。"],
+        ["レジで直接免税を受けることはできますか？","いいえ。2026年11月1日以降の購入は還付方式のみが適用されます。2026年10月31日以前の購入は、出国日に関係なく旧制度に従います。"]
+      ],
+      foot1:"ルールは2026年12月に日本の国税庁と観光庁の案内を下記出典を通じて確認しました。店舗手数料は変わるため、購入当日の店舗案内が優先します。このページは見積もりツールであり、税務・法律上の助言ではありません。",
+      footSrc:"出典",
+      foot2:"Japan tax refund calculator · 日本退稅計算機 · 日本退税计算器 · 일본 택스리펀 계산기 · 消費税還付シミュレーション",
+      stickyBtn:"内訳を見る",
+      docTitle:"消費税還付シミュレーション 2026 — Japan Tax Refund Calculator（還付新制度）",
+      feeUnknown:"未公表", feeZero:"0% 手数料なし", feePerReceipt:"／件",
+      feeOfTax:"還付額", feeOfPre:"税抜価格", feeOfIncl:"税込価格",
+      badgeUnknown:"未公表", badgeNoFee:"手数料なし", badgeFlat:"1件あたり定額",
+      badgeTax:"還付額", badgePre:"税抜価格", badgeIncl:"税込価格",
+      couponLabel:"クーポン：", srcOfficial:"公式公表", srcReported:"公開情報・参考",
+      copyTitle:"消費税還付の見積もり（2026年 新制度）", fxRef:"（参考レート — カードのレートに合わせて編集してください）",
+      ariaLang:"言語", ariaSort:"店舗の並び替え", ariaStoreCat:"店舗カテゴリ",
+      ariaCurrency:"通貨", ariaFxRate:"通貨1単位あたりの円", ariaStores:"店舗一覧",
+      curNames:{USD:"米ドル",TWD:"台湾ドル",EUR:"ユーロ",GBP:"英ポンド",AUD:"豪ドル",HKD:"香港ドル",SGD:"シンガポールドル",KRW:"韓国ウォン",CNY:"中国元",JPY:"日本円"}
     }
+
   };
 
-  var FX_DEFAULT = {USD:155, TWD:4.9, EUR:168, GBP:196, AUD:100, HKD:19.9, SGD:115, KRW:0.11, CNY:21.5};
-  var FX_SYMBOL = {USD:"US$", TWD:"NT$", EUR:"€", GBP:"£", AUD:"A$", HKD:"HK$", SGD:"S$", KRW:"₩", CNY:"¥"};
+  var FX_DEFAULT = {USD:155, TWD:4.9, EUR:168, GBP:196, AUD:100, HKD:19.9, SGD:115, KRW:0.11, CNY:21.5, JPY:1};
+  var LANG_CUR = {en:"USD", zh:"TWD", cn:"CNY", ko:"KRW", ja:"JPY"};
+  var LANG_HTML = {en:"en", zh:"zh-Hant", cn:"zh-Hans", ko:"ko", ja:"ja"};
+  var FX_SYMBOL = {USD:"US$", TWD:"NT$", EUR:"€", GBP:"£", AUD:"A$", HKD:"HK$", SGD:"S$", KRW:"₩", CNY:"CN¥", JPY:"¥"};
 
   var state = { lang:"en", priceType:"incl", cat:"std", fee:10, storeId:null, storeCat:"all", storeQuery:"", storeSort:"rec" };
   var $ = function(id){ return document.getElementById(id); };
@@ -820,7 +1205,7 @@
   function parseNum(s){ var n = parseFloat(String(s).replace(/[^0-9.]/g,"")); return isNaN(n)?0:n; }
   function fmtYen(n){ return "¥" + Math.round(n).toLocaleString("en-US"); }
   function fmtFx(n, cur){
-    var dec = (cur==="KRW"||cur==="TWD") ? 0 : 2;
+    var dec = (cur==="KRW"||cur==="TWD"||cur==="JPY") ? 0 : 2;
     return "≈ " + FX_SYMBOL[cur] + n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
   }
 
@@ -875,25 +1260,161 @@
     {id:"ana",cat:"duty",en:"ANA Duty Free Shop (airport)",zh:"ANA 機場免稅店",jp:"ANA DUTY FREE SHOP",kw:"ana duty free narita haneda airport",feeType:"tax",fee:0,src:"reported",discEn:"5% coupon (tobacco, alcohol, cosmetics)",discZh:"5% 優惠券（菸酒化妝品）",noteEn:"Duty-free price — no tax-refund procedure; shown for comparison",noteZh:"免稅價販售，無退稅流程；列出供比較"},
     {id:"fasola",cat:"duty",en:"FaSoLa Duty Free (Narita)",zh:"FaSoLa 免稅店（成田）",jp:"Fa-So-La",kw:"fasola duty free narita airport",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—",noteEn:"Duty-free price — no tax-refund procedure; shown for comparison",noteZh:"免稅價販售，無退稅流程；列出供比較"}
   ];
+  var STORE_L10N = {
+    cn:{
+      takashimaya:{n:"高岛屋",d:"访日客优惠依分店而定",t:"未税合计满 ¥1,000,000 降为退税额 21%"},
+      daimaru:{n:"大丸・松坂屋",t:"最高未税价 2.3%"},
+      isetan:{n:"三越伊势丹",d:"App REWARDS 95 折（部分品牌除外）",t:"官网未公布费率，1.55% 为公开整理资料"},
+      hankyu:{n:"阪急百货",t:"级距式：未税满 ¥1,000,000 为 2.1%"},
+      hanshin:{n:"阪神百货"},
+      matsuya:{n:"松屋银座"},
+      seibu:{n:"西武・崇光",t:"会收手续费，未公布费率"},
+      tobu:{n:"东武百货（池袋）",d:"5% 优惠券（食品除外）"},
+      keio:{n:"京王百货（新宿）",d:"5% 优惠券（食品除外）"},
+      odakyu:{n:"小田急百货（新宿）",d:"6% 优惠券（食品除外）"},
+      marui:{n:"丸井百货 OIOI"},
+      lumine:{n:"LUMINE"},
+      bic:{n:"Bic Camera 必酷",d:"优惠券最高 7%（家电相机玩具）、其他品类 5%／3%",t:"商家吸收手续费；机场领现金另收"},
+      yodobashi:{n:"Yodobashi 友都八喜",d:"无访日客优惠券；11 家门店可店内领现",t:"官网未公布费率，为公开整理资料"},
+      yamada:{n:"山田电机 LABI",d:"7% 优惠券（电器）"},
+      edion:{n:"爱电王 EDION",d:"7% 优惠券（电器）"},
+      joshin:{n:"上新电机",d:"8% 优惠券（模型玩具，大阪京都）"},
+      kojima:{n:"小岛电器 Kojima"},
+      sofmap:{n:"Sofmap"},
+      matsukiyo:{n:"松本清",d:"优惠券满 ¥10,000／30,000／50,000 折 3%／5%／7%",t:"官方券页写扣 3.3% 未注明基准，请核对退款画面金额"},
+      cocokara:{n:"Cocokara Fine",d:"优惠券最高 7%"},
+      sundrug:{n:"尚都乐客 Sundrug",d:"优惠券最高 7%"},
+      tsuruha:{n:"鹤羽药妆",d:"优惠券最高 7%"},
+      sugi:{n:"SUGI 杉药局",d:"优惠券最高 8%",t:"资料不一，部分来源称商家吸收；以每笔 ¥160 保守估算"},
+      daikoku:{n:"大国药妆"},
+      cosmos:{n:"COSMOS 药妆",d:"优惠券最高 9%"},
+      sapporo:{n:"札幌药妆",t:"系统收未税价 1%，结账直接降价 1% 补贴"},
+      donki:{n:"唐吉诃德",d:"优惠券含税满 ¥11,000 折 5%、满 ¥33,000 折 7%",t:"商家免收手续费；机场领现金另收机构费用"},
+      takeya:{n:"多庆屋（上野）"},
+      uniqlo:{n:"UNIQLO 优衣库",t:"官方说明约扣退税额 10%"},
+      gu:{n:"GU"},
+      muji:{n:"无印良品"},
+      loft:{n:"Loft"},
+      hands:{n:"Hands"},
+      "3coins":{n:"3COINS",t:"定额收费，买少很不划算"},
+      shimamura:{n:"思梦乐 Shimamura",t:"各分店费率不一（约 1.3–2.5%）"},
+      montbell:{n:"mont-bell",t:"公开资料约 2–3%；百货内门店依百货费率"},
+      animate:{n:"animate 安利美特",t:"钱包提现另收提现费"},
+      mitsui:{n:"三井奥特莱斯 Park",d:"奥特莱斯价；商场优惠依档期"},
+      lalaport:{n:"LaLaport"},
+      shibuya109:{n:"SHIBUYA109"},
+      grandfront:{n:"Grand Front Osaka"},
+      aeon:{n:"AEON Mall 永旺梦乐城",t:"退税机构依地区而异（冲绳等地为 Planet）"},
+      ana:{n:"ANA 机场免税店",d:"5% 优惠券（烟酒化妆品）",t:"免税价销售，无退税流程；列出供比较"},
+      fasola:{n:"FaSoLa 免税店（成田）",t:"免税价销售，无退税流程；列出供比较"}
+    },
+    ko:{
+      takashimaya:{n:"다카시마야",d:"방일객 혜택은 점포마다 다름",t:"세전 합계 ¥1,000,000 이상이면 환급액의 21%"},
+      daimaru:{n:"다이마루·마쓰자카야",t:"세전 가격의 최대 2.3%"},
+      isetan:{n:"이세탄 미쓰코시",d:"앱 REWARDS 5% 할인 (일부 브랜드 제외)",t:"공식 페이지는 요율을 공개하지 않음. 1.55%는 공개 정리 자료"},
+      hankyu:{n:"한큐 백화점",t:"단계식: 세전 ¥1,000,000 이상이면 2.1%"},
+      hanshin:{n:"한신 백화점"},
+      matsuya:{n:"마쓰야 긴자"},
+      seibu:{n:"세이부·소고",t:"수수료는 있으나 요율 미공개"},
+      tobu:{n:"도부 백화점 (이케부쿠로)",d:"5% 쿠폰 (식품 제외)"},
+      keio:{n:"게이오 백화점 (신주쿠)",d:"5% 쿠폰 (식품 제외)"},
+      odakyu:{n:"오다큐 백화점 (신주쿠)",d:"6% 쿠폰 (식품 제외)"},
+      marui:{n:"마루이 OIOI"},
+      lumine:{n:"루미네"},
+      bic:{n:"빅카메라",d:"쿠폰 최대 7% (가전·카메라·완구), 그 외 5%/3%",t:"상점이 수수료 부담. 공항 현금 수령은 별도"},
+      yodobashi:{n:"요도바시 카메라",d:"방일객 쿠폰 없음. 11개 점포에서 매장 현금 환급 가능",t:"공식 페이지는 요율을 공개하지 않음"},
+      yamada:{n:"야마다덴키 LABI",d:"7% 쿠폰 (가전)"},
+      edion:{n:"에디온",d:"7% 쿠폰 (가전)"},
+      joshin:{n:"조신",d:"8% 쿠폰 (모형·완구, 오사카·교토)"},
+      kojima:{n:"코지마"},
+      sofmap:{n:"소프맵"},
+      matsukiyo:{n:"마쓰모토 키요시",d:"쿠폰 ¥10,000/30,000/50,000 이상 3%/5%/7% 할인",t:"공식 쿠폰 페이지는 기준을 밝히지 않고 3.3% 차감이라 표기 — 환급 화면 금액을 확인하세요"},
+      cocokara:{n:"코코카라파인",d:"쿠폰 최대 7%"},
+      sundrug:{n:"선드럭",d:"쿠폰 최대 7%"},
+      tsuruha:{n:"쓰루하 드럭",d:"쿠폰 최대 7%"},
+      sugi:{n:"스기 약국",d:"쿠폰 최대 8%",t:"자료가 엇갈림. 일부는 상점 부담이라 하며, 건당 ¥160으로 보수적으로 추정"},
+      daikoku:{n:"다이코쿠 드럭"},
+      cosmos:{n:"코스모스 약품",d:"쿠폰 최대 9%"},
+      sapporo:{n:"삿포로 드럭스토어",t:"시스템은 세전 가격의 1%를 받지만 계산대에서 1% 할인으로 상쇄"},
+      donki:{n:"돈키호테",d:"쿠폰 세금 포함 ¥11,000 이상 5%, ¥33,000 이상 7% 할인",t:"상점 수수료 없음. 공항 현금 수령은 사업자 수수료 별도"},
+      takeya:{n:"다케야 (우에노)"},
+      uniqlo:{n:"유니클로",t:"공식 안내: 환급액에서 약 10% 차감"},
+      gu:{n:"GU"},
+      muji:{n:"무인양품"},
+      loft:{n:"로프트"},
+      hands:{n:"핸즈"},
+      "3coins":{n:"3COINS",t:"정액 수수료 — 소액 구매에는 불리"},
+      shimamura:{n:"시마무라",t:"점포마다 요율이 다름 (약 1.3–2.5%)"},
+      montbell:{n:"몽벨",t:"공개 자료 약 2–3%. 백화점 내 점포는 백화점 요율 적용"},
+      animate:{n:"애니메이트",t:"지갑 출금 시 출금 수수료 별도"},
+      mitsui:{n:"미쓰이 아웃렛 파크",d:"아울렛 가격. 몰 쿠폰은 행사마다 다름"},
+      lalaport:{n:"라라포트"},
+      shibuya109:{n:"시부야109"},
+      grandfront:{n:"그랜드프론트 오사카"},
+      aeon:{n:"이온몰",t:"환급 사업자는 지역마다 다름 (오키나와 등 일부는 Planet)"},
+      ana:{n:"ANA 면세점 (공항)",d:"5% 쿠폰 (담배·주류·화장품)",t:"면세 가격 판매로 환급 절차 없음. 비교용으로 표시"},
+      fasola:{n:"FaSoLa 면세점 (나리타)",t:"면세 가격 판매로 환급 절차 없음. 비교용으로 표시"}
+    },
+    ja:{
+      takashimaya:{d:"訪日客向け特典は店舗により異なります",t:"税抜合計¥1,000,000以上で還付額の21％"},
+      daimaru:{t:"税抜価格の最大2.3％"},
+      isetan:{d:"アプリREWARDS 5％割引（一部ブランド除く）",t:"公式ページは料率を公表していません。1.55％は公開情報による数値です"},
+      hankyu:{t:"段階制：税抜¥1,000,000以上で2.1％"},
+      seibu:{t:"手数料はかかりますが料率は未公表"},
+      tobu:{d:"5％クーポン（食品除く）"},
+      keio:{d:"5％クーポン（食品除く）"},
+      odakyu:{d:"6％クーポン（食品除く）"},
+      bic:{d:"クーポン最大7％（家電・カメラ・玩具）、その他5％／3％",t:"店舗が手数料を負担。空港での現金受取は別途"},
+      yodobashi:{d:"訪日客クーポンなし。11店舗で店内現金還付可",t:"公式ページは料率を公表していません"},
+      yamada:{d:"7％クーポン（家電）"},
+      edion:{d:"7％クーポン（家電）"},
+      joshin:{d:"8％クーポン（模型・玩具、大阪・京都）"},
+      matsukiyo:{d:"クーポン¥10,000／30,000／50,000以上で3％／5％／7％割引",t:"公式クーポンページは基準を示さず3.3％差引と記載 — 還付画面の金額を確認してください"},
+      cocokara:{d:"クーポン最大7％"},
+      sundrug:{d:"クーポン最大7％"},
+      tsuruha:{d:"クーポン最大7％"},
+      sugi:{d:"クーポン最大8％",t:"情報が分かれています。一部は店舗負担とし、1件¥160で保守的に見積もっています"},
+      cosmos:{d:"クーポン最大9％"},
+      sapporo:{t:"システムは税抜価格の1％を徴収し、レジで1％値引きして相殺"},
+      donki:{d:"クーポン税込¥11,000以上で5％、¥33,000以上で7％割引",t:"店舗手数料なし。空港での現金受取は事業者手数料が別途"},
+      uniqlo:{t:"公式案内：還付額から約10％差引"},
+      "3coins":{t:"定額手数料 — 少額の買い物では不利"},
+      shimamura:{t:"店舗により料率が異なります（約1.3–2.5％）"},
+      montbell:{t:"公開情報では約2–3％。百貨店内店舗は百貨店の料率に従います"},
+      animate:{t:"ウォレット出金時に出金手数料が別途"},
+      mitsui:{d:"アウトレット価格。モールのクーポンは催事により異なります"},
+      aeon:{t:"還付事業者は地域により異なります（沖縄など一部はPlanet）"},
+      ana:{d:"5％クーポン（たばこ・酒類・化粧品）",t:"免税価格での販売で還付手続きはありません。比較用に掲載"},
+      fasola:{t:"免税価格での販売で還付手続きはありません。比較用に掲載"}
+    }
+  };
   function getStore(){ for(var i=0;i<STORES.length;i++) if(STORES[i].id===state.storeId) return STORES[i]; return null; }
-  function storeName(st){ return state.lang==="zh" ? st.zh : st.en; }
+  function storeLoc(st){ var m = STORE_L10N[state.lang]; return (m && m[st.id]) || {}; }
+  function storeName(st){
+    if(state.lang==="zh") return st.zh;
+    if(state.lang==="en") return st.en;
+    var l = storeLoc(st);
+    if(l.n) return l.n;
+    if(state.lang==="ja") return st.jp;
+    return st.en;
+  }
   function feeLabel(st){
-    var zh = state.lang==="zh";
-    if(st.feeType==="unknown") return zh ? "未公布" : "Not disclosed";
-    if(st.fee===0) return zh ? "0% 免手續費" : "0% no fee";
-    if(st.feeType==="fixed") return "¥"+st.fee+(zh?"／筆":" / receipt");
-    if(st.feeType==="tax") return st.fee+"% "+(zh?"退稅額":"of tax");
-    if(st.feeType==="pre") return st.fee+"% "+(zh?"未稅價":"of pre-tax")+" ≈ "+(Math.round(st.fee*100)/10)+"% "+(zh?"退稅額":"of tax");
-    return st.fee+"% "+(zh?"含稅價":"of tax-incl.")+" ≈ "+(Math.round(st.fee*110)/10)+"% "+(zh?"退稅額":"of tax");
+    var t = I18N[state.lang];
+    if(st.feeType==="unknown") return t.feeUnknown;
+    if(st.fee===0) return t.feeZero;
+    if(st.feeType==="fixed") return "¥"+st.fee+t.feePerReceipt;
+    if(st.feeType==="tax") return st.fee+"% "+t.feeOfTax;
+    if(st.feeType==="pre") return st.fee+"% "+t.feeOfPre+" ≈ "+(Math.round(st.fee*100)/10)+"% "+t.feeOfTax;
+    return st.fee+"% "+t.feeOfIncl+" ≈ "+(Math.round(st.fee*110)/10)+"% "+t.feeOfTax;
   }
   function feeBadge(st){
-    var zh = state.lang==="zh";
-    if(st.feeType==="unknown") return {main:"—",sub:zh?"未公布":"undisclosed",cls:"unknown"};
-    if(st.fee===0) return {main:"0%",sub:zh?"免手續費":"no fee",cls:"zero"};
-    if(st.feeType==="fixed") return {main:"¥"+st.fee,sub:zh?"每筆定額":"flat / receipt",cls:""};
-    if(st.feeType==="tax") return {main:st.fee+"%",sub:zh?"退稅額":"of tax",cls:""};
-    if(st.feeType==="pre") return {main:st.fee+"%",sub:zh?"未稅價":"of pre-tax",cls:""};
-    return {main:st.fee+"%",sub:zh?"含稅價":"of tax-incl.",cls:""};
+    var t = I18N[state.lang];
+    if(st.feeType==="unknown") return {main:"—",sub:t.badgeUnknown,cls:"unknown"};
+    if(st.fee===0) return {main:"0%",sub:t.badgeNoFee,cls:"zero"};
+    if(st.feeType==="fixed") return {main:"¥"+st.fee,sub:t.badgeFlat,cls:""};
+    if(st.feeType==="tax") return {main:st.fee+"%",sub:t.badgeTax,cls:""};
+    if(st.feeType==="pre") return {main:st.fee+"%",sub:t.badgePre,cls:""};
+    return {main:st.fee+"%",sub:t.badgeIncl,cls:""};
   }
   function equivTaxPct(st, taxApprox){
     if(st.feeType==="unknown") return 999;
@@ -915,13 +1436,14 @@
     return Math.min(amt, tax);
   }
   function renderStores(){
-    var t = I18N[state.lang], zh = state.lang==="zh";
+    var t = I18N[state.lang];
     $("storeSearch").placeholder = t.storeSearchPh;
     var q = state.storeQuery.trim().toLowerCase();
     var list = STORES.filter(function(st){
       if(state.storeCat!=="all" && st.cat!==state.storeCat) return false;
       if(!q) return true;
-      return (st.en+" "+st.zh+" "+st.jp+" "+st.kw).toLowerCase().indexOf(q)>-1;
+      var locN = (STORE_L10N.cn[st.id]||{}).n+" "+(STORE_L10N.ko[st.id]||{}).n;
+      return (st.en+" "+st.zh+" "+st.jp+" "+st.kw+" "+locN).toLowerCase().indexOf(q)>-1;
     });
     if(state.storeSort==="low"){
       list = list.slice().sort(function(a,b){ return equivTaxPct(a,1000)-equivTaxPct(b,1000); });
@@ -931,12 +1453,15 @@
     } else {
       $("storeList").innerHTML = list.map(function(st){
         var b = feeBadge(st);
-        var disc = zh ? st.discZh : st.discEn;
-        var note = zh ? st.noteZh : st.noteEn;
-        var srcTxt = st.src==="official" ? (zh?"官方公布":"official") : (zh?"公開整理・僅供參考":"reported · reference");
-        var sub = (disc && disc!=="—" ? (zh?"優惠：":"Coupon: ")+disc+" · " : "") + srcTxt + (note ? " · "+note : "");
+        var loc = storeLoc(st);
+        var disc = loc.d !== undefined ? loc.d : (state.lang==="zh" ? st.discZh : st.discEn);
+        var note = loc.t !== undefined ? loc.t : (state.lang==="zh" ? st.noteZh : st.noteEn);
+        var srcTxt = st.src==="official" ? t.srcOfficial : t.srcReported;
+        var sub = (disc && disc!=="—" ? t.couponLabel+disc+" · " : "") + srcTxt + (note ? " · "+note : "");
+        var nm = storeName(st);
+        var jpSpan = nm===st.jp ? "" : '<span class="jp">'+st.jp+"</span>";
         return '<button type="button" class="store-row" data-store="'+st.id+'" aria-pressed="'+(state.storeId===st.id)+'">'
-          + '<span class="sn"><b>'+storeName(st)+'<span class="jp">'+st.jp+"</span></b><span>"+sub+"</span></span>"
+          + '<span class="sn"><b>'+nm+jpSpan+"</b><span>"+sub+"</span></span>"
           + '<span class="fee-badge '+b.cls+'">'+b.main+"<small>"+b.sub+"</small></span></button>";
       }).join("");
       $("storeList").querySelectorAll("[data-store]").forEach(function(btn){
@@ -998,7 +1523,7 @@
     document.querySelectorAll("#feePresets button").forEach(function(b){
       b.setAttribute("aria-pressed", Math.abs(parseFloat(b.getAttribute("data-fee"))-feePctOfTax)<0.05 ? "true":"false");
     });
-    $("fxEq").textContent = "1 " + cur + " ≈ ¥" + rate + (state.lang==="zh" ? "（參考匯率，可修改）" : " (reference rate — edit to match your card)");
+    $("fxEq").textContent = "1 " + cur + " ≈ ¥" + rate + t.fxRef;
 
     var v = $("verdict");
     if(eligible){
@@ -1029,10 +1554,20 @@
   function applyLang(lang){
     state.lang = lang;
     var t = I18N[lang];
-    document.documentElement.lang = lang==="zh" ? "zh-Hant" : "en";
+    document.documentElement.lang = LANG_HTML[lang] || "en";
     document.title = t.docTitle;
-    $("langEn").setAttribute("aria-pressed", lang==="en" ? "true":"false");
-    $("langZh").setAttribute("aria-pressed", lang==="zh" ? "true":"false");
+    document.querySelectorAll("#langGroup button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang ? "true":"false");
+    });
+    $("langGroup").setAttribute("aria-label", t.ariaLang);
+    $("storeSort").setAttribute("aria-label", t.ariaSort);
+    $("storeCats").setAttribute("aria-label", t.ariaStoreCat);
+    $("storeList").setAttribute("aria-label", t.ariaStores);
+    $("fxCur").setAttribute("aria-label", t.ariaCurrency);
+    $("fxRate").setAttribute("aria-label", t.ariaFxRate);
+    Array.prototype.forEach.call($("fxCur").options, function(o){
+      if(t.curNames[o.value]) o.textContent = o.value+" — "+t.curNames[o.value];
+    });
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       var k = el.getAttribute("data-i18n");
       if(typeof t[k]==="string") el.textContent = t[k];
@@ -1041,10 +1576,8 @@
       var k = el.getAttribute("data-i18n-html");
       if(typeof t[k]==="string") el.innerHTML = t[k];
     });
-    if(lang==="zh" && $("fxCur").value==="USD"){
-      $("fxCur").value = "TWD";
-      $("fxRate").value = FX_DEFAULT.TWD;
-    }
+    $("fxCur").value = LANG_CUR[lang] || "USD";
+    $("fxRate").value = FX_DEFAULT[$("fxCur").value];
     renderLists();
     renderStores();
     calc();
@@ -1125,9 +1658,9 @@
     });
   });
   $("copyBtn").addEventListener("click", function(){
-    var t = I18N[state.lang], zh = state.lang==="zh";
+    var t = I18N[state.lang];
     var lines = [
-      zh ? "日本退稅試算（2026 新制）" : "Japan tax refund estimate (2026 system)",
+      t.copyTitle,
       $("oStore").textContent,
       t.rPay+": "+$("oIncl").textContent,
       t.rTax+": "+$("oTax").textContent,
@@ -1151,23 +1684,30 @@
     }
   });
 
-  $("langEn").addEventListener("click", function(){ try{localStorage.setItem("jtf-lang","en")}catch(e){} applyLang("en"); });
-  $("langZh").addEventListener("click", function(){ try{localStorage.setItem("jtf-lang","zh")}catch(e){} applyLang("zh"); });
+  document.querySelectorAll("#langGroup button").forEach(function(btn){
+    btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang")); });
+  });
 
   var sticky = document.querySelector(".stickybar");
   function onScroll(){ sticky.classList.toggle("show", window.scrollY > 520); }
   window.addEventListener("scroll", onScroll, {passive:true});
   onScroll();
 
-  var savedLang = null;
-  try{ savedLang = localStorage.getItem("jtf-lang"); }catch(e){}
-  if(savedLang === "en" || savedLang === "zh"){
-    applyLang(savedLang);
-  } else {
-    var navLangs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
-    var prefersZh = navLangs.some(function(l){ return /^zh/i.test(l); });
-    applyLang(prefersZh ? "zh" : "en");
+  function detectLang(){
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    for(var i=0;i<list.length;i++){
+      var l = String(list[i]).toLowerCase();
+      if(l.indexOf("ko")===0) return "ko";
+      if(l.indexOf("ja")===0) return "ja";
+      if(l.indexOf("zh")===0){
+        if(/hant|tw|hk|mo/.test(l)) return "zh";
+        return "cn";
+      }
+      if(l.indexOf("en")===0) return "en";
+    }
+    return "en";
   }
+  applyLang(detectLang());
 })();
 </script>
 </body>
