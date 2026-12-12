@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Japan Tax Refund Calculator 2026 — Japan Tax Free Calculator (New Refund System)</title>
+<meta name="description" content="Free Japan tax refund calculator for the new November 2026 refund system. Enter your shopping amount to see the consumption tax refund, handling fee, net amount back, and how it compares with the old tax-free system. 日本退稅計算機：2026 新制先付後退，輸入購物金額即算實退金額。" />
+<meta name="keywords" content="Japan tax refund calculator, Japan tax free calculator 2026, Japan consumption tax refund, tax free shopping Japan November 2026, 日本退稅計算機, 日本免稅新制" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f0e2; --surface:#fffdf6; --surface2:#efe5d0;
+    --ink:#28201a; --muted:#6e6050; --line:#ddd0b8;
+    --accent:#b93a2b; --accent-ink:#ffffff; --accent-soft:#f9e7df;
+    --navy:#26436b; --good:#2e6b4f; --good-soft:#e4eee1;
+    --warn:#8a5a12; --warn-soft:#f7ecd0;
+    --receipt:#fffdf6; --shadow:0 10px 28px rgba(80,58,32,.12);
+    --radius:12px; --sakura:#e8a7b8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171310; --surface:#221c16; --surface2:#2c241b;
+      --ink:#f3ead8; --muted:#bfae94; --line:#4a3b29;
+      --accent:#e0684f; --accent-ink:#ffffff; --accent-soft:#3d241c;
+      --navy:#9db8d9; --good:#7fc79b; --good-soft:#1d3023;
+      --warn:#eec27a; --warn-soft:#382b12;
+      --receipt:#251e17; --shadow:0 10px 30px rgba(0,0,0,.5); --sakura:#8a5a68;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+
+  /* header */
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0 18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+  .stamp{
+    width:38px;height:38px;border-radius:9px;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-weight:900;font-size:19px;flex:none;
+    font-family:"Noto Sans TC",sans-serif; transform:rotate(-4deg);
+  }
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.04em}
+  .lang{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;min-height:36px;color:var(--muted)}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+  h1{font-size:clamp(30px,5.4vw,50px);line-height:1.08;margin:8px 0 12px;font-weight:800;letter-spacing:-.015em;max-width:16em}
+  h1 .hl{color:var(--accent)}
+  .lede{color:var(--muted);font-size:clamp(15px,2.2vw,18px);max-width:44em;margin:0 0 18px}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+  .facts li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600}
+  .facts b{color:var(--accent)}
+
+  /* layout */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+  .grid>*{min-width:0}
+  @media(min-width:900px){.grid{grid-template-columns:1.15fr .85fr}.receipt-col{position:sticky;top:20px}}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .card h2{margin:0 0 4px;font-size:19px;font-weight:800}
+  .card .sub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+  .field{margin-bottom:20px}
+  .field:last-child{margin-bottom:0}
+  label.lab{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+  label.lab .hint{font-weight:500;color:var(--muted);font-size:12.5px}
+
+  .seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+  .seg button{flex:1;min-width:0;overflow-wrap:break-word;border:0;background:transparent;border-radius:9px;padding:10px 6px;font-weight:700;font-size:14px;min-height:42px;color:var(--muted);line-height:1.25}
+  .seg button small{display:block;font-weight:500;font-size:11.5px}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(22,32,46,.14)}
+  .seg button[aria-pressed="true"] small{color:var(--accent)}
+
+  .amount-row{display:flex;align-items:stretch;gap:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+  .amount-row:focus-within{border-color:var(--accent)}
+  .yen{display:grid;place-items:center;padding:0 6px 0 16px;font-size:24px;font-weight:800;color:var(--muted)}
+  .amount-row input{
+    flex:1;min-width:0;border:0;outline:0;background:transparent;
+    font-family:"IBM Plex Mono",monospace;font-size:clamp(26px,6vw,36px);font-weight:600;
+    padding:12px 16px 12px 2px;text-align:right;min-height:60px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;min-height:36px;font-family:"IBM Plex Mono",monospace}
+  .chips button:hover{border-color:var(--accent);color:var(--accent)}
+  .mixed-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+  [hidden]{display:none !important}
+
+  .fee-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .fee-val{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:20px;color:var(--accent);white-space:nowrap}
+  input[type=range]{width:100%;accent-color:var(--accent);height:36px;margin:2px 0 0}
+  .fee-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+  .fee-presets button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 6px;font-size:12.5px;font-weight:600;min-height:48px;line-height:1.3}
+  .fee-presets button b{display:block;font-family:"IBM Plex Mono",monospace;font-size:15px}
+  .fee-presets button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .fee-note{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+
+  .fx-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .fee-presets button{min-width:0;overflow-wrap:break-word}
+  .fx-row select,.fx-row input{
+    width:100%;border:2px solid var(--line);border-radius:12px;background:var(--surface);
+    padding:11px 12px;font-weight:600;min-height:48px;outline:0;
+  }
+  .fx-row input{font-family:"IBM Plex Mono",monospace;text-align:right}
+  .fx-row select:focus,.fx-row input:focus{border-color:var(--accent)}
+  .fx-eq{color:var(--muted);font-size:13px;margin:8px 0 0;font-family:"IBM Plex Mono",monospace}
+
+  /* receipt */
+  .receipt{
+    background:var(--receipt);border:1px solid var(--line);border-radius:6px 6px 0 0;
+    padding:24px 22px 18px;box-shadow:var(--shadow);position:relative;
+    font-family:"IBM Plex Mono","Noto Sans TC",monospace;
+  }
+  .receipt::after{
+    content:"";position:absolute;left:0;right:0;bottom:-11px;height:11px;
+    background:linear-gradient(-45deg,transparent 8px,var(--receipt) 0) 0 0/16px 16px repeat-x,
+               linear-gradient(45deg,transparent 8px,var(--receipt) 0) 8px 0/16px 16px repeat-x;
+    filter:drop-shadow(0 3px 3px rgba(22,32,46,.08));
+  }
+  .receipt h2{font-family:"Archivo","Noto Sans TC",sans-serif;text-align:center;font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin:0}
+  .receipt .rsub{text-align:center;color:var(--muted);font-size:12px;margin:4px 0 16px;font-family:"Archivo","Noto Sans TC",sans-serif}
+  .rline{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:14.5px}
+  .rline .k{color:var(--muted);font-family:"Archivo","Noto Sans TC",sans-serif}
+  .rline .v{font-weight:600;white-space:nowrap}
+  .rline.neg .v{color:var(--accent)}
+  .rdash{border-top:2px dashed var(--line);margin:10px 0}
+  .net{text-align:center;padding:8px 0 2px}
+  .net .k{font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .net .big{font-size:clamp(38px,9vw,52px);font-weight:600;color:var(--good);line-height:1.15}
+  .net .fx{color:var(--muted);font-size:14px}
+  .verdict{
+    margin-top:16px;border-radius:12px;padding:13px 15px;font-size:14px;
+    font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:600;line-height:1.5;
+  }
+  .verdict.ok{background:var(--good-soft);color:var(--good)}
+  .verdict.no{background:var(--warn-soft);color:var(--warn)}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:10px}
+  .progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s ease}
+  .compare{margin-top:18px;background:var(--surface2);border-radius:12px;padding:14px 15px;font-family:"Archivo","Noto Sans TC",sans-serif}
+  .compare h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .compare .rline{font-size:14px;padding:4px 0}
+  .compare .diff .v{color:var(--accent);font-weight:800}
+  .receipt .fine{color:var(--muted);font-size:11.5px;text-align:center;margin:16px 0 4px;font-family:"Archivo","Noto Sans TC",sans-serif;line-height:1.6}
+
+  /* placeholders */
+  .slot{
+    border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;
+    color:var(--muted);background:var(--surface);
+  }
+  .slot .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .slot p{margin:0;font-size:14px}
+  .slot-row{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+  @media(min-width:760px){.slot-row{grid-template-columns:1fr 1fr}}
+
+  /* content sections */
+  section.block{margin-top:44px}
+  section.block>h2{font-size:clamp(22px,4vw,30px);font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+  section.block>.sub{color:var(--muted);margin:0 0 20px;max-width:46em}
+  .steps{display:grid;grid-template-columns:1fr;gap:14px;counter-reset:step}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1020px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .step .n{
+    width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--bg);
+    display:grid;place-items:center;font-weight:800;margin-bottom:12px;font-family:"IBM Plex Mono",monospace;
+  }
+  @media(prefers-color-scheme:dark){.step .n{color:#0d131b}}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+
+  .tblwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:13px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+  thead th{border-top:0;background:var(--surface2);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  td:first-child{font-weight:700;white-space:nowrap}
+  @media(max-width:640px){
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    tr{border-top:1px solid var(--line);padding:8px 0}
+    tr:first-child{border-top:0}
+    td{border-top:0;padding:4px 16px}
+    td::before{content:attr(data-h) " · ";color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+    td:first-child::before{content:""}
+    td:first-child{font-size:15.5px}
+  }
+
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+  summary{padding:16px 18px;font-weight:700;cursor:pointer;min-height:52px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;color:var(--accent);font-weight:800;flex:none}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 18px;color:var(--muted);font-size:14.5px}
+  details .a p{margin:0 0 8px}
+
+  .notes{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
+  @media(min-width:760px){.notes{grid-template-columns:1fr 1fr}}
+  .notes li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 17px;font-size:14.5px}
+  .notes b{color:var(--accent)}
+
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px}
+  footer a{color:var(--navy);font-weight:600}
+  footer ul{margin:8px 0;padding-left:18px}
+  footer li{margin:4px 0}
+
+  /* mobile sticky summary */
+  .stickybar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;
+    background:var(--surface);border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    justify-content:space-between;align-items:center;gap:12px;
+    box-shadow:0 -6px 20px rgba(22,32,46,.12);
+  }
+  .stickybar .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stickybar .v{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600;color:var(--good);line-height:1.1}
+  .stickybar a{background:var(--accent);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 18px;font-size:14px;min-height:44px;display:grid;place-items:center}
+  @media(max-width:899px){.stickybar.show{display:flex}body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+
+  /* ===== Japanese theme: washi, shu-iro, sumi, seigaiha ===== */
+  body{
+    font-family:"Noto Sans TC","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+    background-image:
+      radial-gradient(rgba(122,92,58,.055) 1px,transparent 1.4px),
+      radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.4px),
+      radial-gradient(rgba(122,92,58,.04) 1px,transparent 1.2px);
+    background-size:23px 23px,14px 14px,37px 37px;
+    background-position:0 0,7px 9px,19px 3px;
+  }
+  @media(prefers-color-scheme:dark){
+    body{background-image:
+      radial-gradient(rgba(230,205,160,.05) 1px,transparent 1.4px),
+      radial-gradient(rgba(0,0,0,.35) 1px,transparent 1.4px);}
+  }
+  h1,.card h2,section.block>h2,.step h3,summary,.brand .bname{
+    font-family:"Shippori Mincho","Noto Serif TC","Hiragino Mincho ProN",serif;
+  }
+  h1{font-weight:800;letter-spacing:.01em}
+  .brand .bname{font-size:18px;font-weight:800}
+  .stamp{border-radius:7px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);font-family:"Shippori Mincho",serif}
+  .pattern-strip{height:18px;margin:0 0 22px;opacity:.9;
+    background:
+      radial-gradient(circle at 50% 0,transparent 60%,rgba(38,67,107,.34) 61% 67%,transparent 68%) 0 0/36px 18px repeat-x,
+      radial-gradient(circle at 50% 0,transparent 60%,rgba(185,58,43,.22) 61% 67%,transparent 68%) 18px 9px/36px 18px repeat-x;}
+  @media(prefers-color-scheme:dark){.pattern-strip{filter:brightness(1.7)}}
+  .hero{position:relative}
+  .vtext{position:absolute;right:2px;top:-6px;writing-mode:vertical-rl;letter-spacing:.42em;
+    font-family:"Shippori Mincho",serif;font-weight:700;font-size:19px;color:var(--accent);opacity:.85;
+    border-right:1px solid var(--line);padding-right:12px;user-select:none}
+  .vtext small{display:block;font-size:11px;letter-spacing:.3em;color:var(--muted);margin-top:14px}
+  @media(max-width:820px){.vtext{display:none}}
+  .petal{position:absolute;color:var(--sakura);opacity:.75;pointer-events:none;user-select:none}
+  .petal.p1{right:64px;top:6px;transform:rotate(24deg)}
+  .petal.p2{right:110px;top:64px;transform:rotate(-18deg) scale(.7)}
+  .petal.p3{right:44px;top:118px;transform:rotate(48deg) scale(.55)}
+  @media(max-width:820px){.petal.p2,.petal.p3{display:none}.petal.p1{right:8px;top:-4px}}
+  .facts li{background:color-mix(in srgb,var(--surface) 82%,transparent);border-radius:4px}
+  .card{border-radius:var(--radius)}
+  .card h2::before,section.block>h2::before{content:"";display:inline-block;width:11px;height:11px;
+    background:var(--accent);border-radius:2.5px;margin-right:10px;transform:rotate(-4deg);vertical-align:baseline}
+  .seg{border-radius:10px}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+  .seg button[aria-pressed="true"] small{color:var(--sakura)}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .amount-row{border-color:var(--ink);border-radius:10px}
+  .chips button{border-radius:4px}
+  .fee-presets button{border-radius:8px}
+  .receipt{border-radius:4px 4px 0 0}
+  .receipt::before{content:"還付";position:absolute;right:14px;top:14px;writing-mode:vertical-rl;
+    font-family:"Shippori Mincho",serif;font-weight:800;font-size:14px;letter-spacing:.18em;
+    color:var(--accent);border:2px solid var(--accent);border-radius:6px;padding:7px 4px;
+    transform:rotate(5deg);opacity:.88;background:color-mix(in srgb,var(--receipt) 70%,transparent)}
+  .receipt h2{font-family:"Shippori Mincho","Noto Serif TC",serif;letter-spacing:.22em}
+  .net .big{color:var(--accent)}
+  .stickybar .v{color:var(--accent)}
+  .step{border-radius:10px}
+  .step .n{background:var(--accent);color:#fff;border-radius:7px;transform:rotate(-4deg);
+    font-family:"Shippori Mincho",serif;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+  @media(prefers-color-scheme:dark){.step .n{color:#fff}}
+  thead th{background:color-mix(in srgb,var(--navy) 14%,var(--surface));color:var(--navy)}
+  details,.notes li,.tblwrap{border-radius:10px}
+  .slot{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px}
+  .slot .tag{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line));border-radius:4px}
+  .copybtn{width:100%;margin-top:14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);
+    border-radius:8px;padding:11px;font-weight:700;min-height:46px;font-family:"Noto Sans TC",sans-serif}
+  .copybtn:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ===== store fee database ===== */
+  .store-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:10px}
+  .store-tools input[type=search],.store-tools select{
+    border:2px solid var(--line);border-radius:10px;background:var(--surface);
+    padding:11px 12px;min-height:48px;outline:0;width:100%}
+  .store-tools input[type=search]:focus,.store-tools select:focus{border-color:var(--accent)}
+  .store-cats{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+  .store-cats button{border:1px solid var(--line);background:var(--surface2);border-radius:4px;
+    padding:8px 13px;font-size:13.5px;font-weight:700;min-height:38px;color:var(--muted)}
+  .store-cats button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  @media(prefers-color-scheme:dark){.store-cats button[aria-pressed="true"]{color:#10151d}}
+  .store-list{border:1px solid var(--line);border-radius:10px;overflow:hidden auto;max-height:336px;
+    background:var(--surface);scrollbar-width:thin}
+  .store-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;
+    border-top:1px solid var(--line);background:transparent;padding:11px 13px;min-height:56px}
+  .store-row:first-child{border-top:0}
+  .store-row:hover{background:var(--surface2)}
+  .store-row[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+  .store-row .sn{min-width:0;flex:1}
+  .store-row .sn b{display:block;font-size:15px;line-height:1.3;overflow-wrap:break-word}
+  .store-row .sn b .jp{color:var(--muted);font-weight:500;font-size:12.5px;margin-left:6px;
+    font-family:"Shippori Mincho",serif;letter-spacing:.06em}
+  .store-row .sn span{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:2px}
+  .fee-badge{flex:none;text-align:center;border:1.5px solid var(--accent);color:var(--accent);
+    border-radius:6px;padding:5px 8px;min-width:74px;transform:rotate(-2deg);
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;line-height:1.25;background:var(--surface)}
+  .fee-badge small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+  .fee-badge.zero{border-color:var(--good);color:var(--good)}
+  .fee-badge.unknown{border-color:var(--warn);color:var(--warn)}
+  .store-empty{padding:22px;text-align:center;color:var(--muted);font-size:14px}
+  .store-picked{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--navy);line-height:1.55}
+  .store-note{color:var(--muted);font-size:12.5px;margin:8px 0 0;line-height:1.6}
+  .lang{flex:none}.lang button{white-space:nowrap}
+  .brand{min-width:0}.brand small{white-space:nowrap}
+  @media(max-width:560px){
+    .brand .bname{font-size:16px;white-space:nowrap}
+    .lang button{padding:8px 12px}
+    .store-tools{grid-template-columns:1fr}
+    .fee-badge{min-width:66px;font-size:13px}
+    .receipt::before{right:10px;top:10px;font-size:12px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="stamp" aria-hidden="true">税</div>
+      <div><span class="bname">Japan Tax Refund</span><small data-i18n="brandSub">Calculator · 2026 new system</small></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langEn" aria-pressed="true">EN</button>
+      <button type="button" id="langZh" aria-pressed="false">繁中</button>
+    </div>
+  </div>
+
+  <div class="pattern-strip" aria-hidden="true"></div>
+  <div class="hero">
+    <div class="vtext" aria-hidden="true">消費税還付<small>免税 ・ 還付</small></div>
+    <svg class="petal p1" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c3.2 3.4 4.6 7 3.4 10.6-.7 2.2-2 3.9-3.4 5.4-1.4-1.5-2.7-3.2-3.4-5.4C7.4 9 8.8 5.4 12 2z"/></svg>
+    <svg class="petal p2" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c3.2 3.4 4.6 7 3.4 10.6-.7 2.2-2 3.9-3.4 5.4-1.4-1.5-2.7-3.2-3.4-5.4C7.4 9 8.8 5.4 12 2z"/></svg>
+    <svg class="petal p3" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c3.2 3.4 4.6 7 3.4 10.6-.7 2.2-2 3.9-3.4 5.4-1.4-1.5-2.7-3.2-3.4-5.4C7.4 9 8.8 5.4 12 2z"/></svg>
+  <h1 data-i18n-html="h1">Japan tax refund calculator for the <span class="hl">2026 refund system</span></h1>
+  <p class="lede" data-i18n="lede">Since 1 November 2026, Japan no longer removes consumption tax at the till. You pay the full price, then claim the tax back after Customs confirms your goods are leaving Japan — minus whatever handling fee the shop charges. Enter your shopping total to see exactly how much comes back.</p>
+
+  <ul class="facts">
+    <li data-i18n-html="fact1">Minimum <b>¥5,000</b> before tax, same store, same day</li>
+    <li data-i18n-html="fact2">Tax rates <b>10%</b> standard · <b>8%</b> food &amp; soft drinks</li>
+    <li data-i18n-html="fact3">Customs check within <b>90 days</b> of purchase</li>
+    <li data-i18n-html="fact4">Handling fee <b>0–25%</b> of the tax, set by each shop</li>
+  </ul>
+  </div>
+
+  <div class="grid">
+    <!-- INPUTS -->
+    <div class="card" id="calculator">
+      <h2 data-i18n="calcTitle">Calculate your refund</h2>
+      <p class="sub" data-i18n="calcSub">Results update instantly. Amounts are per store, per day — that is how the ¥5,000 minimum is judged.</p>
+
+      <div class="field">
+        <label class="lab" data-i18n="priceTypeLab">The price you enter is…</label>
+        <div class="seg" id="priceTypeSeg" role="group">
+          <button type="button" data-val="incl" aria-pressed="true"><span data-i18n="incl">Tax included</span><small data-i18n="inclSub">price on the tag / receipt</small></button>
+          <button type="button" data-val="excl" aria-pressed="false"><span data-i18n="excl">Tax excluded</span><small data-i18n="exclSub">pre-tax price</small></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lab" data-i18n="catLab">What are you buying?</label>
+        <div class="seg" id="catSeg" role="group">
+          <button type="button" data-val="std" aria-pressed="true"><span data-i18n="catStd">Standard · 10%</span><small data-i18n="catStdSub">clothes, electronics, cosmetics, alcohol…</small></button>
+          <button type="button" data-val="red" aria-pressed="false"><span data-i18n="catRed">Reduced · 8%</span><small data-i18n="catRedSub">food &amp; non-alcoholic drinks</small></button>
+          <button type="button" data-val="mix" aria-pressed="false"><span data-i18n="catMix">Mixed basket</span><small data-i18n="catMixSub">both rates in one receipt</small></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lab" for="amount1" id="amount1Lab">Shopping amount (¥)</label>
+        <div class="amount-row">
+          <span class="yen" aria-hidden="true">¥</span>
+          <input id="amount1" type="text" inputmode="numeric" autocomplete="off" value="55,000" aria-describedby="chipsHint">
+        </div>
+        <div class="chips" id="chipsHint">
+          <button type="button" data-amt="5500">¥5,500</button>
+          <button type="button" data-amt="11000">¥11,000</button>
+          <button type="button" data-amt="55000">¥55,000</button>
+          <button type="button" data-amt="110000">¥110,000</button>
+          <button type="button" data-amt="1100000">¥1,100,000</button>
+        </div>
+      </div>
+
+      <div class="field" id="amount2Field" hidden>
+        <label class="lab" for="amount2" data-i18n="amount2Lab">Food &amp; soft drinks portion · 8% (¥)</label>
+        <div class="amount-row">
+          <span class="yen" aria-hidden="true">¥</span>
+          <input id="amount2" type="text" inputmode="numeric" autocomplete="off" value="5,400">
+        </div>
+        <p class="mixed-note" data-i18n="mixedNote">Under the new system both rates count together toward the ¥5,000 minimum — no more separate categories.</p>
+      </div>
+
+
+      <div class="field">
+        <label class="lab" for="storeSearch"><span data-i18n="storeLab">Pick your store — fee fills in automatically</span> <span class="hint" data-i18n="storeHint">(45 stores · checked Dec 2026)</span></label>
+        <div class="store-tools">
+          <input id="storeSearch" type="search" autocomplete="off" placeholder="Search store…">
+          <select id="storeSort" aria-label="Sort stores">
+            <option value="rec" data-i18n="sortRec">Recommended</option>
+            <option value="low" data-i18n="sortLow">Lowest fee first</option>
+          </select>
+        </div>
+        <div class="store-cats" id="storeCats" role="group" aria-label="Store category">
+          <button type="button" data-cat="all" aria-pressed="true" data-i18n="catAll">All</button>
+          <button type="button" data-cat="dept" aria-pressed="false" data-i18n="catDept">Department stores</button>
+          <button type="button" data-cat="elec" aria-pressed="false" data-i18n="catElec">Electronics</button>
+          <button type="button" data-cat="drug" aria-pressed="false" data-i18n="catDrug">Drugstores</button>
+          <button type="button" data-cat="discount" aria-pressed="false" data-i18n="catDiscount">Discount &amp; general</button>
+          <button type="button" data-cat="mall" aria-pressed="false" data-i18n="catMall">Malls &amp; outlets</button>
+          <button type="button" data-cat="duty" aria-pressed="false" data-i18n="catDuty">Duty-free</button>
+        </div>
+        <div class="store-list" id="storeList" role="group" aria-label="Stores"></div>
+        <p class="store-picked" id="storePicked"></p>
+        <p class="store-note" data-i18n="storeNote">Fees use each store's real basis — % of the tax, % of the pre-tax price, % of the tax-inclusive price, or a flat yen amount — so the estimate stays exact at both 10% and 8%. Airport cash kiosks and card/FX fees come on top. Coupons change often; the terms at the till win.</p>
+      </div>
+
+      <div class="field">
+        <div class="fee-head">
+          <label class="lab" for="feeRange" style="margin:0" data-i18n-html="feeLab">Handling fee <span class="hint">(% of the tax refunded)</span></label>
+          <span class="fee-val" id="feeVal">10.0%</span>
+        </div>
+        <input type="range" id="feeRange" min="0" max="30" step="0.1" value="10">
+        <div class="fee-presets" id="feePresets">
+          <button type="button" data-fee="0" aria-pressed="false"><b>0%</b><span data-i18n="fee0">Don Quijote — no store fee</span></button>
+          <button type="button" data-fee="10" aria-pressed="true"><b>10%</b><span data-i18n="fee10">Typical / airport cash</span></button>
+          <button type="button" data-fee="23" aria-pressed="false"><b>23%</b><span data-i18n="fee23">Takashimaya department store</span></button>
+        </div>
+        <p class="fee-note" data-i18n="feeNote">There is no government-set fee: each shop or its refund operator decides. Published fees run from 0% at Don Quijote to about 23–25% of the tax at some department stores. Ask at the till before you pay — that is when it is decided.</p>
+      </div>
+
+      <div class="field">
+        <label class="lab" data-i18n-html="fxLab">Show amounts in your currency <span class="hint">(rate is editable)</span></label>
+        <div class="fx-row">
+          <select id="fxCur" aria-label="Currency">
+            <option value="USD" selected>USD — US dollar</option>
+            <option value="TWD">TWD — Taiwan dollar</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GBP">GBP — British pound</option>
+            <option value="AUD">AUD — Australian dollar</option>
+            <option value="HKD">HKD — Hong Kong dollar</option>
+            <option value="SGD">SGD — Singapore dollar</option>
+            <option value="KRW">KRW — Korean won</option>
+            <option value="CNY">CNY — Chinese yuan</option>
+          </select>
+          <input id="fxRate" type="text" inputmode="decimal" value="155" aria-label="JPY per unit">
+        </div>
+        <p class="fx-eq" id="fxEq">1 USD = ¥155</p>
+      </div>
+    </div>
+
+    <!-- RECEIPT -->
+    <div class="receipt-col" id="result">
+      <div class="receipt" aria-live="polite">
+        <h2 data-i18n="rTitle">Refund estimate</h2>
+        <p class="rsub" data-i18n="rSub">New refund system · purchases from 1 Nov 2026</p>
+
+        <div class="rline"><span class="k" data-i18n="rPay">You pay at the shop (tax incl.)</span><span class="v" id="oIncl">¥55,000</span></div>
+        <div class="rline"><span class="k" data-i18n="rPre">Pre-tax amount</span><span class="v" id="oPre">¥50,000</span></div>
+        <div class="rline"><span class="k" data-i18n="rTax">Consumption tax you can claim</span><span class="v" id="oTax">¥5,000</span></div>
+        <div class="rline"><span class="k" data-i18n="rStore">Store / fee basis</span><span class="v" id="oStore">—</span></div>
+        <div class="rline neg"><span class="k" id="oFeeLab">Handling fee (10.0%)</span><span class="v" id="oFee">−¥500</span></div>
+        <div class="rdash"></div>
+        <div class="net">
+          <div class="k" data-i18n="rNet">You get back</div>
+          <div class="big" id="oNet">¥4,500</div>
+          <div class="fx" id="oNetFx">≈ US$29.03</div>
+        </div>
+        <div class="rdash"></div>
+        <div class="rline"><span class="k" data-i18n="rCost">Your real total cost</span><span class="v" id="oCost">¥50,500</span></div>
+        <div class="rline"><span class="k" data-i18n="rCostFx">Real cost in your currency</span><span class="v" id="oCostFx">≈ US$325.81</span></div>
+        <div class="rline"><span class="k" data-i18n="rSave">Effective saving vs. tax-incl. price</span><span class="v" id="oSave">8.2%</span></div>
+
+        <div class="verdict ok" id="verdict"></div>
+        <div class="progress" aria-hidden="true"><i id="progBar" style="width:100%"></i></div>
+
+        <div class="compare">
+          <h3 data-i18n="cmpTitle">Compared with the old system (until 31 Oct 2026)</h3>
+          <div class="rline"><span class="k" data-i18n="cmpOld">Old: paid at till, tax already removed</span><span class="v" id="oOld">¥50,000</span></div>
+          <div class="rline"><span class="k" data-i18n="cmpUp">New: extra cash tied up until refund</span><span class="v" id="oUpfront">¥5,000</span></div>
+          <div class="rline diff"><span class="k" data-i18n="cmpDiff">New system costs you extra (the fee)</span><span class="v" id="oDiff">+¥500</span></div>
+        </div>
+
+        <button type="button" class="copybtn" id="copyBtn" data-i18n="copyBtn">Copy result summary</button>
+        <p class="fine" data-i18n="rFine">Estimate only. Tax is calculated as price × 10/110 (or 8/108); shops may round differently, and card or currency-exchange fees can reduce the refund further.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slot-row">
+    <div class="slot">
+      <span class="tag">Ad placeholder</span>
+      <p data-i18n="adSlot">Advertisement slot — reserved for AdSense / display ads.</p>
+    </div>
+    <div class="slot">
+      <span class="tag">Affiliate placeholder</span>
+      <p data-i18n="affSlot">Travel affiliate slot — eSIM, hotels, airport transfers, attraction tickets.</p>
+    </div>
+  </div>
+
+  <section class="block" id="how">
+    <h2 data-i18n="howTitle">How Japan's new tax refund system works</h2>
+    <p class="sub" data-i18n="howSub">The saving is the same as before — only the timing moved. Four steps, and the airport step is the one people miss.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3 data-i18n="s1t">Pay the full price in store</h3><p data-i18n="s1p">Tell the shop you want tax-free shopping before paying, show your passport, and register how you want the refund paid (card, Alipay, WeChat Pay, or cash at the airport). You pay the tax-inclusive price — nothing comes off at the till.</p></div>
+      <div class="step"><div class="n">2</div><h3 data-i18n="s2t">Keep goods and receipts together</h3><p data-i18n="s2p">No more sealed bags, and no ¥500,000 cap on consumables. But anything you use or consume in Japan earns no refund, and you may only buy what you can personally carry out of the country.</p></div>
+      <div class="step"><div class="n">3</div><h3 data-i18n="s3t">Customs check before check-in</h3><p data-i18n="s3p">At the airport or seaport, scan your passport at a Customs kiosk in the departure lobby before checking your bags, with every item from each receipt in hand. This must happen within 90 days of purchase. Missing one item can void the whole receipt.</p></div>
+      <div class="step"><div class="n">4</div><h3 data-i18n="s4t">Refund arrives afterwards</h3><p data-i18n="s4p">Customs confirms; it does not pay. The shop or its refund operator sends the tax back by your registered method, minus its handling fee — typically weeks later, not at the airport. Cash in yen is only available at selected airports and usually carries its own fee.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="oldnew">
+    <h2 data-i18n="tblTitle">Old tax-free vs. new refund system</h2>
+    <p class="sub" data-i18n="tblSub">Which system applies is decided by the purchase date — there is no overlap period.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr>
+          <th data-i18n="thRule">Rule</th>
+          <th data-i18n="thOld">Until 31 Oct 2026</th>
+          <th data-i18n="thNew">From 1 Nov 2026</th>
+        </tr></thead>
+        <tbody id="tblBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="notes">
+    <h2 data-i18n="notesTitle">Before you shop: the fine print</h2>
+    <p class="sub" data-i18n="notesSub">The details that decide whether the refund actually lands.</p>
+    <ul class="notes" id="notesList"></ul>
+  </section>
+
+  <section class="block" id="faq">
+    <h2 data-i18n="faqTitle">Japan tax free shopping 2026 — FAQ</h2>
+    <p class="sub" data-i18n="faqSub">Quick answers for the new refund method.</p>
+    <div id="faqList"></div>
+  </section>
+
+  <div class="slot" style="margin-top:36px">
+    <span class="tag">Affiliate placeholder</span>
+    <p data-i18n="affSlot2">Travel affiliate slot — Japan rail passes, hotels near the airport, travel insurance.</p>
+  </div>
+
+  <footer>
+    <p data-i18n="foot1">Rules checked December 2026 against Japan's National Tax Agency and Japan Tourism Agency guidance as reported by the sources below. Store fees change — the terms the shop gives you on the day win. This page is an estimate tool, not tax or legal advice.</p>
+    <p><strong data-i18n="footSrc">Sources</strong></p>
+    <ul>
+      <li><a href="https://www.staygo.jp/blog-japan-tax-free-shopping-refund" target="_blank" rel="noopener">STAYGO — Japan Tax-Free Shopping 2026: How the New Refund System Works</a></li>
+      <li><a href="https://www.smallstepsjapan.com/guides/japan-tax-refund-payment-fees-timing" target="_blank" rel="noopener">Small Steps Japan — Japan tax refund fees and timing, company by company (2026)</a></li>
+      <li><a href="https://guide.ikuracart.org/en/japan-tax-refund-fees-by-store-2026/" target="_blank" rel="noopener">IkuraCart Guide — Japan Tax Refund Fees by Store 2026</a></li>
+      <li><a href="https://www.beurlife.com/2026/11/japan_tax_refund_fee.html" target="_blank" rel="noopener">Beurlife — 日本退稅新制手續費整理（店家費率與計費基準，2026/12 更新）</a></li>
+      <li><a href="https://japantaxfree.net/en/stores" target="_blank" rel="noopener">JapanTaxFree — Japan Tax Refund Fees by Store 2026</a></li>
+      <li><a href="https://www.businessweekly.com.tw/style/blog/3015817" target="_blank" rel="noopener">商周 — 2026日本退稅新制：機場退稅流程、手續費一次看</a></li>
+    </ul>
+    <p data-i18n="foot2">Japan tax refund calculator · Japan tax free calculator 2026 · 日本退稅計算機 · 日本免稅新制試算</p>
+  </footer>
+</div>
+
+<div class="stickybar">
+  <div>
+    <div class="k" data-i18n="rNet">You get back</div>
+    <div class="v" id="stickyNet">¥4,500</div>
+  </div>
+  <a href="#result" data-i18n="stickyBtn">See breakdown</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var I18N = {
+    en: {
+      brandSub:"Calculator · 2026 new system",
+      h1:'Japan tax refund calculator for the <span class="hl">2026 refund system</span>',
+      lede:"Since 1 November 2026, Japan no longer removes consumption tax at the till. You pay the full price, then claim the tax back after Customs confirms your goods are leaving Japan — minus whatever handling fee the shop charges. Enter your shopping total to see exactly how much comes back.",
+      fact1:'Minimum <b>¥5,000</b> before tax, same store, same day',
+      fact2:'Tax rates <b>10%</b> standard · <b>8%</b> food &amp; soft drinks',
+      fact3:'Customs check within <b>90 days</b> of purchase',
+      fact4:'Handling fee <b>0–25%</b> of the tax, set by each shop',
+      calcTitle:"Calculate your refund",
+      calcSub:"Results update instantly. Amounts are per store, per day — that is how the ¥5,000 minimum is judged.",
+      priceTypeLab:"The price you enter is…",
+      incl:"Tax included", inclSub:"price on the tag / receipt",
+      excl:"Tax excluded", exclSub:"pre-tax price",
+      catLab:"What are you buying?",
+      catStd:"Standard · 10%", catStdSub:"clothes, electronics, cosmetics, alcohol…",
+      catRed:"Reduced · 8%", catRedSub:"food & non-alcoholic drinks",
+      catMix:"Mixed basket", catMixSub:"both rates in one receipt",
+      amountStd:"Shopping amount · standard 10% (¥)",
+      amountRed:"Shopping amount · food & drinks 8% (¥)",
+      amountMix1:"Standard goods portion · 10% (¥)",
+      amount2Lab:"Food & soft drinks portion · 8% (¥)",
+      mixedNote:"Under the new system both rates count together toward the ¥5,000 minimum — no more separate categories.",
+      feeLab:'Handling fee <span class="hint">(% of the tax refunded)</span>',
+      fee0:"Don Quijote — no store fee",
+      fee10:"Typical / airport cash",
+      fee23:"Takashimaya department store",
+      storeLab:"Pick your store — fee fills in automatically",
+      storeHint:"(45 stores · checked Dec 2026)",
+      storeSearchPh:"Search store, e.g. Takashimaya / 高島屋 / Bic…",
+      sortRec:"Recommended", sortLow:"Lowest fee first",
+      catAll:"All", catDept:"Department stores", catElec:"Electronics", catDrug:"Drugstores",
+      catDiscount:"Discount & general", catMall:"Malls & outlets", catDuty:"Duty-free",
+      storeNote:"Fees use each store's real basis — % of the tax, % of the pre-tax price, % of the tax-inclusive price, or a flat yen amount — so the estimate stays exact at both 10% and 8%. Airport cash kiosks and card/FX fees come on top. Coupons change often; the terms at the till win.",
+      storeNone:"No store picked — using the manual fee below. Pick a store above and its real fee basis applies.",
+      storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — drag the slider below to override manually.";},
+      storeUnknown:function(name){return "⚠ "+name+" does not publish its fee rate. The manual fee below is used — ask at the till what percent, and of what.";},
+      storeEmpty:"No store matches. Try another keyword or category.",
+      rStore:"Store / fee basis", manualFee:"Manual fee",
+      copyBtn:"Copy result summary", copied:"Copied ✓",
+      feeNote:"There is no government-set fee: each shop or its refund operator decides. Published fees run from 0% at Don Quijote to about 23–25% of the tax at some department stores. Ask at the till before you pay — that is when it is decided.",
+      fxLab:'Show amounts in your currency <span class="hint">(rate is editable)</span>',
+      rTitle:"Refund estimate",
+      rSub:"New refund system · purchases from 1 Nov 2026",
+      rPay:"You pay at the shop (tax incl.)",
+      rPre:"Pre-tax amount",
+      rTax:"Consumption tax you can claim",
+      rFee:function(p){return "Handling fee ("+p+"%)";},
+      rNet:"You get back",
+      rCost:"Your real total cost",
+      rCostFx:"Real cost in your currency",
+      rSave:"Effective saving vs. tax-incl. price",
+      verdictOk:function(pre){return "✓ Eligible — pre-tax total "+pre+" clears the ¥5,000 minimum (same store, same day).";},
+      verdictNo:function(pre,short){return "✕ Not yet eligible — pre-tax total is "+pre+". Add "+short+" more (pre-tax, same store, same day) to reach ¥5,000. Figures above show what the refund would be.";},
+      cmpTitle:"Compared with the old system (until 31 Oct 2026)",
+      cmpOld:"Old: paid at till, tax already removed",
+      cmpUp:"New: extra cash tied up until refund",
+      cmpDiff:"New system costs you extra (the fee)",
+      rFine:"Estimate only. Tax is calculated as price × 10/110 (or 8/108); shops may round differently, and card or currency-exchange fees can reduce the refund further.",
+      adSlot:"Advertisement slot — reserved for AdSense / display ads.",
+      affSlot:"Travel affiliate slot — eSIM, hotels, airport transfers, attraction tickets.",
+      affSlot2:"Travel affiliate slot — Japan rail passes, hotels near the airport, travel insurance.",
+      howTitle:"How Japan's new tax refund system works",
+      howSub:"The saving is the same as before — only the timing moved. Four steps, and the airport step is the one people miss.",
+      s1t:"Pay the full price in store",
+      s1p:"Tell the shop you want tax-free shopping before paying, show your passport, and register how you want the refund paid (card, Alipay, WeChat Pay, or cash at the airport). You pay the tax-inclusive price — nothing comes off at the till.",
+      s2t:"Keep goods and receipts together",
+      s2p:"No more sealed bags, and no ¥500,000 cap on consumables. But anything you use or consume in Japan earns no refund, and you may only buy what you can personally carry out of the country.",
+      s3t:"Customs check before check-in",
+      s3p:"At the airport or seaport, scan your passport at a Customs kiosk in the departure lobby before checking your bags, with every item from each receipt in hand. This must happen within 90 days of purchase. Missing one item can void the whole receipt.",
+      s4t:"Refund arrives afterwards",
+      s4p:"Customs confirms; it does not pay. The shop or its refund operator sends the tax back by your registered method, minus its handling fee — typically weeks later, not at the airport. Cash in yen is only available at selected airports and usually carries its own fee.",
+      tblTitle:"Old tax-free vs. new refund system",
+      tblSub:"Which system applies is decided by the purchase date — there is no overlap period.",
+      thRule:"Rule", thOld:"Until 31 Oct 2026", thNew:"From 1 Nov 2026",
+      table:[
+        ["Price at the till","Tax removed — you pay the pre-tax price","Full tax-inclusive price; tax refunded later"],
+        ["Minimum spend","¥5,000 before tax, general goods and consumables counted separately","¥5,000 before tax, same store, same day — all goods counted together"],
+        ["Consumables cap","¥500,000 per store per day, sealed special packaging","Cap and sealed packaging abolished"],
+        ["Departure deadline","Take goods out when you leave (30 days for consumables)","Customs confirmation within 90 days of purchase"],
+        ["Handling fee","Department-store counters often ~1.5%","Set by each shop: 0% to ~25% of the tax refunded"],
+        ["When you get the money","Instantly, at the register","After departure, by card / wallet / airport cash"]
+      ],
+      notesTitle:"Before you shop: the fine print",
+      notesSub:"The details that decide whether the refund actually lands.",
+      notes:[
+        "<b>Eligibility:</b> non-residents on a Temporary Visitor (or similar short-stay) status. Japanese nationals living abroad for 2+ years can also qualify with proof.",
+        "<b>Register at purchase:</b> you must declare tax-free shopping and register your refund method when you buy — it cannot be added afterwards. Major operators give about 180 days to complete registration details.",
+        "<b>One receipt = one transaction:</b> bring every item on the receipt to the Customs kiosk. If one item is missing or already consumed, the whole receipt can lose its refund.",
+        "<b>Not covered:</b> gold and platinum bars/coins, goods not subject to consumption tax, anything used or consumed in Japan, and goods mailed home — you must carry them out yourself.",
+        "<b>Big purchases:</b> for a single item of ¥1,000,000 or more before tax, the shop records detailed product information and Customs may ask for a certificate of authenticity or warranty.",
+        "<b>Returns can break eligibility:</b> if a return drops your same-day total below ¥5,000 before tax, the refund is lost. Many shops do not accept returns after the tax-free procedure."
+      ],
+      faqTitle:"Japan tax free shopping 2026 — FAQ",
+      faqSub:"Quick answers for the new refund method.",
+      faq:[
+        ["How much tax do I get back in Japan?","The consumption tax you paid: 10% on most goods, 8% on food and non-alcoholic drinks — minus the shop's handling fee. On a ¥55,000 tax-inclusive purchase at 10%, the tax inside the price is ¥5,000 (price × 10/110, i.e. 9.09% of what you paid, not 10%). With a 10% handling fee you would receive ¥4,500 back."],
+        ["Is the ¥5,000 minimum still there?","Yes. The minimum stays at ¥5,000 before tax, per store, per day. What changed is that all goods now count together — general goods and consumables are no longer judged separately. A ¥5,280 tax-inclusive item at 10% is only ¥4,800 before tax, so on its own it does not qualify."],
+        ["What handling fee will I pay?","It depends entirely on the shop — the government sets no fee and charges none. Published examples: Don Quijote charges no store fee (airport cash excepted), UNIQLO deducts about 10% of the refund, airport cash counters about 10%, and Takashimaya deducts 23% of the tax (21% when pre-tax purchases reach ¥1,000,000). Card and currency-exchange fees may come on top."],
+        ["Where and when do I get the money?","Customs at the airport only confirms your goods are leaving — it never pays you. The shop or its refund operator pays afterwards by the method you registered (credit/debit card, Alipay, WeChat Pay, bank transfer), typically within a few weeks to about two months. Yen cash is available only at selected airports and usually has its own fee."],
+        ["What do I need at the airport?","Your passport, your receipts, and every purchased item, presented at a Customs kiosk in the departure lobby before you check in your bags — within 90 days of the purchase date. Some airports support Visit Japan Web for the declaration."],
+        ["Can I still get tax off at the register?","No. For purchases on or after 1 November 2026 the refund method is the only system. Purchases made on or before 31 October 2026 stay under the old rules whenever you fly home."]
+      ],
+      foot1:"Rules checked December 2026 against Japan's National Tax Agency and Japan Tourism Agency guidance as reported by the sources below. Store fees change — the terms the shop gives you on the day win. This page is an estimate tool, not tax or legal advice.",
+      footSrc:"Sources",
+      foot2:"Japan tax refund calculator · Japan tax free calculator 2026 · 日本退稅計算機 · 日本免稅新制試算",
+      stickyBtn:"See breakdown",
+      docTitle:"Japan Tax Refund Calculator 2026 — Japan Tax Free Calculator (New Refund System)"
+    },
+    zh: {
+      brandSub:"計算機 · 2026 退稅新制",
+      h1:'日本退稅計算機：<span class="hl">2026 先付後退新制</span>實退多少？',
+      lede:"2026 年 11 月 1 日起，日本免稅購物不再結帳直接扣稅：先付含稅全額，出境時經海關確認商品離境後，再由店家或退稅業者退回消費稅，並扣除各店自訂的手續費。輸入購物金額，立刻算出實際能拿回多少。",
+      fact1:'門檻：同店同日未稅 <b>¥5,000</b>',
+      fact2:'稅率：一般 <b>10%</b> · 食品飲料 <b>8%</b>',
+      fact3:'購物後 <b>90 天</b>內完成海關確認',
+      fact4:'手續費：退稅額的 <b>0–25%</b>，各店自訂',
+      calcTitle:"試算你的退稅",
+      calcSub:"即時計算。金額以「同一家店、同一天」為單位，因為 ¥5,000 門檻就是這樣認定的。",
+      priceTypeLab:"你輸入的價格是…",
+      incl:"含稅價", inclSub:"標價／收據上的金額",
+      excl:"未稅價", exclSub:"稅抜價格",
+      catLab:"買的是什麼？",
+      catStd:"一般商品 · 10%", catStdSub:"服飾、家電、化妝品、酒類…",
+      catRed:"食品飲料 · 8%", catRedSub:"食品與不含酒精飲料",
+      catMix:"混合購物", catMixSub:"同一張收據兩種稅率",
+      amountStd:"購物金額 · 一般商品 10%（¥）",
+      amountRed:"購物金額 · 食品飲料 8%（¥）",
+      amountMix1:"一般商品部分 · 10%（¥）",
+      amount2Lab:"食品飲料部分 · 8%（¥）",
+      mixedNote:"新制取消一般品／消耗品分類，兩種稅率合併計算 ¥5,000 門檻。",
+      feeLab:'手續費 <span class="hint">（占退稅額比例）</span>',
+      fee0:"唐吉訶德 — 店家免收",
+      fee10:"常見水準／機場現金",
+      fee23:"高島屋百貨",
+      storeLab:"選擇店家 — 手續費自動帶入",
+      storeHint:"（45 間店 · 2026/12 查證）",
+      storeSearchPh:"搜尋店家，如：高島屋／唐吉訶德／Bic…",
+      sortRec:"推薦排序", sortLow:"手續費低到高",
+      catAll:"全部", catDept:"百貨公司", catElec:"電器店", catDrug:"藥妝店",
+      catDiscount:"折扣・生活雜貨", catMall:"商場／Outlet", catDuty:"免稅店",
+      storeNote:"手續費依各店真實計費基準計算——退稅額％、未稅價％、含稅價％或每筆定額——所以 10% 與 8% 稅率都算得準。機場領現金與信用卡／匯率費用另計。優惠券常變動，以結帳當下店家說明為準。",
+      storeNone:"尚未選店 — 使用下方手動手續費。選一家店，就會套用它真實的計費基準。",
+      storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — 拖動下方滑桿可改手動調整。";},
+      storeUnknown:function(name){return "⚠ "+name+" 未公布手續費率，目前使用下方手動費率 — 結帳時請問清楚收幾％、以什麼為基準。";},
+      storeEmpty:"找不到符合的店家，換個關鍵字或分類試試。",
+      rStore:"店家／計費基準", manualFee:"手動費率",
+      copyBtn:"複製試算結果", copied:"已複製 ✓",
+      feeNote:"手續費沒有政府公定價，由各店或其退稅業者自訂：公開費率從唐吉訶德的 0% 到部分百貨約退稅額的 23–25%。結帳前先問清楚——那一刻就決定了。",
+      fxLab:'換算成你的幣別 <span class="hint">（匯率可手動調整）</span>',
+      rTitle:"退稅試算結果",
+      rSub:"新制（先付後退）· 2026/11/1 起購買適用",
+      rPay:"店內支付（含稅全額）",
+      rPre:"未稅金額",
+      rTax:"可申請退回的消費稅",
+      rFee:function(p){return "手續費（"+p+"%）";},
+      rNet:"實際退回",
+      rCost:"實際總成本",
+      rCostFx:"實際成本（你的幣別）",
+      rSave:"相對含稅價的實際省幅",
+      verdictOk:function(pre){return "✓ 符合資格 — 未稅總額 "+pre+" 已達同店同日 ¥5,000 門檻。";},
+      verdictNo:function(pre,short){return "✕ 尚未達門檻 — 未稅總額 "+pre+"，同店同日再買 "+short+"（未稅）即可達 ¥5,000。以上為達門檻時的試算。";},
+      cmpTitle:"與舊制比較（2026/10/31 前購買）",
+      cmpOld:"舊制：結帳直接付未稅價",
+      cmpUp:"新制：退稅前多墊的現金",
+      cmpDiff:"新制多付的成本（手續費）",
+      rFine:"僅供估算。退稅額以含稅價 × 10/110（或 8/108）計算；各店進位方式可能不同，信用卡與換匯費用也可能再扣減退款。",
+      adSlot:"廣告版位 — 預留 AdSense／聯播網廣告。",
+      affSlot:"旅遊聯盟版位 — eSIM、飯店、機場接送、景點票券。",
+      affSlot2:"旅遊聯盟版位 — JR Pass、機場周邊飯店、旅遊保險。",
+      howTitle:"日本退稅新制流程",
+      howSub:"省下的稅一樣多，只是時機往後移。四個步驟，機場那步最容易漏掉。",
+      s1t:"店內先付含稅全額",
+      s1p:"結帳前先告知要辦理退稅、出示護照，並登錄退款方式（信用卡、支付寶、微信支付或機場現金）。店內支付含稅價，櫃台不再直接扣稅。",
+      s2t:"商品與收據留好",
+      s2p:"不再需要密封袋，消耗品 ¥500,000 上限也取消。但在日本境內使用或消耗掉的商品不能退稅，且只能買本人出境時帶得走的數量。",
+      s3t:"託運前完成海關確認",
+      s3p:"在機場或港口出境大廳的自助終端機刷護照，帶著每張收據上的所有商品，在託運行李前完成確認，且須在購物後 90 天內。少帶一件，整張收據可能無法退稅。",
+      s4t:"退款事後入帳",
+      s4p:"海關只負責確認、不發錢。確認後由店家或退稅業者依登錄方式退回稅金並扣除手續費，通常需數週，不是在機場當場領。日圓現金僅特定機場提供，且通常另收費用。",
+      tblTitle:"舊制免稅 vs. 新制退稅",
+      tblSub:"適用哪套制度以「購買日」判定，新舊制不並行。",
+      thRule:"項目", thOld:"2026/10/31 前", thNew:"2026/11/1 起",
+      table:[
+        ["結帳價格","直接扣稅，付未稅價","付含稅全額，海關確認後退稅"],
+        ["最低消費","未稅 ¥5,000，一般品與消耗品分開計算","未稅 ¥5,000，同店同日合併計算"],
+        ["消耗品上限","每店每日 ¥500,000，須密封包裝","上限與密封包裝皆取消"],
+        ["出境期限","離境時攜出（消耗品 30 天內）","購物後 90 天內完成海關確認"],
+        ["手續費","百貨集中櫃台約 1.5%","各店自訂：退稅額的 0% 至約 25%"],
+        ["拿到錢的時機","結帳當下","出境後退回信用卡／電子錢包／機場現金"]
+      ],
+      notesTitle:"購物前必看：細則",
+      notesSub:"決定退款能不能順利入帳的關鍵細節。",
+      notes:[
+        "<b>資格：</b>以短期停留（如觀光）入境的非居民；旅居海外 2 年以上的日本國籍者備齊證明也可辦理。",
+        "<b>購買當下登錄：</b>退稅與退款方式必須在購物時辦理，事後不能補登錄。主要退稅業者約給 180 天完成登錄資料。",
+        "<b>一張收據一筆交易：</b>海關確認時要帶齊收據上所有商品；少一件或已消耗，整張收據可能失去退稅資格。",
+        "<b>不適用：</b>金條、白金條與金幣等貴金屬、本來就不課消費稅的商品、在日本境內使用／消耗的商品，以及郵寄回國的商品——必須本人攜帶出境。",
+        "<b>高價商品：</b>單價未稅 ¥1,000,000 以上，店家須登錄商品詳細資訊，海關可能要求出示真品證明或保固書。",
+        "<b>退貨可能破壞資格：</b>若退換貨使同日未稅總額低於 ¥5,000，即失去退稅資格；許多店家在辦理退稅手續後不接受退貨。"
+      ],
+      faqTitle:"日本退稅新制常見問題",
+      faqSub:"2026 先付後退制度快速解答。",
+      faq:[
+        ["在日本買東西實際能退多少？","退回你付的消費稅：一般商品 10%、食品與不含酒精飲料 8%，再扣店家手續費。例如含稅 ¥55,000（10% 稅率），價格內含的稅是 ¥5,000（以含稅價 × 10/110 計，是實付金額的 9.09%，不是 10%）；若手續費 10%，實際退回 ¥4,500。"],
+        ["¥5,000 門檻還在嗎？","還在：同店同日未稅滿 ¥5,000。改變的是一般品與消耗品不再分開計算，全部合併。注意門檻以未稅價認定——含稅 ¥5,280 的商品（10%）未稅只有 ¥4,800，單買並不符合資格。"],
+        ["手續費大概多少？","完全看店家，政府不收費也不訂價。公開例子：唐吉訶德店家免收（機場現金除外）、UNIQLO 約扣退稅額 10%、機場現金櫃台約 10%、高島屋扣退稅額 23%（未稅總額達 ¥1,000,000 降為 21%），另可能加信用卡與換匯費用。"],
+        ["錢在哪裡領、多久入帳？","機場海關只確認商品出境、不發錢。確認後由店家或退稅業者依登錄方式退款（信用卡、支付寶、微信支付、銀行匯款），通常數週至約兩個月。日圓現金僅特定機場提供，且通常另收手續費。"],
+        ["出境時要準備什麼？","護照、收據，以及購買的全部商品，在購物後 90 天內、託運行李前，於出境大廳自助終端機完成海關確認。部分機場可使用 Visit Japan Web 申報。"],
+        ["還能結帳直接免稅嗎？","不行。2026 年 11 月 1 日起購買的商品一律適用先付後退新制；10 月 31 日前購買的則照舊制，不論何時出境。"]
+      ],
+      foot1:"規則於 2026 年 12 月依日本國稅廳與觀光廳說明核對（來源如下）。各店手續費會變動，以購物當天店家說明為準。本頁僅供試算，非稅務或法律建議。",
+      footSrc:"資料來源",
+      foot2:"Japan tax refund calculator · Japan tax free calculator 2026 · 日本退稅計算機 · 日本免稅新制試算",
+      stickyBtn:"看明細",
+      docTitle:"日本退稅計算機 2026 — Japan Tax Refund Calculator（先付後退新制）"
+    }
+  };
+
+  var FX_DEFAULT = {USD:155, TWD:4.9, EUR:168, GBP:196, AUD:100, HKD:19.9, SGD:115, KRW:0.11, CNY:21.5};
+  var FX_SYMBOL = {USD:"US$", TWD:"NT$", EUR:"€", GBP:"£", AUD:"A$", HKD:"HK$", SGD:"S$", KRW:"₩", CNY:"¥"};
+
+  var state = { lang:"en", priceType:"incl", cat:"std", fee:10, storeId:null, storeCat:"all", storeQuery:"", storeSort:"rec" };
+  var $ = function(id){ return document.getElementById(id); };
+
+  function parseNum(s){ var n = parseFloat(String(s).replace(/[^0-9.]/g,"")); return isNaN(n)?0:n; }
+  function fmtYen(n){ return "¥" + Math.round(n).toLocaleString("en-US"); }
+  function fmtFx(n, cur){
+    var dec = (cur==="KRW"||cur==="TWD") ? 0 : 2;
+    return "≈ " + FX_SYMBOL[cur] + n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  }
+
+
+  /* Store fee database. feeType basis: tax=% of tax refunded, pre=% of pre-tax price,
+     incl=% of tax-inclusive price, fixed=flat yen per receipt, unknown=not published.
+     src: official = store's own page; reported = travel-media/operator roundups, Dec 2026. */
+  var STORES = [
+    {id:"takashimaya",cat:"dept",en:"Takashimaya",zh:"高島屋",jp:"高島屋",kw:"takashimaya department",feeType:"tax",fee:23,src:"official",discEn:"Guest discounts vary by store",discZh:"訪日客優惠依分店而定",noteEn:"21% of tax when pre-tax total ≥ ¥1,000,000",noteZh:"未稅合計滿 ¥1,000,000 降為退稅額 21%"},
+    {id:"daimaru",cat:"dept",en:"Daimaru Matsuzakaya",zh:"大丸・松坂屋",jp:"大丸・松坂屋",kw:"daimaru matsuzakaya",feeType:"pre",fee:2.3,src:"official",discEn:"—",discZh:"—",noteEn:"Up to 2.3% of pre-tax price",noteZh:"最高未稅價 2.3%"},
+    {id:"isetan",cat:"dept",en:"Isetan Mitsukoshi",zh:"三越伊勢丹",jp:"三越伊勢丹",kw:"isetan mitsukoshi",feeType:"pre",fee:1.55,src:"reported",discEn:"5% REWARDS app discount (exclusions apply)",discZh:"App REWARDS 95 折（部分品牌除外）",noteEn:"Official page does not publish the rate; 1.55% is the reported figure",noteZh:"官網未公布費率，1.55% 為公開整理資料"},
+    {id:"hankyu",cat:"dept",en:"Hankyu",zh:"阪急百貨",jp:"阪急百貨店",kw:"hankyu osaka umeda",feeType:"pre",fee:2.3,src:"reported",discEn:"—",discZh:"—",noteEn:"Tiered: 2.1% from ¥1,000,000 pre-tax",noteZh:"級距式：未稅滿 ¥1,000,000 為 2.1%"},
+    {id:"hanshin",cat:"dept",en:"Hanshin",zh:"阪神百貨",jp:"阪神百貨店",kw:"hanshin osaka",feeType:"pre",fee:1.55,src:"reported",discEn:"—",discZh:"—"},
+    {id:"matsuya",cat:"dept",en:"Matsuya Ginza",zh:"松屋銀座",jp:"松屋銀座",kw:"matsuya ginza",feeType:"incl",fee:2.15,src:"official",discEn:"—",discZh:"—"},
+    {id:"seibu",cat:"dept",en:"Seibu & Sogo",zh:"西武・崇光",jp:"西武・そごう",kw:"seibu sogo",feeType:"unknown",fee:0,src:"official",discEn:"—",discZh:"—",noteEn:"Fee charged, rate not published",noteZh:"會收手續費，未公布費率"},
+    {id:"tobu",cat:"dept",en:"Tobu (Ikebukuro)",zh:"東武百貨（池袋）",jp:"東武百貨店",kw:"tobu ikebukuro",feeType:"pre",fee:1,src:"reported",discEn:"5% coupon (food excluded)",discZh:"5% 優惠券（食品除外）"},
+    {id:"keio",cat:"dept",en:"Keio (Shinjuku)",zh:"京王百貨（新宿）",jp:"京王百貨店",kw:"keio shinjuku",feeType:"pre",fee:1.5,src:"reported",discEn:"5% coupon (food excluded)",discZh:"5% 優惠券（食品除外）"},
+    {id:"odakyu",cat:"dept",en:"Odakyu (Shinjuku)",zh:"小田急百貨（新宿）",jp:"小田急百貨店",kw:"odakyu shinjuku",feeType:"pre",fee:1.5,src:"reported",discEn:"6% coupon (food excluded)",discZh:"6% 優惠券（食品除外）"},
+    {id:"marui",cat:"dept",en:"Marui OIOI",zh:"丸井百貨 OIOI",jp:"丸井",kw:"marui oioi",feeType:"pre",fee:1.55,src:"reported",discEn:"—",discZh:"—"},
+    {id:"lumine",cat:"dept",en:"LUMINE",zh:"LUMINE",jp:"ルミネ",kw:"lumine shinjuku",feeType:"tax",fee:24.2,src:"reported",discEn:"—",discZh:"—"},
+    {id:"bic",cat:"elec",en:"Bic Camera",zh:"Bic Camera 必酷",jp:"ビックカメラ",kw:"bic camera electronics",feeType:"tax",fee:0,src:"official",discEn:"Coupon up to 7% off (electronics/camera/toys), 5% / 3% other lines",discZh:"優惠券最高 7%（家電相機玩具）、其他品類 5%／3%",noteEn:"Store absorbs the fee; airport cash extra",noteZh:"店家吸收手續費；機場領現金另收"},
+    {id:"yodobashi",cat:"elec",en:"Yodobashi Camera",zh:"Yodobashi 友都八喜",jp:"ヨドバシカメラ",kw:"yodobashi camera",feeType:"pre",fee:2.3,src:"reported",discEn:"No visitor coupon; in-store cash refund at 11 stores",discZh:"無訪日客優惠券；11 間門市可店內領現",noteEn:"Official page does not publish the rate",noteZh:"官網未公布費率，為公開整理資料"},
+    {id:"yamada",cat:"elec",en:"Yamada Denki LABI",zh:"山田電機 LABI",jp:"ヤマダデンキ",kw:"yamada labi",feeType:"tax",fee:0,src:"reported",discEn:"7% coupon (electronics)",discZh:"7% 優惠券（電器）"},
+    {id:"edion",cat:"elec",en:"EDION",zh:"愛電王 EDION",jp:"エディオン",kw:"edion",feeType:"fixed",fee:210,src:"reported",discEn:"7% coupon (electronics)",discZh:"7% 優惠券（電器）"},
+    {id:"joshin",cat:"elec",en:"Joshin",zh:"上新電機",jp:"ジョーシン",kw:"joshin osaka kyoto",feeType:"pre",fee:1,src:"reported",discEn:"8% coupon (models/toys, Osaka & Kyoto)",discZh:"8% 優惠券（模型玩具，大阪京都）"},
+    {id:"kojima",cat:"elec",en:"Kojima",zh:"小島電器 Kojima",jp:"コジマ",kw:"kojima",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—"},
+    {id:"sofmap",cat:"elec",en:"Sofmap",zh:"Sofmap",jp:"ソフマップ",kw:"sofmap akihabara",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—"},
+    {id:"matsukiyo",cat:"drug",en:"Matsumoto Kiyoshi",zh:"松本清",jp:"マツモトキヨシ",kw:"matsumoto kiyoshi matsukiyo drug",feeType:"pre",fee:0.33,src:"reported",discEn:"Coupon 3% / 5% / 7% at ¥10,000 / ¥30,000 / ¥50,000",discZh:"優惠券滿 ¥10,000／30,000／50,000 折 3%／5%／7%",noteEn:"Official coupon page states a 3.3% deduction without naming the base — check the refund screen",noteZh:"官方券頁寫扣 3.3% 未註明基準，請核對退款畫面金額"},
+    {id:"cocokara",cat:"drug",en:"Cocokara Fine",zh:"Cocokara Fine",jp:"ココカラファイン",kw:"cocokara fine drug",feeType:"pre",fee:0.33,src:"reported",discEn:"Coupon up to 7%",discZh:"優惠券最高 7%"},
+    {id:"sundrug",cat:"drug",en:"Sundrug",zh:"尚都樂客 Sundrug",jp:"サンドラッグ",kw:"sundrug drug",feeType:"tax",fee:0,src:"reported",discEn:"Coupon up to 7%",discZh:"優惠券最高 7%"},
+    {id:"tsuruha",cat:"drug",en:"Tsuruha Drug",zh:"鶴羽藥妝",jp:"ツルハドラッグ",kw:"tsuruha drug",feeType:"tax",fee:0,src:"reported",discEn:"Coupon up to 7%",discZh:"優惠券最高 7%"},
+    {id:"sugi",cat:"drug",en:"Sugi Pharmacy",zh:"SUGI 杉藥局",jp:"スギ薬局",kw:"sugi pharmacy drug",feeType:"fixed",fee:160,src:"reported",discEn:"Coupon up to 8%",discZh:"優惠券最高 8%",noteEn:"Sources differ — some say the store covers the fee; ¥160/receipt is the conservative figure",noteZh:"資料不一，部分來源稱店家吸收；以每筆 ¥160 保守估算"},
+    {id:"daikoku",cat:"drug",en:"Daikoku Drug",zh:"大國藥妝",jp:"ダイコクドラッグ",kw:"daikoku drug",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—"},
+    {id:"cosmos",cat:"drug",en:"Cosmos Drugstore",zh:"COSMOS 藥妝",jp:"コスモス薬品",kw:"cosmos drug",feeType:"tax",fee:0,src:"reported",discEn:"Coupon up to 9%",discZh:"優惠券最高 9%"},
+    {id:"sapporo",cat:"drug",en:"Sapporo Drug Store",zh:"札幌藥妝",jp:"サツドラ",kw:"sapporo drug satsudora",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—",noteEn:"System charges 1% of pre-tax, offset by a 1% price cut at the till",noteZh:"系統收未稅價 1%，結帳直接降價 1% 補貼"},
+    {id:"donki",cat:"discount",en:"Don Quijote",zh:"唐吉訶德",jp:"ドン・キホーテ",kw:"don quijote donki mega",feeType:"tax",fee:0,src:"official",discEn:"Coupon 5% off ¥11,000+ tax-incl., 7% off ¥33,000+",discZh:"優惠券含稅滿 ¥11,000 折 5%、滿 ¥33,000 折 7%",noteEn:"No store fee; airport cash carries an operator fee",noteZh:"店家免收手續費；機場領現金另收業者費用"},
+    {id:"takeya",cat:"discount",en:"Takeya (Ueno)",zh:"多慶屋（上野）",jp:"多慶屋",kw:"takeya ueno",feeType:"tax",fee:0,src:"official",discEn:"—",discZh:"—"},
+    {id:"uniqlo",cat:"discount",en:"UNIQLO",zh:"UNIQLO 優衣庫",jp:"ユニクロ",kw:"uniqlo clothing",feeType:"tax",fee:10,src:"official",discEn:"—",discZh:"—",noteEn:"Officially 'about 10% deducted from the refund'",noteZh:"官方說明約扣退稅額 10%"},
+    {id:"gu",cat:"discount",en:"GU",zh:"GU",jp:"ジーユー",kw:"gu clothing",feeType:"tax",fee:10,src:"official",discEn:"—",discZh:"—"},
+    {id:"muji",cat:"discount",en:"MUJI",zh:"無印良品",jp:"無印良品",kw:"muji",feeType:"pre",fee:1.3,src:"reported",discEn:"—",discZh:"—"},
+    {id:"loft",cat:"discount",en:"Loft",zh:"Loft",jp:"ロフト",kw:"loft",feeType:"incl",fee:1.1,src:"reported",discEn:"—",discZh:"—"},
+    {id:"hands",cat:"discount",en:"Hands",zh:"Hands",jp:"ハンズ",kw:"hands tokyu",feeType:"pre",fee:0.5,src:"reported",discEn:"—",discZh:"—"},
+    {id:"3coins",cat:"discount",en:"3COINS",zh:"3COINS",jp:"スリーコインズ",kw:"3coins",feeType:"fixed",fee:320,src:"reported",discEn:"—",discZh:"—",noteEn:"Flat fee — painful on small baskets",noteZh:"定額收費，買少很不划算"},
+    {id:"shimamura",cat:"discount",en:"Shimamura",zh:"思夢樂 Shimamura",jp:"しまむら",kw:"shimamura",feeType:"pre",fee:1.3,src:"reported",discEn:"—",discZh:"—",noteEn:"Reported figures vary by store (1.3–2.5%)",noteZh:"各分店費率不一（約 1.3–2.5%）"},
+    {id:"montbell",cat:"discount",en:"mont-bell",zh:"mont-bell",jp:"モンベル",kw:"montbell outdoor",feeType:"pre",fee:2.5,src:"reported",discEn:"—",discZh:"—",noteEn:"Reported range 2–3%; department-store locations follow the store",noteZh:"公開資料約 2–3%；百貨內門市依百貨費率"},
+    {id:"animate",cat:"discount",en:"animate",zh:"animate 安利美特",jp:"アニメイト",kw:"animate anime",feeType:"pre",fee:2.1,src:"reported",discEn:"—",discZh:"—",noteEn:"Plus a withdrawal fee when cashing out the wallet",noteZh:"錢包提領另收提領費"},
+    {id:"mitsui",cat:"mall",en:"Mitsui Outlet Park",zh:"三井 Outlet Park",jp:"三井アウトレットパーク",kw:"mitsui outlet",feeType:"pre",fee:1.5,src:"reported",discEn:"Outlet prices; mall coupons vary",discZh:"Outlet 價；商場優惠依檔期"},
+    {id:"lalaport",cat:"mall",en:"LaLaport",zh:"LaLaport",jp:"ららぽーと",kw:"lalaport mall",feeType:"pre",fee:1.5,src:"reported",discEn:"—",discZh:"—"},
+    {id:"shibuya109",cat:"mall",en:"SHIBUYA109",zh:"SHIBUYA109",jp:"SHIBUYA109",kw:"shibuya109",feeType:"pre",fee:1.55,src:"reported",discEn:"—",discZh:"—"},
+    {id:"grandfront",cat:"mall",en:"Grand Front Osaka",zh:"Grand Front Osaka",jp:"グランフロント大阪",kw:"grand front osaka umeda",feeType:"pre",fee:1.5,src:"reported",discEn:"—",discZh:"—"},
+    {id:"aeon",cat:"mall",en:"AEON Mall",zh:"AEON Mall 永旺夢樂城",jp:"イオンモール",kw:"aeon mall",feeType:"pre",fee:1.5,src:"reported",discEn:"—",discZh:"—",noteEn:"Operator varies by region (Planet in Okinawa and some areas)",noteZh:"退稅業者依地區而異（沖繩等地為 Planet）"},
+    {id:"ana",cat:"duty",en:"ANA Duty Free Shop (airport)",zh:"ANA 機場免稅店",jp:"ANA DUTY FREE SHOP",kw:"ana duty free narita haneda airport",feeType:"tax",fee:0,src:"reported",discEn:"5% coupon (tobacco, alcohol, cosmetics)",discZh:"5% 優惠券（菸酒化妝品）",noteEn:"Duty-free price — no tax-refund procedure; shown for comparison",noteZh:"免稅價販售，無退稅流程；列出供比較"},
+    {id:"fasola",cat:"duty",en:"FaSoLa Duty Free (Narita)",zh:"FaSoLa 免稅店（成田）",jp:"Fa-So-La",kw:"fasola duty free narita airport",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—",noteEn:"Duty-free price — no tax-refund procedure; shown for comparison",noteZh:"免稅價販售，無退稅流程；列出供比較"}
+  ];
+  function getStore(){ for(var i=0;i<STORES.length;i++) if(STORES[i].id===state.storeId) return STORES[i]; return null; }
+  function storeName(st){ return state.lang==="zh" ? st.zh : st.en; }
+  function feeLabel(st){
+    var zh = state.lang==="zh";
+    if(st.feeType==="unknown") return zh ? "未公布" : "Not disclosed";
+    if(st.fee===0) return zh ? "0% 免手續費" : "0% no fee";
+    if(st.feeType==="fixed") return "¥"+st.fee+(zh?"／筆":" / receipt");
+    if(st.feeType==="tax") return st.fee+"% "+(zh?"退稅額":"of tax");
+    if(st.feeType==="pre") return st.fee+"% "+(zh?"未稅價":"of pre-tax")+" ≈ "+(Math.round(st.fee*100)/10)+"% "+(zh?"退稅額":"of tax");
+    return st.fee+"% "+(zh?"含稅價":"of tax-incl.")+" ≈ "+(Math.round(st.fee*110)/10)+"% "+(zh?"退稅額":"of tax");
+  }
+  function feeBadge(st){
+    var zh = state.lang==="zh";
+    if(st.feeType==="unknown") return {main:"—",sub:zh?"未公布":"undisclosed",cls:"unknown"};
+    if(st.fee===0) return {main:"0%",sub:zh?"免手續費":"no fee",cls:"zero"};
+    if(st.feeType==="fixed") return {main:"¥"+st.fee,sub:zh?"每筆定額":"flat / receipt",cls:""};
+    if(st.feeType==="tax") return {main:st.fee+"%",sub:zh?"退稅額":"of tax",cls:""};
+    if(st.feeType==="pre") return {main:st.fee+"%",sub:zh?"未稅價":"of pre-tax",cls:""};
+    return {main:st.fee+"%",sub:zh?"含稅價":"of tax-incl.",cls:""};
+  }
+  function equivTaxPct(st, taxApprox){
+    if(st.feeType==="unknown") return 999;
+    if(st.feeType==="tax") return st.fee;
+    if(st.feeType==="pre") return st.fee*10;
+    if(st.feeType==="incl") return st.fee*11;
+    return st.fee/Math.max(taxApprox||1000,1)*100;
+  }
+  function storeFeeAmt(st, incl, pre, tax){
+    if(!st || st.feeType==="unknown") return null;
+    var amt;
+    if(st.feeType==="tax"){
+      var rate = st.fee;
+      if(st.id==="takashimaya" && pre>=1000000) rate = 21;
+      amt = tax*rate/100;
+    } else if(st.feeType==="pre") amt = pre*st.fee/100;
+    else if(st.feeType==="incl") amt = incl*st.fee/100;
+    else amt = st.fee;
+    return Math.min(amt, tax);
+  }
+  function renderStores(){
+    var t = I18N[state.lang], zh = state.lang==="zh";
+    $("storeSearch").placeholder = t.storeSearchPh;
+    var q = state.storeQuery.trim().toLowerCase();
+    var list = STORES.filter(function(st){
+      if(state.storeCat!=="all" && st.cat!==state.storeCat) return false;
+      if(!q) return true;
+      return (st.en+" "+st.zh+" "+st.jp+" "+st.kw).toLowerCase().indexOf(q)>-1;
+    });
+    if(state.storeSort==="low"){
+      list = list.slice().sort(function(a,b){ return equivTaxPct(a,1000)-equivTaxPct(b,1000); });
+    }
+    if(!list.length){
+      $("storeList").innerHTML = '<div class="store-empty">'+t.storeEmpty+"</div>";
+    } else {
+      $("storeList").innerHTML = list.map(function(st){
+        var b = feeBadge(st);
+        var disc = zh ? st.discZh : st.discEn;
+        var note = zh ? st.noteZh : st.noteEn;
+        var srcTxt = st.src==="official" ? (zh?"官方公布":"official") : (zh?"公開整理・僅供參考":"reported · reference");
+        var sub = (disc && disc!=="—" ? (zh?"優惠：":"Coupon: ")+disc+" · " : "") + srcTxt + (note ? " · "+note : "");
+        return '<button type="button" class="store-row" data-store="'+st.id+'" aria-pressed="'+(state.storeId===st.id)+'">'
+          + '<span class="sn"><b>'+storeName(st)+'<span class="jp">'+st.jp+"</span></b><span>"+sub+"</span></span>"
+          + '<span class="fee-badge '+b.cls+'">'+b.main+"<small>"+b.sub+"</small></span></button>";
+      }).join("");
+      $("storeList").querySelectorAll("[data-store]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          state.storeId = state.storeId===btn.getAttribute("data-store") ? null : btn.getAttribute("data-store");
+          renderStores(); calc();
+        });
+      });
+    }
+    var st = getStore();
+    $("storePicked").textContent = !st ? t.storeNone
+      : st.feeType==="unknown" ? t.storeUnknown(storeName(st))
+      : t.storePicked(storeName(st), feeLabel(st));
+  }
+
+  function calc(){
+    var a1 = parseNum($("amount1").value);
+    var a2 = state.cat==="mix" ? parseNum($("amount2").value) : 0;
+    var r1 = state.cat==="red" ? 0.08 : 0.10;
+    var r2 = 0.08;
+    function split(amt, rate){
+      if(state.priceType==="incl"){
+        var pre = amt/(1+rate);
+        return { incl:amt, pre:pre, tax:amt-pre };
+      }
+      return { incl:amt*(1+rate), pre:amt, tax:amt*rate };
+    }
+    var p1 = split(a1,r1), p2 = split(a2,r2);
+    var incl = p1.incl+p2.incl, pre = p1.pre+p2.pre, tax = p1.tax+p2.tax;
+    var picked = getStore();
+    var storeAmt = storeFeeAmt(picked, incl, pre, tax);
+    var feeAmt = storeAmt!==null ? storeAmt : tax * state.fee/100;
+    var feePctOfTax = tax>0 ? feeAmt/tax*100 : 0;
+    var net = tax - feeAmt;
+    var cost = incl - net;
+    var eligible = pre >= 5000;
+    var cur = $("fxCur").value;
+    var rate = parseNum($("fxRate").value) || FX_DEFAULT[cur];
+    var t = I18N[state.lang];
+
+    $("oIncl").textContent = fmtYen(incl);
+    $("oPre").textContent = fmtYen(pre);
+    $("oTax").textContent = fmtYen(tax);
+    $("oFeeLab").textContent = t.rFee(feePctOfTax.toFixed(1));
+    $("oStore").textContent = picked ? storeName(picked)+" · "+feeLabel(picked) : t.manualFee+" "+state.fee.toFixed(1)+"%";
+    $("oStore").style.whiteSpace = "normal"; $("oStore").style.textAlign = "right";
+    $("oFee").textContent = "−" + fmtYen(feeAmt);
+    $("oNet").textContent = fmtYen(net);
+    $("oNetFx").textContent = fmtFx(net/rate, cur);
+    $("oCost").textContent = fmtYen(cost);
+    $("oCostFx").textContent = fmtFx(cost/rate, cur);
+    $("oSave").textContent = incl>0 ? (net/incl*100).toFixed(1)+"%" : "—";
+    $("oOld").textContent = fmtYen(pre);
+    $("oUpfront").textContent = fmtYen(tax);
+    $("oDiff").textContent = "+" + fmtYen(feeAmt);
+    $("stickyNet").textContent = fmtYen(net);
+    $("feeVal").textContent = feePctOfTax.toFixed(1)+"%";
+    if(storeAmt!==null) $("feeRange").value = Math.min(30, feePctOfTax);
+    document.querySelectorAll("#feePresets button").forEach(function(b){
+      b.setAttribute("aria-pressed", Math.abs(parseFloat(b.getAttribute("data-fee"))-feePctOfTax)<0.05 ? "true":"false");
+    });
+    $("fxEq").textContent = "1 " + cur + " ≈ ¥" + rate + (state.lang==="zh" ? "（參考匯率，可修改）" : " (reference rate — edit to match your card)");
+
+    var v = $("verdict");
+    if(eligible){
+      v.className = "verdict ok";
+      v.textContent = t.verdictOk(fmtYen(pre));
+    }else{
+      v.className = "verdict no";
+      v.textContent = t.verdictNo(fmtYen(pre), fmtYen(5000-pre));
+    }
+    $("progBar").style.width = Math.min(100, pre/5000*100) + "%";
+
+    var lab = $("amount1Lab");
+    lab.textContent = state.cat==="std" ? t.amountStd : state.cat==="red" ? t.amountRed : t.amountMix1;
+    $("amount2Field").hidden = state.cat!=="mix";
+  }
+
+  function renderLists(){
+    var t = I18N[state.lang];
+    $("tblBody").innerHTML = t.table.map(function(row){
+      return "<tr><td>"+row[0]+"</td><td data-h=\""+t.thOld+"\">"+row[1]+"</td><td data-h=\""+t.thNew+"\">"+row[2]+"</td></tr>";
+    }).join("");
+    $("notesList").innerHTML = t.notes.map(function(n){ return "<li>"+n+"</li>"; }).join("");
+    $("faqList").innerHTML = t.faq.map(function(f){
+      return "<details><summary>"+f[0]+"</summary><div class=\"a\"><p>"+f[1]+"</p></div></details>";
+    }).join("");
+  }
+
+  function applyLang(lang){
+    state.lang = lang;
+    var t = I18N[lang];
+    document.documentElement.lang = lang==="zh" ? "zh-Hant" : "en";
+    document.title = t.docTitle;
+    $("langEn").setAttribute("aria-pressed", lang==="en" ? "true":"false");
+    $("langZh").setAttribute("aria-pressed", lang==="zh" ? "true":"false");
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if(typeof t[k]==="string") el.textContent = t[k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-html");
+      if(typeof t[k]==="string") el.innerHTML = t[k];
+    });
+    if(lang==="zh" && $("fxCur").value==="USD"){
+      $("fxCur").value = "TWD";
+      $("fxRate").value = FX_DEFAULT.TWD;
+    }
+    renderLists();
+    renderStores();
+    calc();
+  }
+
+  function segWire(id, key){
+    $(id).querySelectorAll("button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        $(id).querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+        btn.setAttribute("aria-pressed","true");
+        state[key] = btn.getAttribute("data-val");
+        calc();
+      });
+    });
+  }
+  segWire("priceTypeSeg","priceType");
+  segWire("catSeg","cat");
+
+  function amountWire(id){
+    var el = $(id);
+    el.addEventListener("input", calc);
+    el.addEventListener("blur", function(){
+      var n = parseNum(el.value);
+      el.value = n ? Math.round(n).toLocaleString("en-US") : "";
+      calc();
+    });
+    el.addEventListener("focus", function(){ el.select(); });
+  }
+  amountWire("amount1");
+  amountWire("amount2");
+
+  document.querySelectorAll("#chipsHint button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $("amount1").value = Number(btn.getAttribute("data-amt")).toLocaleString("en-US");
+      calc();
+    });
+  });
+
+  var feeRange = $("feeRange");
+  function feePresetsSync(){
+    document.querySelectorAll("#feePresets button").forEach(function(b){
+      b.setAttribute("aria-pressed", Math.abs(parseFloat(b.getAttribute("data-fee"))-state.fee)<0.05 ? "true":"false");
+    });
+  }
+  feeRange.addEventListener("input", function(){
+    state.fee = parseFloat(feeRange.value);
+    if(state.storeId){ state.storeId = null; renderStores(); }
+    feePresetsSync(); calc();
+  });
+  document.querySelectorAll("#feePresets button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.fee = parseFloat(btn.getAttribute("data-fee"));
+      if(state.storeId){ state.storeId = null; renderStores(); }
+      feeRange.value = state.fee;
+      feePresetsSync(); calc();
+    });
+  });
+
+  $("fxCur").addEventListener("change", function(){
+    $("fxRate").value = FX_DEFAULT[$("fxCur").value];
+    calc();
+  });
+  $("fxRate").addEventListener("input", calc);
+
+
+  $("storeSearch").addEventListener("input", function(){
+    state.storeQuery = $("storeSearch").value; renderStores();
+  });
+  $("storeSort").addEventListener("change", function(){
+    state.storeSort = $("storeSort").value; renderStores();
+  });
+  document.querySelectorAll("#storeCats button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#storeCats button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      state.storeCat = btn.getAttribute("data-cat");
+      renderStores();
+    });
+  });
+  $("copyBtn").addEventListener("click", function(){
+    var t = I18N[state.lang], zh = state.lang==="zh";
+    var lines = [
+      zh ? "日本退稅試算（2026 新制）" : "Japan tax refund estimate (2026 system)",
+      $("oStore").textContent,
+      t.rPay+": "+$("oIncl").textContent,
+      t.rTax+": "+$("oTax").textContent,
+      $("oFeeLab").textContent+": "+$("oFee").textContent,
+      t.rNet+": "+$("oNet").textContent+" ("+$("oNetFx").textContent+")",
+      t.rCost+": "+$("oCost").textContent+" ("+$("oCostFx").textContent+")",
+      $("verdict").textContent
+    ];
+    var text = lines.join("\n");
+    function done(){ $("copyBtn").textContent = t.copied;
+      setTimeout(function(){ $("copyBtn").textContent = t.copyBtn; }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  $("langEn").addEventListener("click", function(){ applyLang("en"); });
+  $("langZh").addEventListener("click", function(){ applyLang("zh"); });
+
+  var sticky = document.querySelector(".stickybar");
+  function onScroll(){ sticky.classList.toggle("show", window.scrollY > 520); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  applyLang("en");
+})();
+</script>
+</body>
+</html>
