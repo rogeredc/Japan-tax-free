@@ -82,9 +82,6 @@
   .amount-row input{flex:1;min-width:0;border:0;outline:0;background:transparent;
     font-family:"IBM Plex Mono",monospace;font-size:clamp(34px,8vw,44px);font-weight:600;
     padding:14px 18px 14px 6px;text-align:right;min-height:72px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600;min-height:40px;font-family:"IBM Plex Mono",monospace;color:var(--muted)}
-  .chips button:hover{border-color:var(--accent);color:var(--accent)}
   .mixed-note{color:var(--muted);font-size:13px;margin:8px 0 0}
 
   /* advanced options */
@@ -306,13 +303,7 @@
       <label class="lab" for="amount1" id="amount1Lab">Shopping amount · standard 10% (¥)</label>
       <div class="amount-row">
         <span class="yen" aria-hidden="true">¥</span>
-        <input id="amount1" type="text" inputmode="numeric" autocomplete="off" value="55,000" aria-describedby="chipsHint">
-      </div>
-      <div class="chips" id="chipsHint">
-        <button type="button" data-amt="5500">¥5,500</button>
-        <button type="button" data-amt="11000">¥11,000</button>
-        <button type="button" data-amt="55000">¥55,000</button>
-        <button type="button" data-amt="110000">¥110,000</button>
+        <input id="amount1" type="text" inputmode="numeric" autocomplete="off" value="55,000">
       </div>
 
       <div class="field" id="amount2Field" hidden style="margin-top:20px">
@@ -1566,13 +1557,6 @@
   }
   amountWire("amount1");
   amountWire("amount2");
-
-  document.querySelectorAll("#chipsHint button").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      $("amount1").value = Number(btn.getAttribute("data-amt")).toLocaleString("en-US");
-      calc();
-    });
-  });
 
   var feeRange = $("feeRange");
   function feePresetsSync(){
