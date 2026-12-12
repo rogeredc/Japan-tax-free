@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 正式網域確定後取消下一行註解並換成實際網址：
+# Sitemap: https://SITE_URL/sitemap.xml
