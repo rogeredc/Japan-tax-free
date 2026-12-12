@@ -148,6 +148,7 @@
   .net .k{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .net .big{font-family:"IBM Plex Mono",monospace;font-size:clamp(46px,11vw,62px);font-weight:600;color:var(--good);line-height:1.12}
   .net .fx{color:var(--muted);font-size:15px;font-family:"IBM Plex Mono",monospace}
+  .net .summary{color:var(--muted);font-size:14.5px;margin-top:8px}
   .verdict{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.5}
   .verdict.ok{background:var(--good-soft);color:var(--good)}
   .verdict.no{background:var(--warn-soft);color:var(--warn)}
@@ -158,11 +159,12 @@
   .rline .k{color:var(--muted)}
   .rline .v{font-weight:600;white-space:nowrap;font-family:"IBM Plex Mono",monospace}
   .rline.neg .v{color:var(--accent)}
-  details.compare{margin-top:6px}
-  details.compare>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--muted)}
-  details.compare>summary::-webkit-details-marker{display:none}
-  details.compare>summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--accent)}
-  details.compare[open]>summary::after{content:"–"}
+  details.compare,details.detail{margin-top:6px}
+  details.compare>summary,details.detail>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--muted)}
+  details.compare>summary::-webkit-details-marker,details.detail>summary::-webkit-details-marker{display:none}
+  details.compare>summary::after,details.detail>summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--accent)}
+  details.compare[open]>summary::after,details.detail[open]>summary::after{content:"–"}
+  details.detail .lines{margin-top:0}
   details.compare .rline:last-child{border-bottom:0}
   details.compare .diff .v{color:var(--accent)}
   .copybtn{width:100%;margin-top:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:12px;font-weight:700;min-height:48px}
@@ -397,10 +399,13 @@
           <div class="k" data-i18n="rNet">You get back</div>
           <div class="big" id="oNet">¥4,500</div>
           <div class="fx" id="oNetFx">≈ US$29.03</div>
+          <div class="summary" id="oSummary">After ¥500 fee · real cost ¥50,500</div>
         </div>
         <div class="verdict ok" id="verdict"></div>
         <div class="progress" aria-hidden="true"><i id="progBar" style="width:100%"></i></div>
-        <div class="lines">
+        <details class="detail">
+          <summary><span data-ui="detailTitle">See breakdown</span></summary>
+          <div class="lines">
           <div class="rline"><span class="k" data-i18n="rPay">You pay at the shop (tax incl.)</span><span class="v" id="oIncl">¥55,000</span></div>
           <div class="rline"><span class="k" data-i18n="rPre">Pre-tax amount</span><span class="v" id="oPre">¥50,000</span></div>
           <div class="rline"><span class="k" data-i18n="rTax">Consumption tax you can claim</span><span class="v" id="oTax">¥5,000</span></div>
@@ -409,7 +414,8 @@
           <div class="rline"><span class="k" data-i18n="rCost">Your real total cost</span><span class="v" id="oCost">¥50,500</span></div>
           <div class="rline"><span class="k" data-i18n="rCostFx">Real cost in your currency</span><span class="v" id="oCostFx">≈ US$325.81</span></div>
           <div class="rline"><span class="k" data-i18n="rSave">Effective saving vs. tax-incl. price</span><span class="v" id="oSave">8.2%</span></div>
-        </div>
+          </div>
+        </details>
         <details class="compare">
           <summary><span data-i18n="cmpTitle">Compared with the old system (until 31 Oct 2026)</span></summary>
           <div class="rline"><span class="k" data-i18n="cmpOld">Old: paid at till, tax already removed</span><span class="v" id="oOld">¥50,000</span></div>
@@ -1096,35 +1102,40 @@
 
   var UI = {
     en:{heroSub:"Pay the tax-inclusive price in store, claim the tax back after Customs confirms. Enter your shopping total to see what actually comes back.",
-      advTitle:"Advanced options", feeWord:"fee",
+      advTitle:"Advanced options", feeWord:"fee", detailTitle:"See breakdown",
+      summaryLine:function(fee,cost){return "After "+fee+" fee · real cost "+cost;},
       affTitle:"Before you fly", affSub:"Refund sorted. These are the things travellers most often still need.",
       esimTitle:"Japan eSIM", esimSub:"Online the moment you land — no SIM swap, no airport queue.",
       transferTitle:"Airport transfer", transferSub:"Book the ride to your hotel now, skip the train with luggage.",
       klookTitle:"Japan tickets & tours on Klook", klookSub:"Attraction tickets, rail passes and day trips in one place.",
       affDisclosure:"Affiliate links — booking through them may earn this site a commission, at no extra cost to you."},
     zh:{heroSub:"先付含稅全額，出境經海關確認後退稅。輸入購物金額，立刻看實際能退回多少。",
-      advTitle:"進階選項", feeWord:"手續費",
+      advTitle:"進階選項", feeWord:"手續費", detailTitle:"看明細",
+      summaryLine:function(fee,cost){return "已扣手續費 "+fee+" · 實際花費 "+cost;},
       affTitle:"出發前順手準備", affSub:"退稅算好了，這幾樣是旅客最常還沒準備的。",
       esimTitle:"日本 eSIM", esimSub:"落地就能上網，不用換卡、不用排隊買網卡。",
       transferTitle:"機場接送", transferSub:"先訂好到飯店的車，拖行李不用擠電車。",
       klookTitle:"Klook 日本票券與行程", klookSub:"景點門票、交通票券、一日遊一次訂好。",
       affDisclosure:"以上為聯盟連結，透過連結預訂，本站可能獲得佣金，你的價格不會變貴。"},
     cn:{heroSub:"先付含税全额，离境经海关确认后退税。输入购物金额，立刻看实际能退回多少。",
-      advTitle:"高级选项", feeWord:"手续费",
+      advTitle:"高级选项", feeWord:"手续费", detailTitle:"看明细",
+      summaryLine:function(fee,cost){return "已扣手续费 "+fee+" · 实际花费 "+cost;},
       affTitle:"出发前顺手准备", affSub:"退税算好了，这几样是旅客最常还没准备的。",
       esimTitle:"日本 eSIM", esimSub:"落地就能上网，不用换卡、不用排队买网卡。",
       transferTitle:"机场接送", transferSub:"先订好到酒店的车，拖行李不用挤电车。",
       klookTitle:"Klook 日本票券与行程", klookSub:"景点门票、交通票券、一日游一次订好。",
       affDisclosure:"以上为联盟链接，通过链接预订，本站可能获得佣金，你的价格不会变贵。"},
     ko:{heroSub:"상점에서 세금 포함 전액을 내고, 세관 확인 후 세금을 돌려받습니다. 쇼핑 금액을 입력하면 실제로 돌려받는 금액을 바로 확인할 수 있습니다.",
-      advTitle:"고급 옵션", feeWord:"수수료",
+      advTitle:"고급 옵션", feeWord:"수수료", detailTitle:"내역 보기",
+      summaryLine:function(fee,cost){return "수수료 "+fee+" 차감 후 · 실제 비용 "+cost;},
       affTitle:"출발 전에 준비하기", affSub:"환급 계산이 끝났다면, 여행자가 가장 자주 빠뜨리는 것들입니다.",
       esimTitle:"일본 eSIM", esimSub:"도착하자마자 바로 연결 — SIM 교체도, 공항 줄도 없습니다.",
       transferTitle:"공항 이동", transferSub:"호텔까지 가는 차를 미리 예약하고 짐 들고 전철 타는 수고를 덜어보세요.",
       klookTitle:"Klook 일본 티켓·투어", klookSub:"관광지 티켓, 교통 패스, 당일 투어를 한곳에서 예약하세요.",
       affDisclosure:"제휴 링크입니다. 이 링크로 예약하면 추가 비용 없이 이 사이트가 수수료를 받을 수 있습니다."},
     ja:{heroSub:"店舗で税込価格を全額支払い、税関確認の後に消費税が還付されます。購入金額を入力すると、実際に戻る金額がすぐわかります。",
-      advTitle:"詳細オプション", feeWord:"手数料",
+      advTitle:"詳細オプション", feeWord:"手数料", detailTitle:"内訳を見る",
+      summaryLine:function(fee,cost){return "手数料 "+fee+" を差し引き済み · 実際の支払い "+cost;},
       affTitle:"出発前の準備", affSub:"還付額がわかったら、旅行者がよく忘れるものをどうぞ。",
       esimTitle:"日本 eSIM", esimSub:"到着した瞬間からオンライン。SIMの入れ替えも空港の列も不要です。",
       transferTitle:"空港送迎", transferSub:"ホテルまでの車を予約して、荷物を持って電車に乗る手間を省きましょう。",
@@ -1456,6 +1467,7 @@
     $("oFee").textContent = "−" + fmtYen(feeAmt);
     $("oNet").textContent = fmtYen(net);
     $("oNetFx").textContent = fmtFx(net/rate, cur);
+    $("oSummary").textContent = (UI[state.lang]||UI.en).summaryLine(fmtYen(feeAmt), fmtYen(cost));
     $("oCost").textContent = fmtYen(cost);
     $("oCostFx").textContent = fmtFx(cost/rate, cur);
     $("oSave").textContent = incl>0 ? (net/incl*100).toFixed(1)+"%" : "—";
