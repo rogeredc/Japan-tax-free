@@ -135,6 +135,7 @@
   .fx-row input{font-family:"IBM Plex Mono",monospace;text-align:right}
   .fx-row select:focus,.fx-row input:focus{border-color:var(--accent)}
   .fx-eq{color:var(--muted);font-size:13px;margin:8px 0 0;font-family:"IBM Plex Mono",monospace}
+  #fxDate{margin-top:2px}
 
   /* store database panel */
   .store-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:10px}
@@ -419,6 +420,7 @@
               <input id="fxRate" type="text" inputmode="decimal" value="155" aria-label="JPY per unit">
             </div>
             <p class="fx-eq" id="fxEq">1 USD = ¥155</p>
+            <p class="fx-eq" id="fxDate" hidden></p>
           </div>
         </div>
       </details>
@@ -676,6 +678,7 @@
       badgeTax:"of tax", badgePre:"of pre-tax", badgeIncl:"of tax-incl.",
       couponLabel:"Coupon: ", srcOfficial:"official", srcReported:"reported · reference",
       copyTitle:"Japan tax refund estimate (2026 system)", fxRef:" (reference rate — edit to match your card)",
+      fxUpdated:function(d){return "Live rate · updated "+d;},
       ariaLang:"Language", ariaSort:"Sort stores", ariaStoreCat:"Store category",
       ariaCurrency:"Currency", ariaFxRate:"JPY per unit", ariaStores:"Stores",
       curNames:{USD:"US dollar",TWD:"Taiwan dollar",EUR:"Euro",GBP:"British pound",AUD:"Australian dollar",HKD:"Hong Kong dollar",SGD:"Singapore dollar",KRW:"Korean won",CNY:"Chinese yuan",JPY:"Japanese yen",THB:"Thai baht",VND:"Vietnamese dong",IDR:"Indonesian rupiah"}
@@ -789,6 +792,7 @@
       badgeTax:"退稅額", badgePre:"未稅價", badgeIncl:"含稅價",
       couponLabel:"優惠：", srcOfficial:"官方公布", srcReported:"公開整理・僅供參考",
       copyTitle:"日本退稅試算（2026 新制）", fxRef:"（參考匯率，可修改）",
+      fxUpdated:function(d){return "即時匯率 · 更新於 "+d;},
       ariaLang:"語言", ariaSort:"店家排序", ariaStoreCat:"店家分類",
       ariaCurrency:"幣別", ariaFxRate:"每單位外幣兌日圓", ariaStores:"店家列表",
       curNames:{USD:"美元",TWD:"新台幣",EUR:"歐元",GBP:"英鎊",AUD:"澳幣",HKD:"港幣",SGD:"新加坡幣",KRW:"韓元",CNY:"人民幣",JPY:"日圓",THB:"泰銖",VND:"越南盾",IDR:"印尼盾"}
@@ -902,6 +906,7 @@
       badgeTax:"退税额", badgePre:"未税价", badgeIncl:"含税价",
       couponLabel:"优惠：", srcOfficial:"官方公布", srcReported:"公开整理・仅供参考",
       copyTitle:"日本退税试算（2026 新政）", fxRef:"（参考汇率，可修改）",
+      fxUpdated:function(d){return "实时汇率 · 更新于 "+d;},
       ariaLang:"语言", ariaSort:"商家排序", ariaStoreCat:"商家分类",
       ariaCurrency:"币种", ariaFxRate:"每单位外币兑日元", ariaStores:"商家列表",
       curNames:{USD:"美元",TWD:"新台币",EUR:"欧元",GBP:"英镑",AUD:"澳元",HKD:"港币",SGD:"新加坡元",KRW:"韩元",CNY:"人民币",JPY:"日元",THB:"泰铢",VND:"越南盾",IDR:"印尼盾"}
@@ -1015,6 +1020,7 @@
       badgeTax:"환급액", badgePre:"세전 가격", badgeIncl:"세금 포함",
       couponLabel:"쿠폰: ", srcOfficial:"공식 공개", srcReported:"공개 자료·참고용",
       copyTitle:"일본 택스리펀 예상액 (2026 신제도)", fxRef:" (참고 환율 — 카드 환율에 맞게 수정하세요)",
+      fxUpdated:function(d){return "실시간 환율 · 업데이트 "+d;},
       ariaLang:"언어", ariaSort:"상점 정렬", ariaStoreCat:"상점 카테고리",
       ariaCurrency:"통화", ariaFxRate:"통화 1단위당 엔", ariaStores:"상점 목록",
       curNames:{USD:"미국 달러",TWD:"대만 달러",EUR:"유로",GBP:"영국 파운드",AUD:"호주 달러",HKD:"홍콩 달러",SGD:"싱가포르 달러",KRW:"대한민국 원",CNY:"중국 위안",JPY:"일본 엔",THB:"태국 바트",VND:"베트남 동",IDR:"인도네시아 루피아"}
@@ -1128,6 +1134,7 @@
       badgeTax:"還付額", badgePre:"税抜価格", badgeIncl:"税込価格",
       couponLabel:"クーポン：", srcOfficial:"公式公表", srcReported:"公開情報・参考",
       copyTitle:"消費税還付の見積もり（2026年 新制度）", fxRef:"（参考レート — カードのレートに合わせて編集してください）",
+      fxUpdated:function(d){return "ライブレート · 更新日 "+d;},
       ariaLang:"言語", ariaSort:"店舗の並び替え", ariaStoreCat:"店舗カテゴリ",
       ariaCurrency:"通貨", ariaFxRate:"通貨1単位あたりの円", ariaStores:"店舗一覧",
       curNames:{USD:"米ドル",TWD:"台湾ドル",EUR:"ユーロ",GBP:"英ポンド",AUD:"豪ドル",HKD:"香港ドル",SGD:"シンガポールドル",KRW:"韓国ウォン",CNY:"中国元",JPY:"日本円",THB:"タイバーツ",VND:"ベトナムドン",IDR:"インドネシアルピア"}
@@ -1245,6 +1252,7 @@
     badgeTax:"ของภาษี", badgePre:"ของก่อนภาษี", badgeIncl:"ของรวมภาษี",
     couponLabel:"คูปอง: ", srcOfficial:"ทางการ", srcReported:"ข้อมูลสาธารณะ · อ้างอิง",
     copyTitle:"ประมาณการคืนภาษีญี่ปุ่น (ระบบ 2026)", fxRef:" (อัตรา้างอิง — แก้ให้ตรงกับบัตรของคุณ)",
+    fxUpdated:function(d){return "อัตราเรียลไทม์ · อัปเดต "+d;},
     ariaLang:"ภาษา", ariaSort:"เรียงร้าน", ariaStoreCat:"หมวดร้าน",
     ariaCurrency:"สกุลเงิน", ariaFxRate:"เยนต่อหน่วย", ariaStores:"ร้าน",
     curNames:{USD:"ดอลลาร์สหรัฐ",TWD:"ดอลลาร์ไต้หวัน",EUR:"ยูโร",GBP:"ปอนด์อังกฤษ",AUD:"ดอลลาร์ออสเตรเลีย",HKD:"ดอลลาร์ฮ่องกง",SGD:"ดอลลาร์สิงคโปร์",KRW:"วอนเกาหลี",CNY:"หยวนจีน",JPY:"เยนญี่ปุ่น",THB:"บาทไทย",VND:"ด่งเวียดนาม",IDR:"รูเปียห์อินโดนีเซีย"}
@@ -1358,6 +1366,7 @@
     badgeTax:"tiền thuế", badgePre:"trước thuế", badgeIncl:"đã gồm thuế",
     couponLabel:"Phiếu giảm giá: ", srcOfficial:"chính thức", srcReported:"thông tin công khai · tham khảo",
     copyTitle:"Ước tính hoàn thuế Nhật Bản (hệ thống 2026)", fxRef:" (tỷ giá tham khảo — sửa cho khớp thẻ của bạn)",
+    fxUpdated:function(d){return "Tỷ giá trực tiếp · cập nhật "+d;},
     ariaLang:"Ngôn ngữ", ariaSort:"Sắp xếp cửa hàng", ariaStoreCat:"Danh mục cửa hàng",
     ariaCurrency:"Tiền tệ", ariaFxRate:"Yên mỗi đơn vị", ariaStores:"Cửa hàng",
     curNames:{USD:"Đô la Mỹ",TWD:"Đô la Đài Loan",EUR:"Euro",GBP:"Bảng Anh",AUD:"Đô la Úc",HKD:"Đô la Hồng Kông",SGD:"Đô la Singapore",KRW:"Won Hàn Quốc",CNY:"Nhân dân tệ",JPY:"Yên Nhật",THB:"Baht Thái",VND:"Đồng Việt Nam",IDR:"Rupiah Indonesia"}
@@ -1471,6 +1480,7 @@
     badgeTax:"dari pajak", badgePre:"dari sebelum pajak", badgeIncl:"dari termasuk pajak",
     couponLabel:"Kupon: ", srcOfficial:"resmi", srcReported:"publikasi · referensi",
     copyTitle:"Perkiraan pengembalian pajak Jepang (sistem 2026)", fxRef:" (kurs referensi — ubah sesuai kartu Anda)",
+    fxUpdated:function(d){return "Kurs langsung · diperbarui "+d;},
     ariaLang:"Bahasa", ariaSort:"Urutkan toko", ariaStoreCat:"Kategori toko",
     ariaCurrency:"Mata uang", ariaFxRate:"Yen per unit", ariaStores:"Toko",
     curNames:{USD:"Dolar AS",TWD:"Dolar Taiwan",EUR:"Euro",GBP:"Pound Inggris",AUD:"Dolar Australia",HKD:"Dolar Hong Kong",SGD:"Dolar Singapura",KRW:"Won Korea",CNY:"Yuan Tiongkok",JPY:"Yen Jepang",THB:"Baht Thailand",VND:"Dong Vietnam",IDR:"Rupiah Indonesia"}
@@ -1558,7 +1568,13 @@
     });
   }
 
+  /* JPY per 1 unit of currency. These fixed reference values are the fallback;
+     live rates fetched on load (see loadLiveFx) overwrite them in place, so
+     language/currency switches pick up the live rate automatically. */
   var FX_DEFAULT = {USD:155, TWD:4.9, EUR:168, GBP:196, AUD:100, HKD:19.9, SGD:115, KRW:0.11, CNY:21.5, JPY:1, THB:4.7, VND:0.006, IDR:0.0095};
+  var FX_DATE = {};      /* currency -> rate date (YYYY-MM-DD), set only when a live rate lands */
+  var fxManual = false;  /* true once the user edits the rate by hand — live fetch must not clobber it */
+  function fmtRate(v){ return parseFloat(v.toPrecision(5)); }
   var LANG_CUR = {en:"USD", zh:"TWD", cn:"CNY", ko:"KRW", ja:"JPY", th:"THB", vi:"VND", id:"IDR"};
   var LANG_HTML = {en:"en", zh:"zh-Hant", cn:"zh-Hans", ko:"ko", ja:"ja", th:"th", vi:"vi", id:"id"};
   var FX_SYMBOL = {USD:"US$", TWD:"NT$", EUR:"€", GBP:"£", AUD:"A$", HKD:"HK$", SGD:"S$", KRW:"₩", CNY:"CN¥", JPY:"¥", THB:"฿", VND:"₫", IDR:"Rp"};
@@ -2009,6 +2025,11 @@
       b.setAttribute("aria-pressed", Math.abs(parseFloat(b.getAttribute("data-fee"))-feePctOfTax)<0.05 ? "true":"false");
     });
     $("fxEq").textContent = "1 " + cur + " ≈ ¥" + rate + t.fxRef;
+    var fxDateEl = $("fxDate");
+    if(fxDateEl){
+      fxDateEl.hidden = !FX_DATE[cur];
+      fxDateEl.textContent = FX_DATE[cur] ? (t.fxUpdated ? t.fxUpdated(FX_DATE[cur]) : "Updated " + FX_DATE[cur]) : "";
+    }
 
     var v = $("verdict");
     if(eligible){
@@ -2064,6 +2085,7 @@
       if(typeof t[k]==="string") el.innerHTML = t[k];
     });
     $("fxCur").value = LANG_CUR[lang] || "USD";
+    fxManual = false;
     $("fxRate").value = FX_DEFAULT[$("fxCur").value];
     applyUI(lang);
     renderLists();
@@ -2118,10 +2140,11 @@
   });
 
   $("fxCur").addEventListener("change", function(){
+    fxManual = false;
     $("fxRate").value = FX_DEFAULT[$("fxCur").value];
     calc();
   });
-  $("fxRate").addEventListener("input", calc);
+  $("fxRate").addEventListener("input", function(){ fxManual = true; calc(); });
 
 
   $("storeSearch").addEventListener("input", function(){
@@ -2185,7 +2208,67 @@
     }
     return "en";
   }
+  /* Live exchange rates. Primary source: Frankfurter (ECB reference rates,
+     base=JPY, so each rate is units-per-yen and JPY-per-unit is its inverse).
+     Frankfurter does not publish TWD or VND, so a second free source fills
+     only the currencies Frankfurter missed — and covers everything if
+     Frankfurter itself is unreachable. If both fail, the fixed reference
+     values in FX_DEFAULT stay in place and no error is shown. */
+  function fetchJson(url){
+    var opts = {};
+    var timer = null;
+    if(window.AbortController){
+      var ctl = new AbortController();
+      opts.signal = ctl.signal;
+      timer = setTimeout(function(){ ctl.abort(); }, 6000);
+    }
+    return fetch(url, opts).then(function(res){
+      if(timer) clearTimeout(timer);
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }, function(err){
+      if(timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+  function applyLiveRates(rates, date, onlyMissing){
+    if(!rates) return false;
+    var changed = false;
+    Object.keys(FX_DEFAULT).forEach(function(cur){
+      if(cur === "JPY"){ if(date) FX_DATE[cur] = date; return; }
+      if(onlyMissing && FX_DATE[cur]) return;
+      var r = rates[cur];
+      if(typeof r === "number" && r > 0 && isFinite(r)){
+        FX_DEFAULT[cur] = fmtRate(1 / r);
+        if(date) FX_DATE[cur] = date;
+        changed = true;
+      }
+    });
+    if(changed){
+      if(!fxManual) $("fxRate").value = FX_DEFAULT[$("fxCur").value];
+      calc();
+    }
+    return changed;
+  }
+  function loadLiveFx(){
+    if(!window.fetch) return;
+    fetchJson("https://api.frankfurter.dev/v1/latest?base=JPY")
+      .then(function(data){ return applyLiveRates(data && data.rates, data && data.date, false); })
+      .catch(function(){ return false; })
+      .then(function(frankfurterOk){
+        return fetchJson("https://open.er-api.com/v6/latest/JPY")
+          .then(function(data){
+            var date = "";
+            var when = data && data.time_last_update_utc ? new Date(data.time_last_update_utc) : null;
+            if(when && !isNaN(when.getTime())) date = when.toISOString().slice(0, 10);
+            applyLiveRates(data && data.rates, date, frankfurterOk);
+          })
+          .catch(function(){ /* keep fixed reference rates */ });
+      });
+  }
+
   applyLang(detectLang());
+  loadLiveFx();
 })();
 </script>
 </body>
