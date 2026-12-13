@@ -9,7 +9,7 @@
     "binding": "ASSETS",
     "directory": "./public",
     "run_worker_first": [
-      "/api/*"
+      "/api/*", "/favicon.ico", "/favicon.png", "/favicon-192.png", "/favicon-512.png", "/apple-touch-icon.png"
     ]
   },
   "compatibility_date": "2026-12-12",
