@@ -11,5 +11,5 @@ Languages: English, Traditional Chinese, Simplified Chinese, Japanese, Korean, T
 
 ## Pages
 - Calculator: https://japantaxrefund.app/
-- Guide (English): https://japantaxrefund.app/guide/japan-tax-refund-2026.html
-- Guide (Traditional Chinese): https://japantaxrefund.app/guide/japan-tax-free-2026-zh.html
+- Guide (English): https://japantaxrefund.app/guide/japan-tax-refund-2026
+- Guide (Traditional Chinese): https://japantaxrefund.app/guide/japan-tax-free-2026-zh
