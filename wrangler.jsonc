@@ -1,1 +1,1 @@
-{"assets":{"directory":"./public"},"compatibility_date":"2026-12-12","name":"japan-tax-free","workers_dev":true}
+{"analytics_engine_datasets":[{"binding":"EVENTS","dataset":"japantaxrefund_events"}],"assets":{"binding":"ASSETS","directory":"./public"},"compatibility_date":"2026-12-12","main":"src/worker.js","name":"japan-tax-free","workers_dev":true}

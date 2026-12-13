@@ -1672,13 +1672,29 @@
   var state = { lang:"en", priceType:"incl", cat:"std", fee:10, storeId:null, storeCat:"all", storeQuery:"", storeSort:"rec" };
   var $ = function(id){ return document.getElementById(id); };
 
-  /* GA4 feature-usage events. Fire-and-forget: if gtag is absent or blocked
-     (ad blocker, offline), tracking silently does nothing and the calculator
-     is unaffected. No personal data is sent — amounts go out only as a
-     coarse range bucket, never the exact figure typed. */
+  /* Feature-usage events, sent to GA4 and to our own log endpoint
+     (/api/event) with identical params. Fire-and-forget: if gtag is absent
+     or blocked (ad blocker, offline), or the log endpoint is unreachable,
+     tracking silently does nothing and the calculator is unaffected.
+     No personal data is sent — amounts go out only as a coarse range
+     bucket, never the exact figure typed. */
   function track(eventName, params){
+    params = params || {};
     try{
-      if(typeof window.gtag === "function") window.gtag("event", eventName, params || {});
+      if(typeof window.gtag === "function") window.gtag("event", eventName, params);
+    }catch(e){}
+    try{
+      var body = JSON.stringify({ name: eventName, params: params });
+      if(typeof window.fetch === "function"){
+        window.fetch("/api/event", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: body,
+          keepalive: true
+        }).catch(function(){});
+      }else if(navigator && typeof navigator.sendBeacon === "function"){
+        navigator.sendBeacon("/api/event", new Blob([body], { type: "application/json" }));
+      }
     }catch(e){}
   }
   function amountRange(total){
