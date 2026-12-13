@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Japan Tax Refund 2026: How Much Do You Actually Get Back? Calculate in 30 Seconds</title>
-<meta name="description" content="Free Japan tax refund calculator for the November 2026 refund system: refund, handling fee and net amount back, with fees for 45 stores. 日本退稅計算機・日本退税计算器・일본 택스리펀 계산기・消費税還付シミュレーション（2026年新制度）。" />
-<meta name="keywords" content="Japan tax refund calculator, Japan tax free calculator 2026, 日本退稅計算機, 日本免稅新制, 日本退税计算器, 日本免税新政, 일본 택스리펀 계산기, 일본 면세 환급, 消費税還付 計算, 免税還付 手数料" />
+<meta name="description" content="Free Japan tax refund calculator for the November 2026 refund system: refund, handling fee and net amount back, with fees for 45 stores. 日本退稅計算機・日本退税计算器・일본 택스리펀 계산기・消費税還付シミュレーション（2026年新制度）。เครื่องคำนวณคืนภาษีญี่ปุ่น · Máy tính hoàn thuế Nhật Bản · Kalkulator pengembalian pajak Jepang." />
+<meta name="keywords" content="Japan tax refund calculator, Japan tax free calculator 2026, 日本退稅計算機, 日本免稅新制, 日本退税计算器, 日本免税新政, 일본 택스리펀 계산기, 일본 면세 환급, 消費税還付 計算, 免税還付 手数料, คืนภาษีญี่ปุ่น, เครื่องคำนวณคืนภาษี, hoàn thuế Nhật Bản, máy tính hoàn thuế, pengembalian pajak Jepang, kalkulator pajak Jepang" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Serif+KR:wght@600;700;900&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Serif+KR:wght@600;700;900&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;700;800&family=Noto+Serif+Thai:wght@600;700;800&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#faf9f7; --surface:#ffffff; --surface2:#f3f1ec;
@@ -33,7 +33,7 @@
   html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Noto Sans TC","Noto Sans SC","Noto Sans JP","Noto Sans KR","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:"Noto Sans TC","Noto Sans SC","Noto Sans JP","Noto Sans KR","Noto Sans Thai","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
     line-height:1.55; -webkit-font-smoothing:antialiased;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
@@ -49,15 +49,15 @@
   .stamp{width:34px;height:34px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none;font-family:"Shippori Mincho","Noto Serif TC",serif}
   .brand .bname{font-weight:800;font-size:16.5px;letter-spacing:.01em;white-space:nowrap}
   .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;white-space:nowrap}
-  .lang{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;max-width:100%}
-  .lang button{border:0;background:transparent;padding:8px 11px;border-radius:999px;font-weight:700;font-size:13.5px;min-height:36px;color:var(--muted);white-space:nowrap}
-  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-  @media(max-width:640px){.lang{order:2;width:100%}.lang button{flex:1;padding:8px 2px;font-size:13px}}
+  .lang-select{appearance:none;-webkit-appearance:none;background:var(--surface2);border:1px solid var(--line);border-radius:999px;
+    padding:9px 34px 9px 16px;font-weight:700;font-size:14px;min-height:42px;color:var(--ink);cursor:pointer;max-width:100%;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23b23a2e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center}
 
   /* hero */
   .hero{max-width:720px;margin-bottom:26px}
   .hero::before{content:"";display:block;width:36px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:18px}
-  h1{font-family:"Shippori Mincho","Noto Serif TC","Noto Serif SC","Noto Serif KR","Hiragino Mincho ProN",serif;
+  h1{font-family:"Shippori Mincho","Noto Serif TC","Noto Serif SC","Noto Serif KR","Noto Serif Thai","Noto Serif","Hiragino Mincho ProN",serif;
      font-size:clamp(28px,5vw,42px);line-height:1.18;margin:0 0 12px;font-weight:800;letter-spacing:.01em}
   h1 .hl{color:var(--accent)}
   .lede{color:var(--muted);font-size:16.5px;margin:0;max-width:36em}
@@ -286,8 +286,7 @@
   "description": "Free calculator for Japan's November 2026 refund-at-departure system, including store handling fees for 45 retailers."
 }
 </script>
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XNFHC15F23"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XNFHC15F23');</script></head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XNFHC15F23"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XNFHC15F23');</script></head>
 
 <body>
 <div class="wrap">
@@ -297,13 +296,16 @@
       <div class="stamp" aria-hidden="true">税</div>
       <div><span class="bname">Japan Tax Refund</span><small data-i18n="brandSub">Calculator · 2026 new system</small></div>
     </div>
-    <div class="lang" id="langGroup" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
-      <button type="button" data-lang="cn" aria-pressed="false">简中</button>
-      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
-    </div>
+    <select class="lang-select" id="langSelect" aria-label="Language">
+      <option value="en" selected>English</option>
+      <option value="zh">繁體中文</option>
+      <option value="cn">简体中文</option>
+      <option value="ko">한국어</option>
+      <option value="ja">日本語</option>
+      <option value="th">ไทย</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="id">Bahasa Indonesia</option>
+    </select>
   </div>
 
   <div class="hero">
@@ -410,6 +412,9 @@
                 <option value="KRW">KRW — Korean won</option>
                 <option value="CNY">CNY — Chinese yuan</option>
                 <option value="JPY">JPY — Japanese yen</option>
+                <option value="THB">THB — Thai baht</option>
+                <option value="VND">VND — Vietnamese dong</option>
+                <option value="IDR">IDR — Indonesian rupiah</option>
               </select>
               <input id="fxRate" type="text" inputmode="decimal" value="155" aria-label="JPY per unit">
             </div>
@@ -673,7 +678,7 @@
       copyTitle:"Japan tax refund estimate (2026 system)", fxRef:" (reference rate — edit to match your card)",
       ariaLang:"Language", ariaSort:"Sort stores", ariaStoreCat:"Store category",
       ariaCurrency:"Currency", ariaFxRate:"JPY per unit", ariaStores:"Stores",
-      curNames:{USD:"US dollar",TWD:"Taiwan dollar",EUR:"Euro",GBP:"British pound",AUD:"Australian dollar",HKD:"Hong Kong dollar",SGD:"Singapore dollar",KRW:"Korean won",CNY:"Chinese yuan",JPY:"Japanese yen"}
+      curNames:{USD:"US dollar",TWD:"Taiwan dollar",EUR:"Euro",GBP:"British pound",AUD:"Australian dollar",HKD:"Hong Kong dollar",SGD:"Singapore dollar",KRW:"Korean won",CNY:"Chinese yuan",JPY:"Japanese yen",THB:"Thai baht",VND:"Vietnamese dong",IDR:"Indonesian rupiah"}
     },
     zh: {
       brandSub:"計算機 · 2026 退稅新制",
@@ -786,7 +791,7 @@
       copyTitle:"日本退稅試算（2026 新制）", fxRef:"（參考匯率，可修改）",
       ariaLang:"語言", ariaSort:"店家排序", ariaStoreCat:"店家分類",
       ariaCurrency:"幣別", ariaFxRate:"每單位外幣兌日圓", ariaStores:"店家列表",
-      curNames:{USD:"美元",TWD:"新台幣",EUR:"歐元",GBP:"英鎊",AUD:"澳幣",HKD:"港幣",SGD:"新加坡幣",KRW:"韓元",CNY:"人民幣",JPY:"日圓"}
+      curNames:{USD:"美元",TWD:"新台幣",EUR:"歐元",GBP:"英鎊",AUD:"澳幣",HKD:"港幣",SGD:"新加坡幣",KRW:"韓元",CNY:"人民幣",JPY:"日圓",THB:"泰銖",VND:"越南盾",IDR:"印尼盾"}
     },
     cn: {
       brandSub:"计算器 · 2026 退税新政",
@@ -899,7 +904,7 @@
       copyTitle:"日本退税试算（2026 新政）", fxRef:"（参考汇率，可修改）",
       ariaLang:"语言", ariaSort:"商家排序", ariaStoreCat:"商家分类",
       ariaCurrency:"币种", ariaFxRate:"每单位外币兑日元", ariaStores:"商家列表",
-      curNames:{USD:"美元",TWD:"新台币",EUR:"欧元",GBP:"英镑",AUD:"澳元",HKD:"港币",SGD:"新加坡元",KRW:"韩元",CNY:"人民币",JPY:"日元"}
+      curNames:{USD:"美元",TWD:"新台币",EUR:"欧元",GBP:"英镑",AUD:"澳元",HKD:"港币",SGD:"新加坡元",KRW:"韩元",CNY:"人民币",JPY:"日元",THB:"泰铢",VND:"越南盾",IDR:"印尼盾"}
     },
     ko: {
       brandSub:"계산기 · 2026 환급 신제도",
@@ -1012,7 +1017,7 @@
       copyTitle:"일본 택스리펀 예상액 (2026 신제도)", fxRef:" (참고 환율 — 카드 환율에 맞게 수정하세요)",
       ariaLang:"언어", ariaSort:"상점 정렬", ariaStoreCat:"상점 카테고리",
       ariaCurrency:"통화", ariaFxRate:"통화 1단위당 엔", ariaStores:"상점 목록",
-      curNames:{USD:"미국 달러",TWD:"대만 달러",EUR:"유로",GBP:"영국 파운드",AUD:"호주 달러",HKD:"홍콩 달러",SGD:"싱가포르 달러",KRW:"대한민국 원",CNY:"중국 위안",JPY:"일본 엔"}
+      curNames:{USD:"미국 달러",TWD:"대만 달러",EUR:"유로",GBP:"영국 파운드",AUD:"호주 달러",HKD:"홍콩 달러",SGD:"싱가포르 달러",KRW:"대한민국 원",CNY:"중국 위안",JPY:"일본 엔",THB:"태국 바트",VND:"베트남 동",IDR:"인도네시아 루피아"}
     },
     ja: {
       brandSub:"計算ツール · 2026年 還付新制度",
@@ -1125,11 +1130,351 @@
       copyTitle:"消費税還付の見積もり（2026年 新制度）", fxRef:"（参考レート — カードのレートに合わせて編集してください）",
       ariaLang:"言語", ariaSort:"店舗の並び替え", ariaStoreCat:"店舗カテゴリ",
       ariaCurrency:"通貨", ariaFxRate:"通貨1単位あたりの円", ariaStores:"店舗一覧",
-      curNames:{USD:"米ドル",TWD:"台湾ドル",EUR:"ユーロ",GBP:"英ポンド",AUD:"豪ドル",HKD:"香港ドル",SGD:"シンガポールドル",KRW:"韓国ウォン",CNY:"中国元",JPY:"日本円"}
+      curNames:{USD:"米ドル",TWD:"台湾ドル",EUR:"ユーロ",GBP:"英ポンド",AUD:"豪ドル",HKD:"香港ドル",SGD:"シンガポールドル",KRW:"韓国ウォン",CNY:"中国元",JPY:"日本円",THB:"タイバーツ",VND:"ベトナムドン",IDR:"インドネシアルピア"}
     }
 
   };
 
+
+  I18N.th = {
+    brandSub:"เครื่องคำนวณ · ระบบใหม่ 2026",
+    h1:'คืนภาษีญี่ปุ่น 2026: <span class="hl">ได้คืนจริงเท่าไหร่?</span> คำนวณใน 30 วินาที',
+    lede:"ตั้งแต่วันที่ 1 พฤศจิกายน 2026 ญี่ปุ่นไม่หักภาษีบริโภคที่เคาน์เตอร์อีกต่อไป คุณจ่ายราคาเต็มก่อน แล้วขอคืนภาษีหลังศุลกากรยืนยันว่าสินค้าออกจากญี่ปุ่น — หักค่าธรรมเนียมที่ร้านเรียกเก็บ ใส่ยอดช้อปปิ้งเพื่อดูว่าได้คืนเท่าไหร่แน่",
+    fact1:'ขั้นต่ำ <b>¥5,000</b> ก่อนภาษี ร้านเดียวกัน วันเดียวกัน',
+    fact2:'อัตราภาษี <b>10%</b> ทั่วไป · <b>8%</b> อาหารและเครื่องดื่มไม่มีแอลกอฮอล์',
+    fact3:'ตรวจศุลกากรภายใน <b>90 วัน</b>หลังซื้อ',
+    fact4:'ค่าธรรมเนียม <b>0–25%</b> ของภาษี แต่ละร้านกำหนดเอง',
+    calcTitle:"คำนวณเงินคืนภาษีของคุณ",
+    calcSub:"ผลลัพธ์อัปเดตทันที ยอดคิดต่อร้านต่อวัน — เกณฑ์ขั้นต่ำ ¥5,000 ตัดสินแบบนั้น",
+    priceTypeLab:"ราคาที่คุณใส่คือ…",
+    incl:"รวมภาษีแล้ว", inclSub:"ราคาบนป้าย / ใบเสร็จ",
+    excl:"ยังไม่รวมภาษี", exclSub:"ราคาก่อนภาษี",
+    catLab:"คุณซื้ออะไร?",
+    catStd:"สินค้าทั่วไป · 10%", catStdSub:"เสื้อผ้า อิเล็กทรอนิกส์ เครื่องสำอาง แอลกอฮอล์…",
+    catRed:"อาหารและเครื่องดื่ม · 8%", catRedSub:"อาหารและเครื่องดื่มไม่มีแอลกอฮอล์",
+    catMix:"ตะกร้าผสม", catMixSub:"สองอัตราในใบเสร็จเดียว",
+    amountStd:"ยอดช้อปปิ้ง · อัตราทั่วไป 10% (¥)",
+    amountRed:"ยอดช้อปปิ้ง · อาหารและเครื่องดื่ม 8% (¥)",
+    amountMix1:"ส่วนสินค้าทั่วไป · 10% (¥)",
+    amount2Lab:"ส่วนอาหารและเครื่องดื่มไม่มีแอลกอฮอล์ · 8% (¥)",
+    mixedNote:"ในระบบใหม่ ทั้งสองอัตรานับรวมกันเพื่อถึงขั้นต่ำ ¥5,000 — ไม่แยกประเภทอีกต่อไป",
+    feeLab:'ค่าธรรมเนียม <span class="hint">(% ของภาษีที่คืน)</span>',
+    fee0:"ดองกิโฮเต้ — ร้านไม่เก็บค่าธรรมเนียม",
+    fee10:"ทั่วไป / เงินสดที่สนามบิน",
+    fee23:"ห้างทาคาชิมายะ",
+    storeLab:"เลือกร้านของคุณ — ค่าธรรมเนียมเติมให้อัตโนมัติ",
+    storeHint:"(45 ร้าน · ตรวจเมื่อ ธ.ค. 2026)",
+    storeSearchPh:"ค้นหาร้าน เช่น Takashimaya / 高島屋 / Bic…",
+    sortRec:"แนะนำ", sortLow:"ค่าธรรมเนียมต่ำสุดก่อน",
+    catAll:"ทั้งหมด", catDept:"ห้างสรรพสินค้า", catElec:"อิเล็กทรอนิกส์", catDrug:"ร้านขายยา",
+    catDiscount:"ดิสเคานต์และทั่วไป", catMall:"ห้างและเอาต์เล็ต", catDuty:"ดิวตี้ฟรี",
+    storeNote:"ค่าธรรมเนียมใช้ฐานจริงของแต่ละร้าน — % ของภาษี, % ของราคาก่อนภาษี, % ของราคารวมภาษี หรือจำนวนเงินเยนคงที่ — ประมาณการจึงแม่นทั้งที่ 10% และ 8% ค่าเคาน์เตอร์เงินสดสนามบินและค่าบัตร/อัตราแลกเปลี่ยนคิดเพิ่ม คูปองเปลี่ยนบ่อย เงื่อนไขที่เคาน์เตอร์คือที่สุด",
+    storeNone:"ยังไม่ได้เลือกร้าน — ใช้ค่าธรรมเนียมแบบกำหนดเองในตัวเลือกขั้นสูง เลือกร้านแล้วฐานค่าธรรมเนียมจริงของร้านจะถูกใช้",
+    storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — สไลเดอร์ค่าธรรมเนียมในตัวเลือกขั้นสูงจะแทนที่แบบกำหนดเอง";},
+    storeUnknown:function(name){return "⚠ "+name+" ไม่เปิดเผยอัตราค่าธรรมเนียม ใช้ค่าธรรมเนียมแบบกำหนดเองด้านล่าง — ถามที่เคาน์เตอร์ว่ากี่เปอร์เซ็นต์ และคิดจากอะไร";},
+    storeEmpty:"ไม่พบร้านที่ตรงกัน ลองคำค้นหรือหมวดอื่น",
+    rStore:"ร้าน / ฐานค่าธรรมเนียม", manualFee:"ค่าธรรมเนียมกำหนดเอง",
+    copyBtn:"คัดลอกสรุปผล", copied:"คัดลอกแล้ว ✓",
+    feeNote:"ไม่มีค่าธรรมเนียมที่รัฐบาลกำหนด: แต่ละร้านหรือผู้ให้บริการคืนภาษีเป็นผู้ตัดสิน ค่าธรรมเนียมที่เปิดเผยอยู่ตั้งแต่ 0% ที่ดองกิโฮเต้ ถึงราว 23–25% ของภาษีที่ห้างบางแห่ง ถามที่เคาน์เตอร์ก่อนจ่าย — นั่นคือตอนที่ตัดสิน",
+    fxLab:'แสดงยอดในสกุลเงินของคุณ <span class="hint">(แก้ไขอัตราได้)</span>',
+    rTitle:"ประมาณการเงินคืน",
+    rSub:"ระบบคืนภาษีใหม่ · ซื้อตั้งแต่วันที่ 1 พ.ย. 2026",
+    rPay:"คุณจ่ายที่ร้าน (รวมภาษี)",
+    rPre:"ยอดก่อนภาษี",
+    rTax:"ภาษีบริโภคที่ขอคืนได้",
+    rFee:function(p){return "ค่าธรรมเนียม ("+p+"%)";},
+    rNet:"คุณได้คืน",
+    rCost:"ต้นทุนจริงทั้งหมดของคุณ",
+    rCostFx:"ต้นทุนจริงในสกุลเงินของคุณ",
+    rSave:"ประหยัดจริงเทียบราคารวมภาษี",
+    verdictOk:function(pre){return "✓ มีสิทธิ์ — ยอดก่อนภาษี "+pre+" เกินขั้นต่ำ ¥5,000 (ร้านเดียวกัน วันเดียวกัน)";},
+    verdictNo:function(pre,short){return "✕ ยังไม่มีสิทธิ์ — ยอดก่อนภาษีคือ "+pre+" ซื้อเพิ่มอีก "+short+" (ก่อนภาษี ร้านเดียวกัน วันเดียวกัน) เพื่อถึง ¥5,000 ตัวเลขด้านบนคือเงินคืนที่จะได้";},
+    cmpTitle:"เทียบกับระบบเก่า (ถึง 31 ต.ค. 2026)",
+    cmpOld:"เก่า: จ่ายที่เคาน์เตอร์ หักภาษีออกแล้ว",
+    cmpUp:"ใหม่: เงินสดที่ค้างไว้จนกว่าจะคืน",
+    cmpDiff:"ระบบใหม่ทำให้คุณจ่ายเพิ่ม (ค่าธรรมเนียม)",
+    rFine:"เป็นเพียงประมาณการ ภาษีคำนวณจากราคา × 10/110 (หรือ 8/108) ร้านอาจปัดเศษต่างกัน และค่าบัตรหรืออัตราแลกเปลี่ยนอาจลดเงินคืนลงอีก",
+    howTitle:"ระบบคืนภาษีใหม่ของญี่ปุ่นทำงานอย่างไร",
+    howSub:"เงินที่ประหยัดได้เท่าเดิม — แค่เวลาย้ายไป สี่ขั้นตอน และขั้นตอนที่สนามบินคือจุดที่คนพลาด",
+    s1t:"จ่ายราคาเต็มในร้าน",
+    s1p:"บอกพนักงานว่าต้องการช้อปปิ้งปลอดภาษีก่อนจ่าย แสดงพาสปอร์ต และลงทะเบียนวิธีรับเงินคืน (บัตร, Alipay, WeChat Pay หรือเงินสดที่สนามบิน) คุณจ่ายราคารวมภาษี — ไม่มีอะไรหักที่เคาน์เตอร์",
+    s2t:"เก็บสินค้าและใบเสร็จไว้ด้วยกัน",
+    s2p:"ไม่มีถุงปิดผนึกอีก และไม่มีเพดาน ¥500,000 สำหรับสินค้าบริโภค แต่ของที่ใช้หรือบริโภคในญี่ปุ่นจะไม่ได้รับคืน และซื้อได้เฉพาะที่ถือออกนอกประเทศเองได้",
+    s3t:"ตรวจศุลกากรก่อนเช็กอิน",
+    s3p:"ที่สนามบินหรือท่าเรือ สแกนพาสปอร์ตที่ตู้ศุลกากรในโถงผู้โดยสารขาออกก่อนโหลดกระเป๋า พร้อมสินค้าทุกชิ้นจากแต่ละใบเสร็จ ต้องทำภายใน 90 วันหลังซื้อ ขาดชิ้นเดียวอาจทำให้ทั้งใบเสร็จหมดสิทธิ์",
+    s4t:"เงินคืนมาถึงภายหลัง",
+    s4p:"ศุลกากรยืนยัน ไม่ได้จ่ายเงิน ร้านหรือผู้ให้บริการคืนภาษีจะส่งภาษีคืนตามวิธีที่ลงทะเบียน หักค่าธรรมเนียม — ปกติหลายสัปดาห์ต่อมา ไม่ใช่ที่สนามบิน เงินสดเยนมีเฉพาะสนามบินบางแห่งและมักมีค่าธรรมเนียมของตัวเอง",
+    tblTitle:"ปลอดภาษีแบบเก่า vs ระบบคืนภาษีใหม่",
+    tblSub:"ระบบที่ใช้ตัดสินจากวันที่ซื้อ — ไม่มีช่วงซ้อนทับ",
+    thRule:"กฎ", thOld:"ถึง 31 ต.ค. 2026", thNew:"ตั้งแต่ 1 พ.ย. 2026",
+    table:[
+      ["ราคาที่เคาน์เตอร์","หักภาษีออก — จ่ายราคาก่อนภาษี","ราคารวมภาษีเต็ม คืนภาษีภายหลัง"],
+      ["ยอดซื้อขั้นต่ำ","¥5,000 ก่อนภาษี สินค้าทั่วไปและสินค้าบริโภคนับแยกกัน","¥5,000 ก่อนภาษี ร้านเดียวกัน วันเดียวกัน — สินค้าทั้งหมดนับรวมกัน"],
+      ["เพดานสินค้าบริโภค","¥500,000 ต่อร้านต่อวัน บรรจุภัณฑ์พิเศษปิดผนึก","ยกเลิกเพดานและบรรจุภัณฑ์ปิดผนึก"],
+      ["กำหนดออกนอกประเทศ","นำสินค้าออกเมื่อเดินทางกลับ (สินค้าบริโภค 30 วัน)","ศุลกากรยืนยันภายใน 90 วันหลังซื้อ"],
+      ["ค่าธรรมเนียม","เคาน์เตอร์ห้างมักราว 1.5%","แต่ละร้านกำหนด: 0% ถึงราว 25% ของภาษีที่คืน"],
+      ["เมื่อไหร่ได้เงิน","ทันทีที่เคาน์เตอร์","หลังเดินทางออก ทางบัตร / วอลเล็ต / เงินสดสนามบิน"]
+    ],
+    notesTitle:"ก่อนช้อป: รายละเอียดสำคัญ",
+    notesSub:"รายละเอียดที่ตัดสินว่าเงินคืนจะเข้าจริงหรือไม่",
+    notes:[
+      "<b>คุณสมบัติ:</b> ผู้ไม่มีถิ่นที่อยู่ที่มีสถานะนักท่องเที่ยวชั่วคราว (หรือพำนักระยะสั้นคล้ายกัน) ชาวญี่ปุ่นที่อาศัยต่างประเทศ 2 ปีขึ้นไปก็มีสิทธิ์ได้หากมีหลักฐาน",
+      "<b>ลงทะเบียนตอนซื้อ:</b> ต้องแจ้งช้อปปิ้งปลอดภาษีและลงทะเบียนวิธีรับเงินคืนตอนซื้อ — เพิ่มภายหลังไม่ได้ ผู้ให้บริการรายใหญ่ให้เวลาราว 180 วันในการกรอกข้อมูลลงทะเบียนให้ครบ",
+      "<b>หนึ่งใบเสร็จ = หนึ่งรายการ:</b> นำสินค้าทุกชิ้นในใบเสร็จไปที่ตู้ศุลกากร หากขาดชิ้นเดียวหรือบริโภคไปแล้ว ทั้งใบเสร็จอาจเสียสิทธิ์คืนภาษี",
+      "<b>ไม่ครอบคลุม:</b> ทองและแพลทินัมแท่ง/เหรียญ สินค้าที่ไม่ต้องเสียภาษีบริโภค ของที่ใช้หรือบริโภคในญี่ปุ่น และสินค้าที่ส่งกลับบ้านทางไปรษณีย์ — ต้องถือออกเอง",
+      "<b>การซื้อจำนวนมาก:</b> สินค้าชิ้นเดียวตั้งแต่ ¥1,000,000 ก่อนภาษี ร้านจะบันทึกข้อมูลสินค้าโดยละเอียด และศุลกากรอาจขอใบรับรองความแท้หรือการรับประกัน",
+      "<b>การคืนสินค้าอาจทำลายสิทธิ์:</b> หากการคืนทำให้ยอดวันเดียวกันต่ำกว่า ¥5,000 ก่อนภาษี จะเสียสิทธิ์คืนภาษี หลายร้านไม่รับคืนหลังทำขั้นตอนปลอดภาษีแล้ว"
+    ],
+    faqTitle:"ช้อปปิ้งปลอดภาษีญี่ปุ่น 2026 — คำถามที่พบบ่อย",
+    faqSub:"คำตอบสั้น ๆ สำหรับวิธีคืนภาษีใหม่",
+    faq:[
+      ["ฉันได้ภาษีคืนในญี่ปุ่นเท่าไหร่?","ภาษีบริโภคที่คุณจ่าย: 10% สำหรับสินค้าส่วนใหญ่ 8% สำหรับอาหารและเครื่องดื่มไม่มีแอลกอฮอล์ — หักค่าธรรมเนียมของร้าน สำหรับการซื้อรวมภาษี ¥55,000 ที่ 10% ภาษีในราคาคือ ¥5,000 (ราคา × 10/110 คือ 9.09% ของที่จ่าย ไม่ใช่ 10%) หากค่าธรรมเนียม 10% คุณจะได้คืน ¥4,500"],
+      ["ขั้นต่ำ ¥5,000 ยังอยู่ไหม?","ยังอยู่ ขั้นต่ำคงที่ ¥5,000 ก่อนภาษี ต่อร้าน ต่อวัน สิ่งที่เปลี่ยนคือสินค้าทั้งหมดนับรวมกันแล้ว — สินค้าทั่วไปและสินค้าบริโภคไม่ตัดสินแยกอีกต่อไป สินค้ารวมภาษี ¥5,280 ที่ 10% คือก่อนภาษีเพียง ¥4,800 จึงอย่างเดียวไม่ผ่านเกณฑ์"],
+      ["ฉันจะจ่ายค่าธรรมเนียมเท่าไหร่?","ขึ้นกับร้านทั้งหมด — รัฐบาลไม่กำหนดและไม่เก็บ ตัวอย่างที่เปิดเผย: ดองกิโฮเต้ไม่เก็บค่าธรรมเนียมร้าน (ยกเว้นเงินสดสนามบิน) UNIQLO หักราว 10% ของเงินคืน เคาน์เตอร์เงินสดสนามบินราว 10% และทาคาชิมายะหัก 23% ของภาษี (21% เมื่อยอดก่อนภาษีถึง ¥1,000,000) ค่าบัตรและอัตราแลกเปลี่ยนอาจคิดเพิ่ม"],
+      ["ฉันได้เงินที่ไหนและเมื่อไหร่?","ศุลกากรที่สนามบินเพียงยืนยันว่าสินค้าของคุณกำลังออกนอกประเทศ — ไม่เคยจ่ายเงินให้คุณ ร้านหรือผู้ให้บริการคืนภาษีจ่ายภายหลังตามวิธีที่ลงทะเบียน (บัตรเครดิต/เดบิต, Alipay, WeChat Pay, โอนธนาคาร) ปกติภายในไม่กี่สัปดาห์ถึงราวสองเดือน เงินสดเยนมีเฉพาะสนามบินบางแห่งและมักมีค่าธรรมเนียมของตัวเอง"],
+      ["ฉันต้องใช้อะไรที่สนามบิน?","พาสปอร์ต ใบเสร็จ และสินค้าที่ซื้อทุกชิ้น แสดงที่ตู้ศุลกากรในโถงผู้โดยสารขาออกก่อนเช็กอินกระเป๋า — ภายใน 90 วันหลังวันที่ซื้อ สนามบินบางแห่งรองรับ Visit Japan Web สำหรับการสำแดง"],
+      ["ฉันยังหักภาษีที่เคาน์เตอร์ได้ไหม?","ไม่ได้ สำหรับการซื้อตั้งแต่วันที่ 1 พฤศจิกายน 2026 วิธีคืนภาษีคือระบบเดียว การซื้อในหรือก่อนวันที่ 31 ตุลาคม 2026 ยังอยู่ใต้กฎเก่าไม่ว่าคุณจะบินกลับเมื่อไหร่"]
+    ],
+    foot1:"กฎตรวจเมื่อธันวาคม 2026 เทียบกับแนวทางของกรมสรรพากรญี่ปุ่นและการท่องเที่ยวญี่ปุ่นตามแหล่งข้อมูลด้านล่าง ค่าธรรมเนียมร้านเปลี่ยนแปลงได้ — เงื่อนไขที่ร้านให้ในวันนั้นคือที่สุด หน้านี้เป็นเครื่องมือประมาณการ ไม่ใช่คำแนะนำด้านภาษีหรือกฎหมาย",
+    footSrc:"แหล่งข้อมูล",
+    foot2:"เครื่องคำนวณคืนภาษีญี่ปุ่น · Japan tax refund calculator 2026 · 日本退稅計算機",
+    docTitle:"คืนภาษีญี่ปุ่น 2026: ได้คืนจริงเท่าไหร่? คำนวณใน 30 วินาที",
+    feeUnknown:"ไม่เปิดเผย", feeZero:"0% ไม่มีค่าธรรมเนียม", feePerReceipt:" / ใบเสร็จ",
+    feeOfTax:"ของภาษี", feeOfPre:"ของราคาก่อนภาษี", feeOfIncl:"ของราคารวมภาษี",
+    badgeUnknown:"ไม่เปิดเผย", badgeNoFee:"ไม่มีค่าธรรมเนียม", badgeFlat:"คงที่ / ใบเสร็จ",
+    badgeTax:"ของภาษี", badgePre:"ของก่อนภาษี", badgeIncl:"ของรวมภาษี",
+    couponLabel:"คูปอง: ", srcOfficial:"ทางการ", srcReported:"ข้อมูลสาธารณะ · อ้างอิง",
+    copyTitle:"ประมาณการคืนภาษีญี่ปุ่น (ระบบ 2026)", fxRef:" (อัตรา้างอิง — แก้ให้ตรงกับบัตรของคุณ)",
+    ariaLang:"ภาษา", ariaSort:"เรียงร้าน", ariaStoreCat:"หมวดร้าน",
+    ariaCurrency:"สกุลเงิน", ariaFxRate:"เยนต่อหน่วย", ariaStores:"ร้าน",
+    curNames:{USD:"ดอลลาร์สหรัฐ",TWD:"ดอลลาร์ไต้หวัน",EUR:"ยูโร",GBP:"ปอนด์อังกฤษ",AUD:"ดอลลาร์ออสเตรเลีย",HKD:"ดอลลาร์ฮ่องกง",SGD:"ดอลลาร์สิงคโปร์",KRW:"วอนเกาหลี",CNY:"หยวนจีน",JPY:"เยนญี่ปุ่น",THB:"บาทไทย",VND:"ด่งเวียดนาม",IDR:"รูเปียห์อินโดนีเซีย"}
+  };
+  I18N.vi = {
+    brandSub:"Máy tính · hệ thống mới 2026",
+    h1:'Hoàn thuế Nhật Bản 2026: <span class="hl">Bạn thực nhận lại bao nhiêu?</span> Tính trong 30 giây',
+    lede:"Từ ngày 1 tháng 11 năm 2026, Nhật Bản không còn trừ thuế tiêu dùng tại quầy. Bạn trả đủ giá trước, rồi nhận lại thuế sau khi Hải quan xác nhận hàng rời Nhật Bản — trừ phí xử lý mà cửa hàng thu. Nhập tổng tiền mua sắm để xem chính xác số tiền được hoàn.",
+    fact1:'Tối thiểu <b>¥5.000</b> trước thuế, cùng cửa hàng, cùng ngày',
+    fact2:'Thuế suất <b>10%</b> tiêu chuẩn · <b>8%</b> thực phẩm và nước ngọt',
+    fact3:'Kiểm tra hải quan trong vòng <b>90 ngày</b> kể từ ngày mua',
+    fact4:'Phí xử lý <b>0–25%</b> tiền thuế, do từng cửa hàng quy định',
+    calcTitle:"Tính tiền hoàn thuế của bạn",
+    calcSub:"Kết quả cập nhật ngay lập tức. Số tiền tính theo từng cửa hàng, từng ngày — mức tối thiểu ¥5.000 được xét như vậy.",
+    priceTypeLab:"Giá bạn nhập là…",
+    incl:"Đã gồm thuế", inclSub:"giá trên thẻ / hóa đơn",
+    excl:"Chưa gồm thuế", exclSub:"giá trước thuế",
+    catLab:"Bạn mua gì?",
+    catStd:"Hàng thông thường · 10%", catStdSub:"quần áo, điện tử, mỹ phẩm, rượu…",
+    catRed:"Thực phẩm và đồ uống · 8%", catRedSub:"thực phẩm và đồ uống không cồn",
+    catMix:"Giỏ hỗn hợp", catMixSub:"cả hai thuế suất trong một hóa đơn",
+    amountStd:"Số tiền mua sắm · tiêu chuẩn 10% (¥)",
+    amountRed:"Số tiền mua sắm · thực phẩm và đồ uống 8% (¥)",
+    amountMix1:"Phần hàng tiêu chuẩn · 10% (¥)",
+    amount2Lab:"Phần thực phẩm và nước ngọt · 8% (¥)",
+    mixedNote:"Theo hệ thống mới, cả hai thuế suất được cộng chung để đạt mức tối thiểu ¥5.000 — không còn tách riêng từng loại.",
+    feeLab:'Phí xử lý <span class="hint">(% tiền thuế được hoàn)</span>',
+    fee0:"Don Quijote — cửa hàng không thu phí",
+    fee10:"Thông thường / tiền mặt tại sân bay",
+    fee23:"Trung tâm thương mại Takashimaya",
+    storeLab:"Chọn cửa hàng của bạn — phí tự động điền",
+    storeHint:"(45 cửa hàng · kiểm tra tháng 12/2026)",
+    storeSearchPh:"Tìm cửa hàng, ví dụ Takashimaya / 高島屋 / Bic…",
+    sortRec:"Đề xuất", sortLow:"Phí thấp nhất trước",
+    catAll:"Tất cả", catDept:"Trung tâm thương mại", catElec:"Điện tử", catDrug:"Nhà thuốc",
+    catDiscount:"Giảm giá và tổng hợp", catMall:"Trung tâm mua sắm và outlet", catDuty:"Miễn thuế",
+    storeNote:"Phí dùng cơ sở thật của từng cửa hàng — % tiền thuế, % giá trước thuế, % giá đã gồm thuế, hoặc số yên cố định — nên ước tính vẫn chính xác ở cả 10% và 8%. Quầy tiền mặt sân bay và phí thẻ/đổi tiền tính thêm. Phiếu giảm giá thay đổi thường xuyên; điều kiện tại quầy là quyết định cuối cùng.",
+    storeNone:"Chưa chọn cửa hàng — đang dùng phí thủ công trong Tùy chọn nâng cao. Chọn một cửa hàng để áp dụng cơ sở phí thật của cửa hàng đó.",
+    storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — thanh trượt phí trong Tùy chọn nâng cao sẽ ghi đè thủ công.";},
+    storeUnknown:function(name){return "⚠ "+name+" không công bố mức phí. Đang dùng phí thủ công bên dưới — hãy hỏi tại quầy bao nhiêu phần trăm, và tính trên cơ sở nào.";},
+    storeEmpty:"Không có cửa hàng nào khớp. Thử từ khóa hoặc danh mục khác.",
+    rStore:"Cửa hàng / cơ sở phí", manualFee:"Phí thủ công",
+    copyBtn:"Sao chép tóm tắt kết quả", copied:"Đã sao chép ✓",
+    feeNote:"Không có mức phí do chính phủ quy định: từng cửa hàng hoặc đơn vị hoàn thuế của họ quyết định. Phí công bố từ 0% tại Don Quijote đến khoảng 23–25% tiền thuế tại một số trung tâm thương mại. Hãy hỏi tại quầy trước khi trả — đó là lúc phí được quyết định.",
+    fxLab:'Hiển thị số tiền theo tiền tệ của bạn <span class="hint">(tỷ giá có thể sửa)</span>',
+    rTitle:"Ước tính tiền hoàn",
+    rSub:"Hệ thống hoàn thuế mới · mua từ 1/11/2026",
+    rPay:"Bạn trả tại cửa hàng (đã gồm thuế)",
+    rPre:"Số tiền trước thuế",
+    rTax:"Thuế tiêu dùng bạn có thể nhận lại",
+    rFee:function(p){return "Phí xử lý ("+p+"%)";},
+    rNet:"Bạn nhận lại",
+    rCost:"Tổng chi phí thực của bạn",
+    rCostFx:"Chi phí thực theo tiền tệ của bạn",
+    rSave:"Tiết kiệm thực tế so với giá đã gồm thuế",
+    verdictOk:function(pre){return "✓ Đủ điều kiện — tổng trước thuế "+pre+" vượt mức tối thiểu ¥5.000 (cùng cửa hàng, cùng ngày).";},
+    verdictNo:function(pre,short){return "✕ Chưa đủ điều kiện — tổng trước thuế là "+pre+". Mua thêm "+short+" (trước thuế, cùng cửa hàng, cùng ngày) để đạt ¥5.000. Số liệu trên là tiền hoàn bạn sẽ nhận.";},
+    cmpTitle:"So với hệ thống cũ (đến 31/10/2026)",
+    cmpOld:"Cũ: trả tại quầy, thuế đã được trừ",
+    cmpUp:"Mới: tiền mặt bị giữ thêm đến khi hoàn",
+    cmpDiff:"Hệ thống mới khiến bạn tốn thêm (phí)",
+    rFine:"Chỉ là ước tính. Thuế tính bằng giá × 10/110 (hoặc 8/108); cửa hàng có thể làm tròn khác, và phí thẻ hoặc đổi tiền có thể làm giảm tiền hoàn thêm.",
+    howTitle:"Hệ thống hoàn thuế mới của Nhật Bản hoạt động thế nào",
+    howSub:"Số tiền tiết kiệm vẫn như trước — chỉ thời điểm thay đổi. Bốn bước, và bước tại sân bay là bước mọi người hay bỏ lỡ.",
+    s1t:"Trả đủ giá tại cửa hàng",
+    s1p:"Nói với cửa hàng bạn muốn mua sắm miễn thuế trước khi trả, xuất trình hộ chiếu và đăng ký cách nhận tiền hoàn (thẻ, Alipay, WeChat Pay, hoặc tiền mặt tại sân bay). Bạn trả giá đã gồm thuế — không có gì được trừ tại quầy.",
+    s2t:"Giữ hàng và hóa đơn cùng nhau",
+    s2p:"Không còn túi niêm phong, và không còn trần ¥500.000 cho hàng tiêu dùng. Nhưng bất cứ thứ gì bạn dùng hoặc tiêu thụ tại Nhật Bản sẽ không được hoàn, và bạn chỉ được mua những gì tự mang ra khỏi nước được.",
+    s3t:"Kiểm tra hải quan trước khi làm thủ tục",
+    s3p:"Tại sân bay hoặc cảng biển, quét hộ chiếu tại ki-ốt Hải quan ở sảnh khởi hành trước khi ký gửi hành lý, mang theo mọi món hàng trong từng hóa đơn. Việc này phải làm trong vòng 90 ngày kể từ ngày mua. Thiếu một món có thể làm mất toàn bộ hóa đơn.",
+    s4t:"Tiền hoàn đến sau",
+    s4p:"Hải quan xác nhận; họ không trả tiền. Cửa hàng hoặc đơn vị hoàn thuế gửi lại tiền thuế theo phương thức bạn đăng ký, trừ phí xử lý — thường vài tuần sau, không phải tại sân bay. Tiền mặt yên chỉ có tại một số sân bay và thường có phí riêng.",
+    tblTitle:"Miễn thuế cũ vs. hệ thống hoàn thuế mới",
+    tblSub:"Hệ thống áp dụng được quyết định theo ngày mua — không có giai đoạn chồng chéo.",
+    thRule:"Quy định", thOld:"Đến 31/10/2026", thNew:"Từ 1/11/2026",
+    table:[
+      ["Giá tại quầy","Trừ thuế — bạn trả giá trước thuế","Đủ giá đã gồm thuế; thuế hoàn sau"],
+      ["Chi tiêu tối thiểu","¥5.000 trước thuế, hàng thông thường và hàng tiêu dùng tính riêng","¥5.000 trước thuế, cùng cửa hàng, cùng ngày — mọi hàng cộng chung"],
+      ["Trần hàng tiêu dùng","¥500.000 mỗi cửa hàng mỗi ngày, bao bì đặc biệt niêm phong","Bỏ trần và bao bì niêm phong"],
+      ["Hạn rời nước","Mang hàng ra khi bạn rời đi (30 ngày cho hàng tiêu dùng)","Hải quan xác nhận trong 90 ngày kể từ ngày mua"],
+      ["Phí xử lý","Quầy trung tâm thương mại thường khoảng 1,5%","Do từng cửa hàng quy định: 0% đến khoảng 25% tiền thuế hoàn"],
+      ["Khi nào bạn nhận tiền","Ngay lập tức tại quầy","Sau khi rời nước, qua thẻ / ví / tiền mặt sân bay"]
+    ],
+    notesTitle:"Trước khi mua: điều khoản chi tiết",
+    notesSub:"Những chi tiết quyết định tiền hoàn có thực sự về tay hay không.",
+    notes:[
+      "<b>Điều kiện:</b> người không cư trú với tư cách Khách tạm thời (hoặc lưu trú ngắn hạn tương tự). Công dân Nhật sống ở nước ngoài từ 2 năm trở lên cũng có thể đủ điều kiện nếu có bằng chứng.",
+      "<b>Đăng ký khi mua:</b> bạn phải khai mua sắm miễn thuế và đăng ký phương thức nhận tiền hoàn khi mua — không thể bổ sung sau. Các đơn vị lớn cho khoảng 180 ngày để hoàn tất thông tin đăng ký.",
+      "<b>Một hóa đơn = một giao dịch:</b> mang mọi món hàng trong hóa đơn đến ki-ốt Hải quan. Nếu thiếu một món hoặc đã tiêu thụ, toàn bộ hóa đơn có thể mất tiền hoàn.",
+      "<b>Không bao gồm:</b> vàng và bạch kim thỏi/xu, hàng không chịu thuế tiêu dùng, bất cứ thứ gì dùng hoặc tiêu thụ tại Nhật Bản, và hàng gửi về nhà qua bưu điện — bạn phải tự mang ra.",
+      "<b>Mua sắm lớn:</b> với một món từ ¥1.000.000 trước thuế trở lên, cửa hàng ghi lại thông tin sản phẩm chi tiết và Hải quan có thể yêu cầu giấy chứng nhận thật hoặc bảo hành.",
+      "<b>Trả hàng có thể làm mất điều kiện:</b> nếu việc trả hàng khiến tổng cùng ngày xuống dưới ¥5.000 trước thuế, tiền hoàn sẽ mất. Nhiều cửa hàng không nhận trả sau thủ tục miễn thuế."
+    ],
+    faqTitle:"Mua sắm miễn thuế Nhật Bản 2026 — Câu hỏi thường gặp",
+    faqSub:"Câu trả lời nhanh cho phương thức hoàn thuế mới.",
+    faq:[
+      ["Tôi được hoàn bao nhiêu thuế tại Nhật Bản?","Thuế tiêu dùng bạn đã trả: 10% cho hầu hết hàng hóa, 8% cho thực phẩm và đồ uống không cồn — trừ phí xử lý của cửa hàng. Với khoản mua đã gồm thuế ¥55.000 ở mức 10%, thuế trong giá là ¥5.000 (giá × 10/110, tức 9,09% số tiền bạn trả, không phải 10%). Với phí xử lý 10%, bạn nhận lại ¥4.500."],
+      ["Mức tối thiểu ¥5.000 còn không?","Còn. Mức tối thiểu vẫn là ¥5.000 trước thuế, mỗi cửa hàng, mỗi ngày. Điều thay đổi là mọi hàng hóa nay cộng chung — hàng thông thường và hàng tiêu dùng không còn xét riêng. Một món đã gồm thuế ¥5.280 ở mức 10% chỉ là ¥4.800 trước thuế, nên riêng nó không đủ điều kiện."],
+      ["Tôi sẽ trả phí xử lý bao nhiêu?","Hoàn toàn tùy cửa hàng — chính phủ không quy định và không thu phí. Ví dụ công bố: Don Quijote không thu phí cửa hàng (trừ tiền mặt sân bay), UNIQLO trừ khoảng 10% tiền hoàn, quầy tiền mặt sân bay khoảng 10%, và Takashimaya trừ 23% tiền thuế (21% khi mua trước thuế đạt ¥1.000.000). Phí thẻ và đổi tiền có thể tính thêm."],
+      ["Tôi nhận tiền ở đâu và khi nào?","Hải quan tại sân bay chỉ xác nhận hàng của bạn rời nước — họ không bao giờ trả tiền cho bạn. Cửa hàng hoặc đơn vị hoàn thuế trả sau theo phương thức bạn đăng ký (thẻ tín dụng/ghi nợ, Alipay, WeChat Pay, chuyển khoản), thường trong vài tuần đến khoảng hai tháng. Tiền mặt yên chỉ có tại một số sân bay và thường có phí riêng."],
+      ["Tôi cần gì tại sân bay?","Hộ chiếu, hóa đơn và mọi món hàng đã mua, xuất trình tại ki-ốt Hải quan ở sảnh khởi hành trước khi ký gửi hành lý — trong vòng 90 ngày kể từ ngày mua. Một số sân bay hỗ trợ Visit Japan Web để khai báo."],
+      ["Tôi còn được trừ thuế tại quầy không?","Không. Với các khoản mua từ ngày 1 tháng 11 năm 2026, phương thức hoàn thuế là hệ thống duy nhất. Các khoản mua vào hoặc trước ngày 31 tháng 10 năm 2026 vẫn theo quy định cũ bất kể bạn bay về khi nào."]
+    ],
+    foot1:"Quy định kiểm tra tháng 12/2026 theo hướng dẫn của Cục Thuế Quốc gia Nhật Bản và Cơ quan Du lịch Nhật Bản như các nguồn bên dưới đưa tin. Phí cửa hàng thay đổi — điều kiện cửa hàng đưa ra trong ngày là quyết định cuối cùng. Trang này là công cụ ước tính, không phải tư vấn thuế hay pháp lý.",
+    footSrc:"Nguồn",
+    foot2:"Máy tính hoàn thuế Nhật Bản · Japan tax refund calculator 2026 · 日本退稅計算機",
+    docTitle:"Hoàn thuế Nhật Bản 2026: Bạn thực nhận lại bao nhiêu? Tính trong 30 giây",
+    feeUnknown:"Không công bố", feeZero:"0% không phí", feePerReceipt:" / hóa đơn",
+    feeOfTax:"tiền thuế", feeOfPre:"giá trước thuế", feeOfIncl:"giá đã gồm thuế",
+    badgeUnknown:"không công bố", badgeNoFee:"không phí", badgeFlat:"cố định / hóa đơn",
+    badgeTax:"tiền thuế", badgePre:"trước thuế", badgeIncl:"đã gồm thuế",
+    couponLabel:"Phiếu giảm giá: ", srcOfficial:"chính thức", srcReported:"thông tin công khai · tham khảo",
+    copyTitle:"Ước tính hoàn thuế Nhật Bản (hệ thống 2026)", fxRef:" (tỷ giá tham khảo — sửa cho khớp thẻ của bạn)",
+    ariaLang:"Ngôn ngữ", ariaSort:"Sắp xếp cửa hàng", ariaStoreCat:"Danh mục cửa hàng",
+    ariaCurrency:"Tiền tệ", ariaFxRate:"Yên mỗi đơn vị", ariaStores:"Cửa hàng",
+    curNames:{USD:"Đô la Mỹ",TWD:"Đô la Đài Loan",EUR:"Euro",GBP:"Bảng Anh",AUD:"Đô la Úc",HKD:"Đô la Hồng Kông",SGD:"Đô la Singapore",KRW:"Won Hàn Quốc",CNY:"Nhân dân tệ",JPY:"Yên Nhật",THB:"Baht Thái",VND:"Đồng Việt Nam",IDR:"Rupiah Indonesia"}
+  };
+  I18N.id = {
+    brandSub:"Kalkulator · sistem baru 2026",
+    h1:'Pengembalian Pajak Jepang 2026: <span class="hl">Berapa yang Sebenarnya Anda Terima Kembali?</span> Hitung dalam 30 Detik',
+    lede:"Sejak 1 November 2026, Jepang tidak lagi memotong pajak konsumsi di kasir. Anda membayar harga penuh terlebih dahulu, lalu mengklaim pajak kembali setelah Bea Cukai mengonfirmasi barang Anda meninggalkan Jepang — dikurangi biaya penanganan yang dikenakan toko. Masukkan total belanja Anda untuk melihat berapa yang sebenarnya kembali.",
+    fact1:'Minimum <b>¥5.000</b> sebelum pajak, toko yang sama, hari yang sama',
+    fact2:'Tarif pajak <b>10%</b> standar · <b>8%</b> makanan dan minuman ringan',
+    fact3:'Pemeriksaan bea cukai dalam <b>90 hari</b> sejak pembelian',
+    fact4:'Biaya penanganan <b>0–25%</b> dari pajak, ditetapkan tiap toko',
+    calcTitle:"Hitung pengembalian Anda",
+    calcSub:"Hasil diperbarui seketika. Jumlah dihitung per toko, per hari — begitulah minimum ¥5.000 dinilai.",
+    priceTypeLab:"Harga yang Anda masukkan adalah…",
+    incl:"Termasuk pajak", inclSub:"harga di label / struk",
+    excl:"Belum termasuk pajak", exclSub:"harga sebelum pajak",
+    catLab:"Apa yang Anda beli?",
+    catStd:"Barang umum · 10%", catStdSub:"pakaian, elektronik, kosmetik, alkohol…",
+    catRed:"Makanan dan minuman · 8%", catRedSub:"makanan dan minuman non-alkohol",
+    catMix:"Keranjang campuran", catMixSub:"kedua tarif dalam satu struk",
+    amountStd:"Jumlah belanja · standar 10% (¥)",
+    amountRed:"Jumlah belanja · makanan dan minuman 8% (¥)",
+    amountMix1:"Bagian barang standar · 10% (¥)",
+    amount2Lab:"Bagian makanan dan minuman ringan · 8% (¥)",
+    mixedNote:"Dalam sistem baru kedua tarif dihitung bersama menuju minimum ¥5.000 — tidak ada lagi kategori terpisah.",
+    feeLab:'Biaya penanganan <span class="hint">(% dari pajak yang dikembalikan)</span>',
+    fee0:"Don Quijote — tanpa biaya toko",
+    fee10:"Umum / tunai bandara",
+    fee23:"Department store Takashimaya",
+    storeLab:"Pilih toko Anda — biaya terisi otomatis",
+    storeHint:"(45 toko · diperiksa Des 2026)",
+    storeSearchPh:"Cari toko, mis. Takashimaya / 高島屋 / Bic…",
+    sortRec:"Direkomendasikan", sortLow:"Biaya terendah dulu",
+    catAll:"Semua", catDept:"Department store", catElec:"Elektronik", catDrug:"Apotek / drugstore",
+    catDiscount:"Diskon dan umum", catMall:"Mal dan outlet", catDuty:"Bebas bea",
+    storeNote:"Biaya menggunakan basis nyata tiap toko — % dari pajak, % dari harga sebelum pajak, % dari harga termasuk pajak, atau jumlah yen tetap — sehingga perkiraan tetap tepat pada 10% maupun 8%. Kios tunai bandara dan biaya kartu/kurs ditambahkan di atasnya. Kupon sering berubah; ketentuan di kasir yang berlaku.",
+    storeNone:"Belum ada toko dipilih — menggunakan biaya manual di Opsi lanjutan. Pilih toko dan basis biaya nyatanya akan berlaku.",
+    storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — penggeser biaya di Opsi lanjutan menggantikannya secara manual.";},
+    storeUnknown:function(name){return "⚠ "+name+" tidak mempublikasikan tarif biayanya. Biaya manual di bawah digunakan — tanyakan di kasir berapa persen, dan dari apa.";},
+    storeEmpty:"Tidak ada toko yang cocok. Coba kata kunci atau kategori lain.",
+    rStore:"Toko / basis biaya", manualFee:"Biaya manual",
+    copyBtn:"Salin ringkasan hasil", copied:"Tersalin ✓",
+    feeNote:"Tidak ada biaya yang ditetapkan pemerintah: tiap toko atau operator pengembalianya yang memutuskan. Biaya yang dipublikasikan berkisar dari 0% di Don Quijote hingga sekitar 23–25% dari pajak di beberapa department store. Tanyakan di kasir sebelum membayar — saat itulah diputuskan.",
+    fxLab:'Tampilkan jumlah dalam mata uang Anda <span class="hint">(kurs dapat diubah)</span>',
+    rTitle:"Perkiraan pengembalian",
+    rSub:"Sistem pengembalian baru · pembelian sejak 1 Nov 2026",
+    rPay:"Anda membayar di toko (termasuk pajak)",
+    rPre:"Jumlah sebelum pajak",
+    rTax:"Pajak konsumsi yang dapat Anda klaim",
+    rFee:function(p){return "Biaya penanganan ("+p+"%)";},
+    rNet:"Anda menerima kembali",
+    rCost:"Total biaya nyata Anda",
+    rCostFx:"Biaya nyata dalam mata uang Anda",
+    rSave:"Penghematan efektif vs. harga termasuk pajak",
+    verdictOk:function(pre){return "✓ Memenuhi syarat — total sebelum pajak "+pre+" melewati minimum ¥5.000 (toko sama, hari sama).";},
+    verdictNo:function(pre,short){return "✕ Belum memenuhi syarat — total sebelum pajak adalah "+pre+". Tambahkan "+short+" lagi (sebelum pajak, toko sama, hari sama) untuk mencapai ¥5.000. Angka di atas menunjukkan pengembalian yang akan Anda terima.";},
+    cmpTitle:"Dibandingkan sistem lama (hingga 31 Okt 2026)",
+    cmpOld:"Lama: dibayar di kasir, pajak sudah dipotong",
+    cmpUp:"Baru: uang tunai ekstra tertahan hingga pengembalian",
+    cmpDiff:"Sistem baru membuat Anda membayar ekstra (biaya)",
+    rFine:"Hanya perkiraan. Pajak dihitung sebagai harga × 10/110 (atau 8/108); toko mungkin membulatkan secara berbeda, dan biaya kartu atau penukaran mata uang dapat mengurangi pengembalian lebih lanjut.",
+    howTitle:"Cara kerja sistem pengembalian pajak baru Jepang",
+    howSub:"Penghematannya sama seperti sebelumnya — hanya waktunya yang bergeser. Empat langkah, dan langkah bandara adalah yang sering dilewatkan orang.",
+    s1t:"Bayar harga penuh di toko",
+    s1p:"Beri tahu toko Anda ingin belanja bebas pajak sebelum membayar, tunjukkan paspor, dan daftarkan cara Anda ingin pengembalian dibayar (kartu, Alipay, WeChat Pay, atau tunai di bandara). Anda membayar harga termasuk pajak — tidak ada yang dipotong di kasir.",
+    s2t:"Simpan barang dan struk bersama",
+    s2p:"Tidak ada lagi kantong tersegel, dan tidak ada batas ¥500.000 untuk barang konsumsi. Namun apa pun yang Anda gunakan atau konsumsi di Jepang tidak mendapat pengembalian, dan Anda hanya boleh membeli yang dapat Anda bawa sendiri keluar negara.",
+    s3t:"Pemeriksaan bea cukai sebelum check-in",
+    s3p:"Di bandara atau pelabuhan, pindai paspor Anda di kios Bea Cukai di lobi keberangkatan sebelum check-in bagasi, dengan setiap barang dari tiap struk di tangan. Ini harus dilakukan dalam 90 hari sejak pembelian. Kehilangan satu barang dapat membatalkan seluruh struk.",
+    s4t:"Pengembalian tiba sesudahnya",
+    s4p:"Bea Cukai mengonfirmasi; mereka tidak membayar. Toko atau operator pengembalianya mengirim pajak kembali dengan metode yang Anda daftarkan, dikurangi biaya penanganan — biasanya berminggu-minggu kemudian, bukan di bandara. Tunai yen hanya tersedia di bandara tertentu dan biasanya memiliki biaya sendiri.",
+    tblTitle:"Bebas pajak lama vs. sistem pengembalian baru",
+    tblSub:"Sistem mana yang berlaku ditentukan oleh tanggal pembelian — tidak ada periode tumpang tindih.",
+    thRule:"Aturan", thOld:"Hingga 31 Okt 2026", thNew:"Sejak 1 Nov 2026",
+    table:[
+      ["Harga di kasir","Pajak dipotong — Anda membayar harga sebelum pajak","Harga penuh termasuk pajak; pajak dikembalikan kemudian"],
+      ["Belanja minimum","¥5.000 sebelum pajak, barang umum dan barang konsumsi dihitung terpisah","¥5.000 sebelum pajak, toko sama, hari sama — semua barang dihitung bersama"],
+      ["Batas barang konsumsi","¥500.000 per toko per hari, kemasan khusus tersegel","Batas dan kemasan tersegel dihapus"],
+      ["Batas keberangkatan","Bawa barang keluar saat Anda pergi (30 hari untuk barang konsumsi)","Konfirmasi bea cukai dalam 90 hari sejak pembelian"],
+      ["Biaya penanganan","Konter department store sering sekitar 1,5%","Ditetapkan tiap toko: 0% hingga sekitar 25% dari pajak yang dikembalikan"],
+      ["Kapan Anda menerima uang","Seketika, di kasir","Setelah keberangkatan, via kartu / dompet / tunai bandara"]
+    ],
+    notesTitle:"Sebelum berbelanja: ketentuan rinci",
+    notesSub:"Rincian yang menentukan apakah pengembalian benar-benar sampai.",
+    notes:[
+      "<b>Kelayakan:</b> bukan penduduk dengan status Pengunjung Sementara (atau tinggal singkat serupa). Warga Jepang yang tinggal di luar negeri 2 tahun atau lebih juga dapat memenuhi syarat dengan bukti.",
+      "<b>Daftar saat pembelian:</b> Anda harus menyatakan belanja bebas pajak dan mendaftarkan metode pengembalian saat membeli — tidak dapat ditambahkan sesudahnya. Operator besar memberi sekitar 180 hari untuk melengkapi rincian pendaftaran.",
+      "<b>Satu struk = satu transaksi:</b> bawa setiap barang dalam struk ke kios Bea Cukai. Jika satu barang hilang atau sudah dikonsumsi, seluruh struk dapat kehilangan pengembaliannya.",
+      "<b>Tidak tercakup:</b> batangan/koin emas dan platinum, barang yang tidak dikenai pajak konsumsi, apa pun yang digunakan atau dikonsumsi di Jepang, dan barang yang dikirim pulang lewat pos — Anda harus membawanya sendiri.",
+      "<b>Pembelian besar:</b> untuk satu barang ¥1.000.000 atau lebih sebelum pajak, toko mencatat informasi produk terperinci dan Bea Cukai dapat meminta sertifikat keaslian atau garansi.",
+      "<b>Pengembalian barang dapat merusak kelayakan:</b> jika pengembalian membuat total hari yang sama turun di bawah ¥5.000 sebelum pajak, pengembalian hilang. Banyak toko tidak menerima pengembalian setelah prosedur bebas pajak."
+    ],
+    faqTitle:"Belanja bebas pajak Jepang 2026 — Tanya Jawab",
+    faqSub:"Jawaban cepat untuk metode pengembalian baru.",
+    faq:[
+      ["Berapa pajak yang saya terima kembali di Jepang?","Pajak konsumsi yang Anda bayar: 10% untuk kebanyakan barang, 8% untuk makanan dan minuman non-alkohol — dikurangi biaya penanganan toko. Pada pembelian termasuk pajak ¥55.000 dengan tarif 10%, pajak di dalam harga adalah ¥5.000 (harga × 10/110, yaitu 9,09% dari yang Anda bayar, bukan 10%). Dengan biaya penanganan 10% Anda akan menerima kembali ¥4.500."],
+      ["Apakah minimum ¥5.000 masih ada?","Ya. Minimum tetap ¥5.000 sebelum pajak, per toko, per hari. Yang berubah adalah semua barang kini dihitung bersama — barang umum dan barang konsumsi tidak lagi dinilai terpisah. Barang termasuk pajak ¥5.280 dengan tarif 10% hanya ¥4.800 sebelum pajak, jadi sendirinya tidak memenuhi syarat."],
+      ["Biaya penanganan berapa yang akan saya bayar?","Sepenuhnya tergantung toko — pemerintah tidak menetapkan biaya dan tidak mengenakannya. Contoh yang dipublikasikan: Don Quijote tidak mengenakan biaya toko (kecuali tunai bandara), UNIQLO memotong sekitar 10% dari pengembalian, konter tunai bandara sekitar 10%, dan Takashimaya memotong 23% dari pajak (21% bila pembelian sebelum pajak mencapai ¥1.000.000). Biaya kartu dan penukaran mata uang dapat ditambahkan."],
+      ["Di mana dan kapan saya menerima uangnya?","Bea Cukai di bandara hanya mengonfirmasi barang Anda meninggalkan negara — mereka tidak pernah membayar Anda. Toko atau operator pengembalianya membayar sesudahnya dengan metode yang Anda daftarkan (kartu kredit/debit, Alipay, WeChat Pay, transfer bank), biasanya dalam beberapa minggu hingga sekitar dua bulan. Tunai yen hanya tersedia di bandara tertentu dan biasanya memiliki biaya sendiri."],
+      ["Apa yang saya perlukan di bandara?","Paspor, struk, dan setiap barang yang dibeli, ditunjukkan di kios Bea Cukai di lobi keberangkatan sebelum Anda check-in bagasi — dalam 90 hari sejak tanggal pembelian. Beberapa bandara mendukung Visit Japan Web untuk deklarasi."],
+      ["Bisakah saya masih mendapat potongan pajak di kasir?","Tidak. Untuk pembelian pada atau setelah 1 November 2026 metode pengembalian adalah satu-satunya sistem. Pembelian pada atau sebelum 31 Oktober 2026 tetap di bawah aturan lama kapan pun Anda terbang pulang."]
+    ],
+    foot1:"Aturan diperiksa Desember 2026 terhadap panduan Badan Pajak Nasional Jepang dan Badan Pariwisata Jepang sebagaimana dilaporkan sumber di bawah. Biaya toko berubah — ketentuan yang diberikan toko pada hari itu yang berlaku. Halaman ini adalah alat perkiraan, bukan nasihat pajak atau hukum.",
+    footSrc:"Sumber",
+    foot2:"Kalkulator pengembalian pajak Jepang · Japan tax refund calculator 2026 · 日本退稅計算機",
+    docTitle:"Pengembalian Pajak Jepang 2026: Berapa yang Sebenarnya Anda Terima Kembali? Hitung dalam 30 Detik",
+    feeUnknown:"Tidak diungkapkan", feeZero:"0% tanpa biaya", feePerReceipt:" / struk",
+    feeOfTax:"dari pajak", feeOfPre:"dari harga sebelum pajak", feeOfIncl:"dari harga termasuk pajak",
+    badgeUnknown:"tidak diungkapkan", badgeNoFee:"tanpa biaya", badgeFlat:"tetap / struk",
+    badgeTax:"dari pajak", badgePre:"dari sebelum pajak", badgeIncl:"dari termasuk pajak",
+    couponLabel:"Kupon: ", srcOfficial:"resmi", srcReported:"publikasi · referensi",
+    copyTitle:"Perkiraan pengembalian pajak Jepang (sistem 2026)", fxRef:" (kurs referensi — ubah sesuai kartu Anda)",
+    ariaLang:"Bahasa", ariaSort:"Urutkan toko", ariaStoreCat:"Kategori toko",
+    ariaCurrency:"Mata uang", ariaFxRate:"Yen per unit", ariaStores:"Toko",
+    curNames:{USD:"Dolar AS",TWD:"Dolar Taiwan",EUR:"Euro",GBP:"Pound Inggris",AUD:"Dolar Australia",HKD:"Dolar Hong Kong",SGD:"Dolar Singapura",KRW:"Won Korea",CNY:"Yuan Tiongkok",JPY:"Yen Jepang",THB:"Baht Thailand",VND:"Dong Vietnam",IDR:"Rupiah Indonesia"}
+  };
 
   var UI = {
     en:{heroSub:"Pay the tax-inclusive price in store, claim the tax back after Customs confirms. Enter your shopping total to see what actually comes back.",
@@ -1178,6 +1523,33 @@
       klookTitle:"Klook 日本のチケット・ツアー", klookSub:"観光チケット、交通パス、日帰りツアーをまとめて予約できます。",
       affDisclosure:"アフィリエイトリンクです。リンク経由の予約で当サイトが手数料を受け取る場合がありますが、あなたの料金は変わりません。"}
   };
+  UI.th = {heroSub:"จ่ายราคารวมภาษีในร้าน แล้วขอคืนภาษีหลังศุลกากรยืนยัน ใส่ยอดช้อปปิ้งเพื่อดูว่าได้คืนจริงเท่าไหร่",
+    advTitle:"ตัวเลือกขั้นสูง", feeWord:"ค่าธรรมเนียม", detailTitle:"ดูรายละเอียด",
+    storeDbTitle:"ฐานข้อมูลค่าธรรมเนียม 45 ร้าน", storeDbSub:"ดองกิโฮเต้ 0% · ทาคาชิมายะ 23% — เลือกร้าน ค่าธรรมเนียมเติมให้อัตโนมัติ", storePickCta:"เลือกร้าน", storeChangeCta:"เปลี่ยน",
+    summaryLine:function(fee,cost){return "หักค่าธรรมเนียม "+fee+" แล้ว · ต้นทุนจริง "+cost;},
+    affTitle:"ก่อนบิน", affSub:"คำนวณเงินคืนเรียบร้อย นี่คือสิ่งที่นักเดินทางมักยังต้องการ",
+    esimTitle:"eSIM ญี่ปุ่น", esimSub:"ออนไลน์ทันทีที่ลงเครื่อง — ไม่ต้องเปลี่ยนซิม ไม่ต้องต่อคิวที่สนามบิน",
+    transferTitle:"รถรับส่งสนามบิน", transferSub:"จองรถไปโรงแรมตอนนี้ ไม่ต้องลากกระเป๋าขึ้นรถไฟ",
+    klookTitle:"ตั๋วและทัวร์ญี่ปุ่นบน Klook", klookSub:"ตั๋วสถานที่ท่องเที่ยว พาสรถไฟ และทริปวันเดียวในที่เดียว",
+    affDisclosure:"ลิงก์พันธมิตร — การจองผ่านลิงก์อาจทำให้เว็บไซต์นี้ได้รับค่าคอมมิชชัน โดยไม่มีค่าใช้จ่ายเพิ่มสำหรับคุณ"};
+  UI.vi = {heroSub:"Trả giá đã gồm thuế tại cửa hàng, nhận lại thuế sau khi Hải quan xác nhận. Nhập tổng tiền mua sắm để xem số tiền thực nhận lại.",
+    advTitle:"Tùy chọn nâng cao", feeWord:"phí", detailTitle:"Xem chi tiết",
+    storeDbTitle:"Cơ sở dữ liệu phí 45 cửa hàng", storeDbSub:"Don Quijote 0% · Takashimaya 23% — chọn cửa hàng, phí tự động điền", storePickCta:"Chọn cửa hàng", storeChangeCta:"Đổi",
+    summaryLine:function(fee,cost){return "Sau phí "+fee+" · chi phí thực "+cost;},
+    affTitle:"Trước khi bay", affSub:"Đã tính xong tiền hoàn. Đây là những thứ du khách thường còn thiếu.",
+    esimTitle:"eSIM Nhật Bản", esimSub:"Có mạng ngay khi hạ cánh — không đổi SIM, không xếp hàng ở sân bay.",
+    transferTitle:"Đưa đón sân bay", transferSub:"Đặt xe về khách sạn ngay, khỏi đi tàu với hành lý.",
+    klookTitle:"Vé và tour Nhật Bản trên Klook", klookSub:"Vé tham quan, thẻ tàu và tour trong ngày ở một nơi.",
+    affDisclosure:"Liên kết tiếp thị — đặt qua các liên kết này có thể giúp trang nhận hoa hồng, bạn không tốn thêm chi phí."};
+  UI.id = {heroSub:"Bayar harga termasuk pajak di toko, klaim pajak kembali setelah Bea Cukai mengonfirmasi. Masukkan total belanja Anda untuk melihat berapa yang sebenarnya kembali.",
+    advTitle:"Opsi lanjutan", feeWord:"biaya", detailTitle:"Lihat rincian",
+    storeDbTitle:"Basis data biaya 45 toko", storeDbSub:"Don Quijote 0% · Takashimaya 23% — pilih toko Anda, biaya terisi otomatis", storePickCta:"Pilih toko", storeChangeCta:"Ganti",
+    summaryLine:function(fee,cost){return "Setelah biaya "+fee+" · biaya nyata "+cost;},
+    affTitle:"Sebelum terbang", affSub:"Pengembalian sudah dihitung. Ini hal-hal yang paling sering masih dibutuhkan wisatawan.",
+    esimTitle:"eSIM Jepang", esimSub:"Online begitu Anda mendarat — tanpa ganti SIM, tanpa antre di bandara.",
+    transferTitle:"Antar-jemput bandara", transferSub:"Pesan kendaraan ke hotel sekarang, lewati kereta dengan bagasi.",
+    klookTitle:"Tiket dan tur Jepang di Klook", klookSub:"Tiket atraksi, pas kereta, dan tur sehari di satu tempat.",
+    affDisclosure:"Tautan afiliasi — memesan melaluinya dapat memberi situs ini komisi, tanpa biaya tambahan bagi Anda"};
   function applyUI(lang){
     var u = UI[lang] || UI.en;
     document.querySelectorAll("[data-ui]").forEach(function(el){
@@ -1186,10 +1558,10 @@
     });
   }
 
-  var FX_DEFAULT = {USD:155, TWD:4.9, EUR:168, GBP:196, AUD:100, HKD:19.9, SGD:115, KRW:0.11, CNY:21.5, JPY:1};
-  var LANG_CUR = {en:"USD", zh:"TWD", cn:"CNY", ko:"KRW", ja:"JPY"};
-  var LANG_HTML = {en:"en", zh:"zh-Hant", cn:"zh-Hans", ko:"ko", ja:"ja"};
-  var FX_SYMBOL = {USD:"US$", TWD:"NT$", EUR:"€", GBP:"£", AUD:"A$", HKD:"HK$", SGD:"S$", KRW:"₩", CNY:"CN¥", JPY:"¥"};
+  var FX_DEFAULT = {USD:155, TWD:4.9, EUR:168, GBP:196, AUD:100, HKD:19.9, SGD:115, KRW:0.11, CNY:21.5, JPY:1, THB:4.7, VND:0.006, IDR:0.0095};
+  var LANG_CUR = {en:"USD", zh:"TWD", cn:"CNY", ko:"KRW", ja:"JPY", th:"THB", vi:"VND", id:"IDR"};
+  var LANG_HTML = {en:"en", zh:"zh-Hant", cn:"zh-Hans", ko:"ko", ja:"ja", th:"th", vi:"vi", id:"id"};
+  var FX_SYMBOL = {USD:"US$", TWD:"NT$", EUR:"€", GBP:"£", AUD:"A$", HKD:"HK$", SGD:"S$", KRW:"₩", CNY:"CN¥", JPY:"¥", THB:"฿", VND:"₫", IDR:"Rp"};
 
   var state = { lang:"en", priceType:"incl", cat:"std", fee:10, storeId:null, storeCat:"all", storeQuery:"", storeSort:"rec" };
   var $ = function(id){ return document.getElementById(id); };
@@ -1197,7 +1569,7 @@
   function parseNum(s){ var n = parseFloat(String(s).replace(/[^0-9.]/g,"")); return isNaN(n)?0:n; }
   function fmtYen(n){ return "¥" + Math.round(n).toLocaleString("en-US"); }
   function fmtFx(n, cur){
-    var dec = (cur==="KRW"||cur==="TWD"||cur==="JPY") ? 0 : 2;
+    var dec = (cur==="KRW"||cur==="TWD"||cur==="JPY"||cur==="VND"||cur==="IDR") ? 0 : 2;
     return "≈ " + FX_SYMBOL[cur] + n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
   }
 
@@ -1380,6 +1752,119 @@
       fasola:{t:"免税価格での販売で還付手続きはありません。比較用に掲載"}
     }
   };
+  STORE_L10N.th = {
+    takashimaya:{n:"ทาคาชิมายะ",d:"ส่วนลดแขกแตกต่างกันตามร้าน",t:"23% ของภาษี ลดเหลือ 21% เมื่อยอดก่อนภาษี ≥ ¥1,000,000"},
+    daimaru:{n:"ไดมารุ มัตสึซากายะ",t:"สูงสุด 2.3% ของราคาก่อนภาษี"},
+    isetan:{n:"อิเซตัน มิตสึโคชิ",d:"ส่วนลดแอป REWARDS 5% (มีข้อยกเว้น)",t:"หน้าเว็บทางการไม่เปิดเผยอัตรา 1.55% เป็นตัวเลขจากข้อมูลสาธารณะ"},
+    hankyu:{n:"ฮังคิว",t:"แบบขั้นบันได: 2.1% เมื่อก่อนภาษีตั้งแต่ ¥1,000,000"},
+    hanshin:{n:"ฮันชิน"},
+    matsuya:{n:"มัตสึยะ กินซ่า"},
+    seibu:{n:"เซบุและโซโก้",t:"เก็บค่าธรรมเนียม ไม่เปิดเผยอัตรา"},
+    tobu:{n:"โทบุ (อิเคบุคุโระ)",d:"คูปอง 5% (ยกเว้นอาหาร)"},
+    keio:{n:"เคโอ (ชินจูกุ)",d:"คูปอง 5% (ยกเว้นอาหาร)"},
+    odakyu:{n:"โอดาคิว (ชินจูกุ)",d:"คูปอง 6% (ยกเว้นอาหาร)"},
+    marui:{n:"มารุย OIOI"},
+    lumine:{n:"ลูมิเน่"},
+    bic:{n:"บิ๊กคาเมร่า",d:"คูปองสูงสุด 7% (อิเล็กทรอนิกส์/กล้อง/ของเล่น) อื่น ๆ 5% / 3%",t:"ร้านรับภาระค่าธรรมเนียม เงินสดสนามบินคิดเพิ่ม"},
+    yodobashi:{n:"โยโดบาชิ คาเมร่า",d:"ไม่มีคูปองผู้มาเยือน คืนเงินสดในร้านที่ 11 สาขา",t:"หน้าเว็บทางการไม่เปิดเผยอัตรา"},
+    yamada:{n:"ยามาดะ เด็นกิ LABI",d:"คูปอง 7% (อิเล็กทรอนิกส์)"},
+    edion:{n:"เอดิออน",d:"คูปอง 7% (อิเล็กทรอนิกส์)"},
+    joshin:{n:"โจชิน",d:"คูปอง 8% (โมเดล/ของเล่น โอซาก้าและเกียวโต)"},
+    kojima:{n:"โคจิม่า"},
+    sofmap:{n:"ซอฟแมป"},
+    matsukiyo:{n:"มัตสึโมโตะ คิโยชิ",d:"คูปอง 3% / 5% / 7% ที่ ¥10,000 / ¥30,000 / ¥50,000",t:"หน้าคูปองทางการระบุหัก 3.3% โดยไม่บอกฐาน — ตรวจหน้าจอคืนเงิน"},
+    cocokara:{n:"โคโคคาระ ไฟน์",d:"คูปองสูงสุด 7%"},
+    sundrug:{n:"ซันดรัก",d:"คูปองสูงสุด 7%"},
+    tsuruha:{n:"สึรุฮะ ดรัก",d:"คูปองสูงสุด 7%"},
+    sugi:{n:"ร้านขายยาสุงิ",d:"คูปองสูงสุด 8%",t:"แหล่งข้อมูลต่างกัน บางแหล่งว่าร้านรับภาระ ¥160/ใบเสร็จเป็นตัวเลขอนุรักษ์นิยม"},
+    daikoku:{n:"ไดโคคุ ดรัก"},
+    cosmos:{n:"คอสมอส ดรักสโตร์",d:"คูปองสูงสุด 9%"},
+    sapporo:{n:"ซัปโปโร ดรักสโตร์",t:"ระบบเก็บ 1% ของราคาก่อนภาษี ชดเชยด้วยส่วนลดราคา 1% ที่เคาน์เตอร์"},
+    donki:{n:"ดองกิโฮเต้",d:"คูปองลด 5% เมื่อรวมภาษี ¥11,000 ขึ้นไป ลด 7% เมื่อ ¥33,000 ขึ้นไป",t:"ไม่มีค่าธรรมเนียมร้าน เงินสดสนามบินมีค่าธรรมเนียมผู้ให้บริการ"},
+    takeya:{n:"ทาเคย่า (อุเอโนะ)"},
+    uniqlo:{n:"ยูนิโคล่",t:"ทางการระบุหักราว 10% จากเงินคืน"},
+    gu:{n:"GU"},
+    muji:{n:"มูจิ"},
+    loft:{n:"ลอฟท์"},
+    hands:{n:"แฮนด์ส"},
+    "3coins":{n:"3COINS",t:"ค่าธรรมเนียมคงที่ — เจ็บสำหรับตะกร้าเล็ก"},
+    shimamura:{n:"ชิมามูระ",t:"ตัวเลขที่รายงานต่างกันตามร้าน (1.3–2.5%)"},
+    montbell:{n:"mont-bell",t:"ช่วงที่รายงาน 2–3% สาขาในห้างตามอัตราห้าง"},
+    animate:{n:"animate",t:"บวกค่าธรรมเนียมถอนเมื่อถอนเงินจากวอลเล็ต"},
+    mitsui:{n:"มิตสึอิ เอาต์เล็ต พาร์ค",d:"ราคาเอาต์เล็ต คูปองห้างแตกต่างกัน"},
+    lalaport:{n:"ลาลาพอร์ต"},
+    shibuya109:{n:"SHIBUYA109"},
+    grandfront:{n:"แกรนด์ฟรอนต์ โอซาก้า"},
+    aeon:{n:"อิออน มอลล์",t:"ผู้ให้บริการแตกต่างกันตามภูมิภาค (Planet ในโอกินาวาและบางพื้นที่)"},
+    ana:{n:"ร้านดิวตี้ฟรี ANA (สนามบิน)",d:"คูปอง 5% (บุหรี่ แอลกอฮอล์ เครื่องสำอาง)",t:"ราคาดิวตี้ฟรี — ไม่มีขั้นตอนคืนภาษี แสดงเพื่อเปรียบเทียบ"},
+    fasola:{n:"ดิวตี้ฟรี FaSoLa (นาริตะ)",t:"ราคาดิวตี้ฟรี — ไม่มีขั้นตอนคืนภาษี แสดงเพื่อเปรียบเทียบ"}
+  };
+  STORE_L10N.vi = {
+    takashimaya:{d:"Giảm giá cho khách tùy cửa hàng",t:"21% tiền thuế khi tổng trước thuế ≥ ¥1.000.000"},
+    daimaru:{t:"Tối đa 2,3% giá trước thuế"},
+    isetan:{d:"Giảm 5% ứng dụng REWARDS (có loại trừ)",t:"Trang chính thức không công bố mức phí; 1,55% là số liệu công khai"},
+    hankyu:{t:"Theo bậc: 2,1% từ ¥1.000.000 trước thuế"},
+    seibu:{t:"Có thu phí, không công bố mức phí"},
+    tobu:{n:"Tobu (Ikebukuro)",d:"Phiếu giảm 5% (trừ thực phẩm)"},
+    keio:{n:"Keio (Shinjuku)",d:"Phiếu giảm 5% (trừ thực phẩm)"},
+    odakyu:{n:"Odakyu (Shinjuku)",d:"Phiếu giảm 6% (trừ thực phẩm)"},
+    bic:{d:"Phiếu giảm tối đa 7% (điện tử/máy ảnh/đồ chơi), 5% / 3% các dòng khác",t:"Cửa hàng chịu phí; tiền mặt sân bay tính thêm"},
+    yodobashi:{d:"Không có phiếu giảm cho khách; hoàn tiền mặt tại 11 cửa hàng",t:"Trang chính thức không công bố mức phí"},
+    yamada:{d:"Phiếu giảm 7% (điện tử)"},
+    edion:{d:"Phiếu giảm 7% (điện tử)"},
+    joshin:{d:"Phiếu giảm 8% (mô hình/đồ chơi, Osaka và Kyoto)"},
+    matsukiyo:{d:"Phiếu giảm 3% / 5% / 7% ở mức ¥10.000 / ¥30.000 / ¥50.000",t:"Trang phiếu chính thức ghi trừ 3,3% mà không nêu cơ sở — kiểm tra màn hình hoàn tiền"},
+    cocokara:{d:"Phiếu giảm tối đa 7%"},
+    sundrug:{d:"Phiếu giảm tối đa 7%"},
+    tsuruha:{d:"Phiếu giảm tối đa 7%"},
+    sugi:{d:"Phiếu giảm tối đa 8%",t:"Nguồn tin khác nhau — một số nói cửa hàng chịu phí; ¥160/hóa đơn là số thận trọng"},
+    cosmos:{d:"Phiếu giảm tối đa 9%"},
+    sapporo:{t:"Hệ thống thu 1% giá trước thuế, bù bằng giảm giá 1% tại quầy"},
+    donki:{d:"Phiếu giảm 5% khi đã gồm thuế từ ¥11.000, 7% từ ¥33.000",t:"Không phí cửa hàng; tiền mặt sân bay có phí đơn vị vận hành"},
+    takeya:{n:"Takeya (Ueno)"},
+    uniqlo:{t:"Chính thức ghi trừ khoảng 10% tiền hoàn"},
+    "3coins":{t:"Phí cố định — bất lợi cho giỏ nhỏ"},
+    shimamura:{t:"Số liệu công khai khác nhau theo cửa hàng (1,3–2,5%)"},
+    montbell:{t:"Khoảng công khai 2–3%; chi nhánh trong trung tâm thương mại theo mức của trung tâm"},
+    animate:{t:"Cộng phí rút tiền khi rút khỏi ví"},
+    mitsui:{d:"Giá outlet; phiếu giảm của trung tâm tùy đợt"},
+    aeon:{t:"Đơn vị vận hành tùy khu vực (Planet ở Okinawa và một số nơi)"},
+    ana:{n:"Cửa hàng miễn thuế ANA (sân bay)",d:"Phiếu giảm 5% (thuốc lá, rượu, mỹ phẩm)",t:"Giá miễn thuế — không có thủ tục hoàn thuế; hiển thị để so sánh"},
+    fasola:{n:"Miễn thuế FaSoLa (Narita)",t:"Giá miễn thuế — không có thủ tục hoàn thuế; hiển thị để so sánh"}
+  };
+  STORE_L10N.id = {
+    takashimaya:{d:"Diskon tamu bervariasi menurut toko",t:"21% dari pajak bila total sebelum pajak ≥ ¥1.000.000"},
+    daimaru:{t:"Hingga 2,3% dari harga sebelum pajak"},
+    isetan:{d:"Diskon aplikasi REWARDS 5% (pengecualian berlaku)",t:"Halaman resmi tidak mempublikasikan tarif; 1,55% adalah angka yang dilaporkan"},
+    hankyu:{t:"Bertingkat: 2,1% mulai ¥1.000.000 sebelum pajak"},
+    seibu:{t:"Biaya dikenakan, tarif tidak dipublikasikan"},
+    tobu:{n:"Tobu (Ikebukuro)",d:"Kupon 5% (makanan dikecualikan)"},
+    keio:{n:"Keio (Shinjuku)",d:"Kupon 5% (makanan dikecualikan)"},
+    odakyu:{n:"Odakyu (Shinjuku)",d:"Kupon 6% (makanan dikecualikan)"},
+    bic:{d:"Kupon hingga 7% (elektronik/kamera/mainan), 5% / 3% lini lain",t:"Toko menanggung biaya; tunai bandara ekstra"},
+    yodobashi:{d:"Tidak ada kupon pengunjung; pengembalian tunai di toko di 11 lokasi",t:"Halaman resmi tidak mempublikasikan tarif"},
+    yamada:{d:"Kupon 7% (elektronik)"},
+    edion:{d:"Kupon 7% (elektronik)"},
+    joshin:{d:"Kupon 8% (model/mainan, Osaka dan Kyoto)"},
+    matsukiyo:{d:"Kupon 3% / 5% / 7% pada ¥10.000 / ¥30.000 / ¥50.000",t:"Halaman kupon resmi menyatakan potongan 3,3% tanpa menyebut basis — periksa layar pengembalian"},
+    cocokara:{d:"Kupon hingga 7%"},
+    sundrug:{d:"Kupon hingga 7%"},
+    tsuruha:{d:"Kupon hingga 7%"},
+    sugi:{d:"Kupon hingga 8%",t:"Sumber berbeda — sebagian menyebut toko menanggung biaya; ¥160/struk adalah angka konservatif"},
+    cosmos:{d:"Kupon hingga 9%"},
+    sapporo:{t:"Sistem mengenakan 1% dari harga sebelum pajak, diimbangi potongan harga 1% di kasir"},
+    donki:{d:"Kupon diskon 5% untuk ¥11.000+ termasuk pajak, 7% untuk ¥33.000+",t:"Tanpa biaya toko; tunai bandara dikenakan biaya operator"},
+    takeya:{n:"Takeya (Ueno)"},
+    uniqlo:{t:"Resmi disebut sekitar 10% dipotong dari pengembalian"},
+    "3coins":{t:"Biaya tetap — menyakitkan untuk keranjang kecil"},
+    shimamura:{t:"Angka yang dilaporkan bervariasi menurut toko (1,3–2,5%)"},
+    montbell:{t:"Kisaran yang dilaporkan 2–3%; lokasi department store mengikuti toko"},
+    animate:{t:"Ditambah biaya penarikan saat mencairkan dompet"},
+    mitsui:{d:"Harga outlet; kupon mal bervariasi"},
+    aeon:{t:"Operator bervariasi menurut wilayah (Planet di Okinawa dan beberapa daerah)"},
+    ana:{n:"Toko Bebas Bea ANA (bandara)",d:"Kupon 5% (tembakau, alkohol, kosmetik)",t:"Harga bebas bea — tanpa prosedur pengembalian pajak; ditampilkan untuk perbandingan"},
+    fasola:{n:"Bebas Bea FaSoLa (Narita)",t:"Harga bebas bea — tanpa prosedur pengembalian pajak; ditampilkan untuk perbandingan"}
+  };
   function getStore(){ for(var i=0;i<STORES.length;i++) if(STORES[i].id===state.storeId) return STORES[i]; return null; }
   function storeLoc(st){ var m = STORE_L10N[state.lang]; return (m && m[st.id]) || {}; }
   function storeName(st){
@@ -1434,7 +1919,7 @@
     var list = STORES.filter(function(st){
       if(state.storeCat!=="all" && st.cat!==state.storeCat) return false;
       if(!q) return true;
-      var locN = (STORE_L10N.cn[st.id]||{}).n+" "+(STORE_L10N.ko[st.id]||{}).n;
+      var locN = (STORE_L10N.cn[st.id]||{}).n+" "+(STORE_L10N.ko[st.id]||{}).n+" "+(STORE_L10N.th[st.id]||{}).n;
       return (st.en+" "+st.zh+" "+st.jp+" "+st.kw+" "+locN).toLowerCase().indexOf(q)>-1;
     });
     if(state.storeSort==="low"){
@@ -1560,10 +2045,8 @@
     var t = I18N[lang];
     document.documentElement.lang = LANG_HTML[lang] || "en";
     document.title = t.docTitle;
-    document.querySelectorAll("#langGroup button").forEach(function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang ? "true":"false");
-    });
-    $("langGroup").setAttribute("aria-label", t.ariaLang);
+    $("langSelect").value = lang;
+    $("langSelect").setAttribute("aria-label", t.ariaLang);
     $("storeSort").setAttribute("aria-label", t.ariaSort);
     $("storeCats").setAttribute("aria-label", t.ariaStoreCat);
     $("storeList").setAttribute("aria-label", t.ariaStores);
@@ -1682,9 +2165,7 @@
     }
   });
 
-  document.querySelectorAll("#langGroup button").forEach(function(btn){
-    btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang")); });
-  });
+  $("langSelect").addEventListener("change", function(){ applyLang($("langSelect").value); });
 
 
   function detectLang(){
@@ -1693,6 +2174,9 @@
       var l = String(list[i]).toLowerCase();
       if(l.indexOf("ko")===0) return "ko";
       if(l.indexOf("ja")===0) return "ja";
+      if(l.indexOf("th")===0) return "th";
+      if(l.indexOf("vi")===0) return "vi";
+      if(l.indexOf("id")===0 || l.indexOf("ms")===0 || l.indexOf("in")===0) return "id";
       if(l.indexOf("zh")===0){
         if(/hant|tw|hk|mo/.test(l)) return "zh";
         return "cn";
