@@ -6,6 +6,20 @@
 <meta name="color-scheme" content="light dark" />
 <script>try{var jtfTheme=localStorage.getItem("jtf-theme");if(jtfTheme==="light"||jtfTheme==="dark"||jtfTheme==="auto")document.documentElement.setAttribute("data-theme",jtfTheme);}catch(e){}</script>
 <link rel="icon" href="data:," />
+<script>
+  /* GA4 (G-XNFHC15F23): load gtag.js only if the host page has not already
+     provided it, so pageviews are never double-counted. */
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== "function") {
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    var gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-XNFHC15F23";
+    document.head.appendChild(gaScript);
+    window.gtag("js", new Date());
+    window.gtag("config", "G-XNFHC15F23");
+  }
+</script>
 <title>Japan Tax Refund 2026: How Much Do You Actually Get Back? Calculate in 30 Seconds</title>
 <meta name="description" content="Free Japan tax refund calculator for the November 2026 refund system: refund, handling fee and net amount back, with fees for 67 stores. 日本退稅計算機・日本退税计算器・일본 택스리펀 계산기・消費税還付シミュレーション（2026年新制度）。เครื่องคำนวณคืนภาษีญี่ปุ่น · Máy tính hoàn thuế Nhật Bản · Kalkulator pengembalian pajak Jepang." />
 <meta name="keywords" content="Japan tax refund calculator, Japan tax free calculator 2026, 日本退稅計算機, 日本免稅新制, 日本退税计算器, 日本免税新政, 일본 택스리펀 계산기, 일본 면세 환급, 消費税還付 計算, 免税還付 手数料, คืนภาษีญี่ปุ่น, เครื่องคำนวณคืนภาษี, hoàn thuế Nhật Bản, máy tính hoàn thuế, pengembalian pajak Jepang, kalkulator pajak Jepang" />
@@ -310,7 +324,7 @@
   "description": "Free calculator for Japan's November 2026 refund-at-departure system, including store handling fees for 45 retailers."
 }
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XNFHC15F23"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XNFHC15F23');</script></head>
+</head>
 
 <body>
 <div class="wrap">
@@ -500,7 +514,7 @@
           <span class="sponsored">Sponsored</span>
         </div>
         <p class="aff-sub" data-ui="affSub">Refund sorted. These are the things travellers most often still need.</p>
-        <a class="aff-row" href="https://www.kkday.com/en/product/productlist/A03-001?cid=28766" target="_blank" rel="sponsored noopener">
+        <a class="aff-row" data-provider="KKday" data-link-label="esim" href="https://www.kkday.com/en/product/productlist/A03-001?cid=28766" target="_blank" rel="sponsored noopener">
           <span class="aff-mark">eSIM<small>KKday</small></span>
           <span class="aff-text">
             <span class="aff-title" data-ui="esimTitle">Japan eSIM</span>
@@ -508,7 +522,7 @@
           </span>
           <span class="aff-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="aff-row" href="https://www.kkday.com/en/product/productlist/A01-003?cid=28766" target="_blank" rel="sponsored noopener">
+        <a class="aff-row" data-provider="KKday" data-link-label="airport_transfer" href="https://www.kkday.com/en/product/productlist/A01-003?cid=28766" target="_blank" rel="sponsored noopener">
           <span class="aff-mark">空港<small>KKday</small></span>
           <span class="aff-text">
             <span class="aff-title" data-ui="transferTitle">Airport transfer</span>
@@ -516,7 +530,7 @@
           </span>
           <span class="aff-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="aff-row" href="https://affiliate.klook.com/redirect?aid=147794&aff_adid=1641958&k_site=https%3A%2F%2Fwww.klook.com%2F" target="_blank" rel="sponsored noopener">
+        <a class="aff-row" data-provider="Klook" data-link-label="japan_tickets_tours" href="https://affiliate.klook.com/redirect?aid=147794&aff_adid=1641958&k_site=https%3A%2F%2Fwww.klook.com%2F" target="_blank" rel="sponsored noopener">
           <span class="aff-mark">Klook<small>Japan</small></span>
           <span class="aff-text">
             <span class="aff-title" data-ui="klookTitle">Japan tickets &amp; tours on Klook</span>
@@ -1658,6 +1672,34 @@
   var state = { lang:"en", priceType:"incl", cat:"std", fee:10, storeId:null, storeCat:"all", storeQuery:"", storeSort:"rec" };
   var $ = function(id){ return document.getElementById(id); };
 
+  /* GA4 feature-usage events. Fire-and-forget: if gtag is absent or blocked
+     (ad blocker, offline), tracking silently does nothing and the calculator
+     is unaffected. No personal data is sent — amounts go out only as a
+     coarse range bucket, never the exact figure typed. */
+  function track(eventName, params){
+    try{
+      if(typeof window.gtag === "function") window.gtag("event", eventName, params || {});
+    }catch(e){}
+  }
+  function amountRange(total){
+    if(total < 5000) return "under_5000";
+    if(total < 10000) return "5000_9999";
+    if(total < 30000) return "10000_29999";
+    if(total < 50000) return "30000_49999";
+    if(total < 100000) return "50000_99999";
+    if(total < 300000) return "100000_299999";
+    return "300000_plus";
+  }
+  var calcTrackTimer = null;
+  function scheduleCalculateTrack(){
+    if(calcTrackTimer) clearTimeout(calcTrackTimer);
+    calcTrackTimer = setTimeout(function(){
+      calcTrackTimer = null;
+      var total = parseNum($("amount1").value) + (state.cat==="mix" ? parseNum($("amount2").value) : 0);
+      if(total > 0) track("calculate", { amount_range: amountRange(total) });
+    }, 800);
+  }
+
   function parseNum(s){ var n = parseFloat(String(s).replace(/[^0-9.]/g,"")); return isNaN(n)?0:n; }
   function fmtYen(n){ return "¥" + Math.round(n).toLocaleString("en-US"); }
   function fmtFx(n, cur){
@@ -2322,6 +2364,7 @@
           state.storeId = state.storeId===btn.getAttribute("data-store") ? null : btn.getAttribute("data-store");
           renderStores(); calc();
           var pickedNow = getStore();
+          if(pickedNow) track("select_store", { store_name: pickedNow.en });
           if(!pickedNow || (pickedNow.feeType!=="unknown" && pickedNow.feeType!=="none")) $("storePick").open = false;
         });
       });
@@ -2469,7 +2512,7 @@
 
   function amountWire(id){
     var el = $(id);
-    el.addEventListener("input", calc);
+    el.addEventListener("input", function(){ calc(); scheduleCalculateTrack(); });
     el.addEventListener("blur", function(){
       var n = parseNum(el.value);
       el.value = n ? Math.round(n).toLocaleString("en-US") : "";
@@ -2535,7 +2578,7 @@
       $("verdict").textContent
     ];
     var text = lines.join("\n");
-    function done(){ $("copyBtn").textContent = t.copied;
+    function done(){ track("copy_result", {}); $("copyBtn").textContent = t.copied;
       setTimeout(function(){ $("copyBtn").textContent = t.copyBtn; }, 1800); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
@@ -2549,7 +2592,19 @@
     }
   });
 
-  $("langSelect").addEventListener("change", function(){ applyLang($("langSelect").value); });
+  document.querySelectorAll(".aff-row").forEach(function(link){
+    link.addEventListener("click", function(){
+      track("affiliate_click", {
+        provider: link.getAttribute("data-provider") || "",
+        link_label: link.getAttribute("data-link-label") || ""
+      });
+    });
+  });
+
+  $("langSelect").addEventListener("change", function(){
+    track("change_language", { language: $("langSelect").value });
+    applyLang($("langSelect").value);
+  });
 
   /* Theme: manual light/dark overrides the system; "auto" (or no saved
      choice) follows prefers-color-scheme via CSS. The head script applies
@@ -2566,6 +2621,7 @@
       var val = btn.getAttribute("data-theme-val");
       document.documentElement.setAttribute("data-theme", val);
       try{ localStorage.setItem("jtf-theme", val); }catch(e){}
+      track("change_theme", { theme: val });
       syncThemeButtons();
     });
   });
