@@ -7,7 +7,7 @@ Languages: English, Traditional Chinese, Simplified Chinese, Japanese, Korean, T
 - Don Quijote (PPIH group): no store refund fee; airport cash collection carries the refund operator's fee.
 - UNIQLO: fee about 10% of the refund amount, via J-TaxRefund; register refund method within 180 days.
 - Takashimaya: 23% of the consumption tax (21% when pre-tax purchases reach ¥1,000,000); register at the tax-free counter on the day of purchase.
-- Database covers 45 stores; each fee is labelled official-published or publicly-reported. Fees are set by each store, not the government, and can change — confirm in store.
+- Database covers 67 stores; each fee is labelled official-published or publicly-reported. Fees are set by each store, not the government, and can change — confirm in store.
 
 ## Pages
 - Calculator: https://japantaxrefund.app/
