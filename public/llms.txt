@@ -1,0 +1,15 @@
+# Japan Tax Refund Calculator 2026
+> Free calculator for Japan's refund-at-departure system (from 1 Nov 2026): pay tax-inclusive price in store, customs confirms export at departure within 90 days, consumption tax is refunded minus the store's handling fee. Minimum: ¥5,000 pre-tax, same store, same day. Tax rates: 10% general goods, 8% food & beverages (excl. alcohol).
+
+Languages: English, Traditional Chinese, Simplified Chinese, Japanese, Korean, Thai, Vietnamese, Indonesian (auto-detected from browser language).
+
+## Key facts (verified 2026-12-13)
+- Don Quijote (PPIH group): no store refund fee; airport cash collection carries the refund operator's fee.
+- UNIQLO: fee about 10% of the refund amount, via J-TaxRefund; register refund method within 180 days.
+- Takashimaya: 23% of the consumption tax (21% when pre-tax purchases reach ¥1,000,000); register at the tax-free counter on the day of purchase.
+- Database covers 45 stores; each fee is labelled official-published or publicly-reported. Fees are set by each store, not the government, and can change — confirm in store.
+
+## Pages
+- Calculator: https://japantaxrefund.app/
+- Guide (English): https://japantaxrefund.app/guide/japan-tax-refund-2026.html
+- Guide (Traditional Chinese): https://japantaxrefund.app/guide/japan-tax-free-2026-zh.html
