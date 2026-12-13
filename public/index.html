@@ -295,6 +295,15 @@
   #faqList .a{padding:0 0 16px;color:var(--muted);font-size:14.5px}
   #faqList .a p{margin:0}
 
+  /* guides */
+  .guides{margin-top:18px}
+  .guides h2{margin:0 0 6px;font-size:22px;font-weight:800}
+  .guides .sub{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+  .guides ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .guides a{color:var(--navy);font-weight:700;text-decoration:none;line-height:1.45}
+  .guides a:hover{color:var(--accent)}
+  .guides .glang{color:var(--muted);font-weight:500;font-size:12.5px;white-space:nowrap}
+
   footer{margin-top:36px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px;line-height:1.65}
   footer a{color:var(--navy);font-weight:600}
   footer details summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:40px;display:flex;align-items:center}
@@ -304,15 +313,6 @@
 </style>
 <!-- 併入 index.html 的 <head>；japantaxrefund.app 換成實際網址後再推上 GitHub -->
 <link rel="canonical" href="https://japantaxrefund.app/" />
-<link rel="alternate" hreflang="en" href="https://japantaxrefund.app/en.html">
-<link rel="alternate" hreflang="zh-Hant" href="https://japantaxrefund.app/zh-tw.html">
-<link rel="alternate" hreflang="zh-Hans" href="https://japantaxrefund.app/zh-cn.html">
-<link rel="alternate" hreflang="ko" href="https://japantaxrefund.app/ko.html">
-<link rel="alternate" hreflang="ja" href="https://japantaxrefund.app/ja.html">
-<link rel="alternate" hreflang="th" href="https://japantaxrefund.app/th.html">
-<link rel="alternate" hreflang="vi" href="https://japantaxrefund.app/vi.html">
-<link rel="alternate" hreflang="id" href="https://japantaxrefund.app/id.html">
-<link rel="alternate" hreflang="x-default" href="https://japantaxrefund.app/">
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Japan Tax Refund Calculator 2026 — New Refund System" />
 <meta property="og:description" content="Free calculator for Japan's November 2026 refund-at-departure system: see your consumption tax refund, store handling fee, and net amount back. 日本退稅計算機：2026 新制先付後退，輸入購物金額即算實退。" />
@@ -601,16 +601,17 @@
     </details>
   </div>
 
-  <section class="card" id="guides" style="margin-top:18px">
-      <h2 style="margin:0 0 6px">Guides · 退稅指南</h2>
-      <p class="sub" style="margin:0 0 14px">Plain-language explainers for the new refund system, with checked store fees.</p>
-      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:10px">
-        <li><a href="/guide/don-quijote-tax-refund-fee.html" style="color:var(--navy);font-weight:700;text-decoration:none">唐吉訶德退稅手續費 0% 是真的嗎？2026 新制整理 →</a></li>
-        <li><a href="/guide/japan-tax-free-2026-zh.html" style="color:var(--navy);font-weight:700;text-decoration:none">日本免稅新制 2026：先付後退怎麼算、手續費差多少 →</a></li>
-        <li><a href="/guide/japan-tax-refund-2026.html" style="color:var(--navy);font-weight:700;text-decoration:none">Japan Tax Refund 2026: The New Refund-at-Departure System Explained →</a></li>
-      </ul>
-    </section>
-<footer>
+  <section class="card guides" id="guides">
+    <h2 data-ui="guidesTitle">Guides</h2>
+    <p class="sub" data-ui="guidesSub">Plain-language explainers for the new refund system, with checked store fees.</p>
+    <ul>
+      <li><a href="/guide/don-quijote-tax-refund-fee.html"><span data-ui="guide1">Is Don Quijote's 0% tax refund fee real? The 2026 system explained</span> <span class="glang" data-ui="guideZhTag">(in Chinese)</span> →</a></li>
+      <li><a href="/guide/japan-tax-free-2026-zh.html"><span data-ui="guide2">Japan's new tax-free system 2026: pay first, refund later — how it adds up and how fees differ</span> <span class="glang" data-ui="guideZhTag">(in Chinese)</span> →</a></li>
+      <li><a href="/guide/japan-tax-refund-2026.html"><span data-ui="guide3">Japan Tax Refund 2026: The New Refund-at-Departure System Explained</span> <span class="glang" data-ui="guideEnTag">(in English)</span> →</a></li>
+    </ul>
+  </section>
+
+  <footer>
     <p data-i18n="foot1">Rules checked December 2026 against Japan's National Tax Agency and Japan Tourism Agency guidance as reported by the sources below. Store fees change — the terms the shop gives you on the day win. This page is an estimate tool, not tax or legal advice.</p>
     <details>
       <summary><span data-i18n="footSrc">Sources</span></summary>
@@ -626,7 +627,8 @@
       </ul>
     </details>
     <p data-i18n="foot2">Japan tax refund calculator · Japan tax free calculator 2026 · 日本退稅計算機 · 日本免稅新制試算</p>
-  <p><a href="/privacy.html">Privacy · 隱私政策</a> · <a href="/about.html">About · 關於</a></p></footer>
+    <p><a href="/privacy.html" data-ui="privacyLink">Privacy</a> · <a href="/about.html" data-ui="aboutLink">About</a></p>
+  </footer>
 </div>
 
 <script>
@@ -1640,6 +1642,69 @@
     transferTitle:"Antar-jemput bandara", transferSub:"Pesan kendaraan ke hotel sekarang, lewati kereta dengan bagasi.",
     klookTitle:"Tiket dan tur Jepang di Klook", klookSub:"Tiket atraksi, pas kereta, dan tur sehari di satu tempat.",
     affDisclosure:"Tautan afiliasi — memesan melaluinya dapat memberi situs ini komisi, tanpa biaya tambahan bagi Anda"};
+  /* Guides + footer links follow the selected language; the small tag
+     notes each article's own language so nobody taps into a surprise. */
+  var GUIDES_UI = {
+    en:{guidesTitle:"Guides",
+      guidesSub:"Plain-language explainers for the new refund system, with checked store fees.",
+      guide1:"Is Don Quijote's 0% tax refund fee real? The 2026 system explained",
+      guide2:"Japan's new tax-free system 2026: pay first, refund later — how it adds up and how fees differ",
+      guide3:"Japan Tax Refund 2026: The New Refund-at-Departure System Explained",
+      guideZhTag:"(in Chinese)", guideEnTag:"(in English)",
+      privacyLink:"Privacy", aboutLink:"About"},
+    zh:{guidesTitle:"退稅指南",
+      guidesSub:"用白話說明退稅新制，附查證過的店家手續費。",
+      guide1:"唐吉訶德退稅手續費 0% 是真的嗎？2026 新制整理",
+      guide2:"日本免稅新制 2026：先付後退怎麼算、手續費差多少",
+      guide3:"日本退稅 2026：出境退稅新制完整說明",
+      guideZhTag:"(中文)", guideEnTag:"(英文)",
+      privacyLink:"隱私政策", aboutLink:"關於"},
+    cn:{guidesTitle:"退税指南",
+      guidesSub:"用通俗语言说明退税新制，附查证过的店家手续费。",
+      guide1:"唐吉诃德退税手续费 0% 是真的吗？2026 新制整理",
+      guide2:"日本免税新制 2026：先付后退怎么算、手续费差多少",
+      guide3:"日本退税 2026：离境退税新制完整说明",
+      guideZhTag:"(中文)", guideEnTag:"(英文)",
+      privacyLink:"隐私政策", aboutLink:"关于"},
+    ko:{guidesTitle:"환급 가이드",
+      guidesSub:"새 환급 제도를 쉽게 설명하고, 확인된 상점 수수료를 함께 정리했습니다.",
+      guide1:"돈키호테 환급 수수료 0%, 정말일까? 2026 새 제도 정리",
+      guide2:"일본 면세 새 제도 2026: 먼저 내고 나중에 환급, 계산법과 수수료 차이",
+      guide3:"일본 세금 환급 2026: 출국 시 환급 새 제도 완전 설명",
+      guideZhTag:"(중국어)", guideEnTag:"(영어)",
+      privacyLink:"개인정보 처리방침", aboutLink:"소개"},
+    ja:{guidesTitle:"還付ガイド",
+      guidesSub:"新しい還付制度をわかりやすく解説し、確認済みの店舗手数料もまとめています。",
+      guide1:"ドン・キホーテの還付手数料0%は本当？2026年新制度まとめ",
+      guide2:"日本の免税新制度2026：先払い・後日還付の計算方法と手数料の違い",
+      guide3:"日本の消費税還付2026：出国時還付の新制度を徹底解説",
+      guideZhTag:"(中国語)", guideEnTag:"(英語)",
+      privacyLink:"プライバシーポリシー", aboutLink:"このサイトについて"},
+    th:{guidesTitle:"คู่มือการคืนภาษี",
+      guidesSub:"อธิบายระบบคืนภาษีแบบใหม่ด้วยภาษาง่าย ๆ พร้อมค่าธรรมเนียมร้านที่ตรวจสอบแล้ว",
+      guide1:"ค่าธรรมเนียมคืนภาษี 0% ที่ดองกิโฮเต้จริงไหม? สรุประบบใหม่ปี 2026",
+      guide2:"ระบบปลอดภาษีใหม่ของญี่ปุ่น 2026: จ่ายก่อน คืนทีหลัง คำนวณอย่างไร ค่าธรรมเนียมต่างกันแค่ไหน",
+      guide3:"คืนภาษีญี่ปุ่น 2026: อธิบายระบบคืนภาษีตอนออกประเทศแบบใหม่",
+      guideZhTag:"(บทความภาษาจีน)", guideEnTag:"(บทความภาษาอังกฤษ)",
+      privacyLink:"นโยบายความเป็นส่วนตัว", aboutLink:"เกี่ยวกับเรา"},
+    vi:{guidesTitle:"Hướng dẫn hoàn thuế",
+      guidesSub:"Giải thích dễ hiểu về hệ thống hoàn thuế mới, kèm phí cửa hàng đã kiểm chứng.",
+      guide1:"Phí hoàn thuế 0% ở Don Quijote có thật không? Tổng hợp hệ thống mới 2026",
+      guide2:"Hệ thống miễn thuế mới của Nhật 2026: trả trước, hoàn sau — cách tính và chênh lệch phí",
+      guide3:"Hoàn thuế Nhật Bản 2026: Giải thích hệ thống hoàn thuế khi xuất cảnh mới",
+      guideZhTag:"(bài tiếng Trung)", guideEnTag:"(bài tiếng Anh)",
+      privacyLink:"Chính sách bảo mật", aboutLink:"Giới thiệu"},
+    id:{guidesTitle:"Panduan pengembalian pajak",
+      guidesSub:"Penjelasan sederhana tentang sistem pengembalian baru, dengan biaya toko yang sudah diverifikasi.",
+      guide1:"Benarkah biaya pengembalian pajak Don Quijote 0%? Ringkasan sistem baru 2026",
+      guide2:"Sistem bebas pajak baru Jepang 2026: bayar dulu, kembali kemudian — cara hitung dan selisih biayanya",
+      guide3:"Pengembalian Pajak Jepang 2026: Penjelasan Sistem Baru Pengembalian saat Keberangkatan",
+      guideZhTag:"(artikel bahasa Mandarin)", guideEnTag:"(artikel bahasa Inggris)",
+      privacyLink:"Kebijakan Privasi", aboutLink:"Tentang"}
+  };
+  Object.keys(GUIDES_UI).forEach(function(k){
+    if(UI[k]) Object.keys(GUIDES_UI[k]).forEach(function(key){ UI[k][key] = GUIDES_UI[k][key]; });
+  });
   var THEME_UI = {
     en:{group:"Theme", light:"Light theme", dark:"Dark theme", auto:"System theme"},
     zh:{group:"主題", light:"淺色主題", dark:"深色主題", auto:"跟隨系統"},
