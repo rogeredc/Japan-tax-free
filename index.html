@@ -20,24 +20,28 @@
     --accent:#b23a2e; --accent-soft:#faf0ec;
     --navy:#2c4a73; --on-navy:#ffffff; --good:#276749; --good-soft:#eaf3ec;
     --warn:#8a5a12; --warn-soft:#f8f0da;
+    --hero-bar:#b23a2e; --frame:#20242a;
     --radius:16px;
   }
+  /* dark: sumi ink black, washi paper text, shu-iro vermilion, aizome indigo, fine gold lines */
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#15171a; --surface:#1e2126; --surface2:#262a30;
-    --ink:#f2efe9; --muted:#a7adb8; --line:#343943;
-    --accent:#e0785f; --accent-soft:#33231e;
-    --navy:#9db8d9; --on-navy:#10151d; --good:#7fc79b; --good-soft:#1d2e23;
-    --warn:#eec27a; --warn-soft:#332a14;
+    --bg:#14110e; --surface:#1e1a16; --surface2:#29221b;
+    --ink:#ece5d8; --muted:#b3a58d; --line:rgba(184,155,94,.26);
+    --accent:#d94f3d; --accent-soft:#2e1c17;
+    --navy:#7d9fbe; --on-navy:#14110e; --good:#a3c585; --good-soft:#222d1e;
+    --warn:#e3b959; --warn-soft:#322813;
+    --hero-bar:#b89b5e; --frame:rgba(184,155,94,.5);
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]):not([data-theme="dark"]){
       color-scheme:dark;
-      --bg:#15171a; --surface:#1e2126; --surface2:#262a30;
-      --ink:#f2efe9; --muted:#a7adb8; --line:#343943;
-      --accent:#e0785f; --accent-soft:#33231e;
-      --navy:#9db8d9; --on-navy:#10151d; --good:#7fc79b; --good-soft:#1d2e23;
-      --warn:#eec27a; --warn-soft:#332a14;
+      --bg:#14110e; --surface:#1e1a16; --surface2:#29221b;
+      --ink:#ece5d8; --muted:#b3a58d; --line:rgba(184,155,94,.26);
+      --accent:#d94f3d; --accent-soft:#2e1c17;
+      --navy:#7d9fbe; --on-navy:#14110e; --good:#a3c585; --good-soft:#222d1e;
+      --warn:#e3b959; --warn-soft:#322813;
+      --hero-bar:#b89b5e; --frame:rgba(184,155,94,.5);
     }
   }
   *{box-sizing:border-box}
@@ -77,7 +81,7 @@
 
   /* hero */
   .hero{max-width:720px;margin-bottom:26px}
-  .hero::before{content:"";display:block;width:36px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:18px}
+  .hero::before{content:"";display:block;width:36px;height:3px;background:var(--hero-bar);border-radius:2px;margin-bottom:18px}
   h1{font-family:"Shippori Mincho","Noto Serif TC","Noto Serif SC","Noto Serif KR","Noto Serif Thai","Noto Serif","Hiragino Mincho ProN",serif;
      font-size:clamp(28px,5vw,42px);line-height:1.18;margin:0 0 12px;font-weight:800;letter-spacing:.01em}
   h1 .hl{color:var(--accent)}
@@ -213,7 +217,7 @@
   .fine{color:var(--muted);font-size:12px;margin:14px 0 0;line-height:1.6}
 
   /* affiliate — directly under the result */
-  .affiliate{background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--radius);padding:22px 24px 14px}
+  .affiliate{background:var(--surface);border:1.5px solid var(--frame);border-radius:var(--radius);padding:22px 24px 14px}
   @media(max-width:560px){.affiliate{padding:20px 18px 12px}}
   .aff-head{display:flex;align-items:center;gap:10px}
   .aff-head h2{margin:0;font-size:18px;font-weight:800}
