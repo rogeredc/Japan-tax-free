@@ -7,7 +7,7 @@
 <script>try{var jtfTheme=localStorage.getItem("jtf-theme");if(jtfTheme==="light"||jtfTheme==="dark"||jtfTheme==="auto")document.documentElement.setAttribute("data-theme",jtfTheme);}catch(e){}</script>
 <link rel="icon" href="data:," />
 <title>Japan Tax Refund 2026: How Much Do You Actually Get Back? Calculate in 30 Seconds</title>
-<meta name="description" content="Free Japan tax refund calculator for the November 2026 refund system: refund, handling fee and net amount back, with fees for 45 stores. 日本退稅計算機・日本退税计算器・일본 택스리펀 계산기・消費税還付シミュレーション（2026年新制度）。เครื่องคำนวณคืนภาษีญี่ปุ่น · Máy tính hoàn thuế Nhật Bản · Kalkulator pengembalian pajak Jepang." />
+<meta name="description" content="Free Japan tax refund calculator for the November 2026 refund system: refund, handling fee and net amount back, with fees for 67 stores. 日本退稅計算機・日本退税计算器・일본 택스리펀 계산기・消費税還付シミュレーション（2026年新制度）。เครื่องคำนวณคืนภาษีญี่ปุ่น · Máy tính hoàn thuế Nhật Bản · Kalkulator pengembalian pajak Jepang." />
 <meta name="keywords" content="Japan tax refund calculator, Japan tax free calculator 2026, 日本退稅計算機, 日本免稅新制, 日本退税计算器, 日本免税新政, 일본 택스리펀 계산기, 일본 면세 환급, 消費税還付 計算, 免税還付 手数料, คืนภาษีญี่ปุ่น, เครื่องคำนวณคืนภาษี, hoàn thuế Nhật Bản, máy tính hoàn thuế, pengembalian pajak Jepang, kalkulator pajak Jepang" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -375,13 +375,13 @@
         <summary aria-label="Pick your store">
           <span class="sp-stamp" aria-hidden="true">店</span>
           <span class="sp-text">
-            <span class="sp-title" id="storePickTitle">45 stores' fees catalogued</span>
+            <span class="sp-title" id="storePickTitle">67 stores' fees catalogued</span>
             <span class="sp-sub" id="storePickSub">Don Quijote 0% · Takashimaya 23% — pick your store, fee auto-fills</span>
           </span>
           <span class="sp-cta" id="storePickCta">Pick store</span>
         </summary>
         <div class="sp-body">
-          <p class="store-meta"><span data-i18n="storeLab">Pick your store — fee fills in automatically</span> <span data-i18n="storeHint">(45 stores · checked Dec 2026)</span></p>
+          <p class="store-meta"><span data-i18n="storeLab">Pick your store — fee fills in automatically</span> <span data-i18n="storeHint">(67 stores · checked 13 Dec 2026)</span></p>
           <div class="store-tools">
             <input id="storeSearch" type="search" autocomplete="off" placeholder="Search store…">
             <select id="storeSort" aria-label="Sort stores">
@@ -588,6 +588,8 @@
         <li><a href="https://guide.ikuracart.org/en/japan-tax-refund-fees-by-store-2026/" target="_blank" rel="noopener">IkuraCart Guide — Japan Tax Refund Fees by Store 2026</a></li>
         <li><a href="https://www.beurlife.com/2026/11/japan_tax_refund_fee.html" target="_blank" rel="noopener">Beurlife — 日本退稅新制手續費整理（店家費率與計費基準，2026/12 更新）</a></li>
         <li><a href="https://japantaxfree.net/en/stores" target="_blank" rel="noopener">JapanTaxFree — Japan Tax Refund Fees by Store 2026</a></li>
+        <li><a href="https://www.lawson.co.jp/service/others/in/lang/en.html" target="_blank" rel="noopener">Lawson — Tax-free shopping (official fee 16.5% of tax)</a></li>
+        <li><a href="https://faq.sugi-net.jp/print/faq/188?site_domain=default" target="_blank" rel="noopener">スギ薬局 FAQ — 免税還付手数料は無料（2026/12/1〜）</a></li>
         <li><a href="https://www.businessweekly.com.tw/style/blog/3015817" target="_blank" rel="noopener">商周 — 2026日本退稅新制：機場退稅流程、手續費一次看</a></li>
       </ul>
     </details>
@@ -626,7 +628,7 @@
       fee10:"Typical / airport cash",
       fee23:"Takashimaya department store",
       storeLab:"Pick your store — fee fills in automatically",
-      storeHint:"(45 stores · checked Dec 2026)",
+      storeHint:"(67 stores · checked 13 Dec 2026)",
       storeSearchPh:"Search store, e.g. Takashimaya / 高島屋 / Bic…",
       sortRec:"Recommended", sortLow:"Lowest fee first",
       catAll:"All", catDept:"Department stores", catElec:"Electronics", catDrug:"Drugstores",
@@ -635,6 +637,7 @@
       storeNone:"No store picked — using the manual fee in Advanced options. Pick a store and its real fee basis applies.",
       storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — the fee slider in Advanced options overrides it manually.";},
       storeUnknown:function(name){return "⚠ "+name+" does not publish its fee rate. The manual fee below is used — ask at the till what percent, and of what.";},
+      storeNoTaxFree:function(name){return "✕ "+name+" does not offer tax-free shopping — there is no refund to calculate. The same item bought at a tax-free store (e.g. an electronics chain) may qualify.";},
       storeEmpty:"No store matches. Try another keyword or category.",
       rStore:"Store / fee basis", manualFee:"Manual fee",
       copyBtn:"Copy result summary", copied:"Copied ✓",
@@ -703,6 +706,7 @@
       foot2:"Japan tax refund calculator · Japan tax free calculator 2026 · 日本退稅計算機 · 日本免稅新制試算",
       docTitle:"Japan Tax Refund 2026: How Much Do You Actually Get Back? Calculate in 30 Seconds",
       feeUnknown:"Not disclosed", feeZero:"0% no fee", feePerReceipt:" / receipt",
+    feeNoTaxFree:"No tax-free shopping", badgeNoTaxFree:"no tax-free", feeMid:"midpoint used for estimate", gfLabel:"1.5% of pre-tax + tax on fee + 5% of refund (+tax)",
       feeOfTax:"of tax", feeOfPre:"of pre-tax", feeOfIncl:"of tax-incl.",
       badgeUnknown:"undisclosed", badgeNoFee:"no fee", badgeFlat:"flat / receipt",
       badgeTax:"of tax", badgePre:"of pre-tax", badgeIncl:"of tax-incl.",
@@ -740,7 +744,7 @@
       fee10:"常見水準／機場現金",
       fee23:"高島屋百貨",
       storeLab:"選擇店家 — 手續費自動帶入",
-      storeHint:"（45 間店 · 2026/12 查證）",
+      storeHint:"（67 間店 · 2026/12/13 查證）",
       storeSearchPh:"搜尋店家，如：高島屋／唐吉訶德／Bic…",
       sortRec:"推薦排序", sortLow:"手續費低到高",
       catAll:"全部", catDept:"百貨公司", catElec:"電器店", catDrug:"藥妝店",
@@ -749,6 +753,7 @@
       storeNone:"尚未選店 — 使用進階選項裡的手動手續費。選一家店，就會套用它真實的計費基準。",
       storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — 進階選項裡的滑桿可改手動調整。";},
       storeUnknown:function(name){return "⚠ "+name+" 未公布手續費率，目前使用下方手動費率 — 結帳時請問清楚收幾％、以什麼為基準。";},
+      storeNoTaxFree:function(name){return "✕ "+name+" 不提供退稅，沒有可計算的退款。同商品改在有退稅的店（如電器量販）購買，可能符合資格。";},
       storeEmpty:"找不到符合的店家，換個關鍵字或分類試試。",
       rStore:"店家／計費基準", manualFee:"手動費率",
       copyBtn:"複製試算結果", copied:"已複製 ✓",
@@ -817,6 +822,7 @@
       foot2:"Japan tax refund calculator · Japan tax free calculator 2026 · 日本退稅計算機 · 日本免稅新制試算",
       docTitle:"2026 日本退稅新制，實退多少？30 秒算出",
       feeUnknown:"未公布", feeZero:"0% 免手續費", feePerReceipt:"／筆",
+    feeNoTaxFree:"不提供退稅", badgeNoTaxFree:"不提供退稅", feeMid:"試算取中間值", gfLabel:"未稅價 1.5%＋手續費的消費稅＋退稅額 5%（＋稅）",
       feeOfTax:"退稅額", feeOfPre:"未稅價", feeOfIncl:"含稅價",
       badgeUnknown:"未公布", badgeNoFee:"免手續費", badgeFlat:"每筆定額",
       badgeTax:"退稅額", badgePre:"未稅價", badgeIncl:"含稅價",
@@ -854,7 +860,7 @@
       fee10:"常见水平／机场现金",
       fee23:"高岛屋百货",
       storeLab:"选择商家 — 手续费自动带入",
-      storeHint:"（45 家店 · 2026/12 核实）",
+      storeHint:"（67 家店 · 2026/12/13 核实）",
       storeSearchPh:"搜索商家，如：高岛屋／唐吉诃德／Bic…",
       sortRec:"推荐排序", sortLow:"手续费低到高",
       catAll:"全部", catDept:"百货商场", catElec:"电器店", catDrug:"药妆店",
@@ -863,6 +869,7 @@
       storeNone:"尚未选店 — 使用高级选项里的手动手续费。选一家店，就会套用它真实的计费基准。",
       storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — 高级选项里的滑杆可改手动调整。";},
       storeUnknown:function(name){return "⚠ "+name+" 未公布手续费率，目前使用下方手动费率 — 结账时请问清楚收几％、以什么为基准。";},
+      storeNoTaxFree:function(name){return "✕ "+name+" 不提供退税，没有可计算的退款。同商品改在有退税的店（如电器量贩）购买，可能符合资格。";},
       storeEmpty:"找不到符合的商家，换个关键词或分类试试。",
       rStore:"商家／计费基准", manualFee:"手动费率",
       copyBtn:"复制计算结果", copied:"已复制 ✓",
@@ -931,6 +938,7 @@
       foot2:"Japan tax refund calculator · 日本退稅計算機 · 日本退税计算器 · 일본 택스리펀 계산기 · 消費税還付シミュレーション",
       docTitle:"2026 日本退税新制，实退多少？30 秒算出",
       feeUnknown:"未公布", feeZero:"0% 免手续费", feePerReceipt:"／笔",
+    feeNoTaxFree:"不提供退税", badgeNoTaxFree:"不提供退税", feeMid:"试算取中间值", gfLabel:"未税价 1.5%＋手续费的消费税＋退税额 5%（＋税）",
       feeOfTax:"退税额", feeOfPre:"未税价", feeOfIncl:"含税价",
       badgeUnknown:"未公布", badgeNoFee:"免手续费", badgeFlat:"每笔定额",
       badgeTax:"退税额", badgePre:"未税价", badgeIncl:"含税价",
@@ -968,7 +976,7 @@
       fee10:"일반 수준/공항 현금",
       fee23:"다카시마야 백화점",
       storeLab:"상점을 선택하세요 — 수수료가 자동으로 입력됩니다",
-      storeHint:"(45개 상점 · 2026년 12월 확인)",
+      storeHint:"(67개 상점 · 2026년 12월 13일 확인)",
       storeSearchPh:"상점 검색, 예: 다카시마야 / 돈키호테 / Bic…",
       sortRec:"추천순", sortLow:"수수료 낮은 순",
       catAll:"전체", catDept:"백화점", catElec:"가전 매장", catDrug:"드럭스토어",
@@ -977,6 +985,7 @@
       storeNone:"상점을 선택하지 않았습니다 — 고급 옵션의 수동 수수료를 사용합니다. 상점을 고르면 실제 산정 기준이 적용됩니다.",
       storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — 고급 옵션의 슬라이더로 수동 조정할 수 있습니다.";},
       storeUnknown:function(name){return "⚠ "+name+"은(는) 수수료율을 공개하지 않습니다. 아래 수동 수수료를 사용 중이니, 계산대에서 몇 %를 무엇 기준으로 받는지 확인하세요.";},
+      storeNoTaxFree:function(name){return "✕ "+name+"은(는) 면세 쇼핑을 제공하지 않아 계산할 환급이 없습니다. 같은 상품을 면세 매장(예: 가전 양판점)에서 사면 자격이 될 수 있습니다.";},
       storeEmpty:"일치하는 상점이 없습니다. 다른 검색어나 카테고리를 시도해 보세요.",
       rStore:"상점/산정 기준", manualFee:"수동 수수료",
       copyBtn:"결과 요약 복사", copied:"복사됨 ✓",
@@ -1045,6 +1054,7 @@
       foot2:"Japan tax refund calculator · 日本退稅計算機 · 日本退税计算器 · 일본 택스리펀 계산기 · 消費税還付シミュレーション",
       docTitle:"2026 일본 세금 환급 새 제도, 실제로 얼마 돌려받을까? 30초 계산",
       feeUnknown:"미공개", feeZero:"0% 수수료 없음", feePerReceipt:" / 건",
+    feeNoTaxFree:"면세 쇼핑 없음", badgeNoTaxFree:"면세 없음", feeMid:"추정은 중간값 사용", gfLabel:"세전 가격의 1.5% + 수수료에 대한 세금 + 환급액의 5% (+세금)",
       feeOfTax:"환급액 기준", feeOfPre:"세전 가격 기준", feeOfIncl:"세금 포함 가격 기준",
       badgeUnknown:"미공개", badgeNoFee:"수수료 없음", badgeFlat:"건당 정액",
       badgeTax:"환급액", badgePre:"세전 가격", badgeIncl:"세금 포함",
@@ -1082,7 +1092,7 @@
       fee10:"一般的な水準／空港現金",
       fee23:"高島屋",
       storeLab:"店舗を選ぶ — 手数料が自動入力されます",
-      storeHint:"（45店舗 · 2026年12月確認）",
+      storeHint:"（67店舗 · 2026年12月13日確認）",
       storeSearchPh:"店舗を検索（例：高島屋／ドン・キホーテ／Bic…）",
       sortRec:"おすすめ順", sortLow:"手数料が安い順",
       catAll:"すべて", catDept:"百貨店", catElec:"家電量販店", catDrug:"ドラッグストア",
@@ -1091,6 +1101,7 @@
       storeNone:"店舗が選択されていません — 詳細オプションの手動手数料を使用します。店舗を選ぶと実際の算定基準が適用されます。",
       storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — 詳細オプションのスライダーで手動調整に切り替わります。";},
       storeUnknown:function(name){return "⚠ "+name+"は手数料率を公表していません。下の手動手数料を使用中です。レジで何％を何の基準で取るか確認してください。";},
+      storeNoTaxFree:function(name){return "✕ "+name+"は免税販売を行っていないため、還付の計算対象がありません。同じ商品を免税対応店（家電量販店など）で買えば対象になる場合があります。";},
       storeEmpty:"一致する店舗がありません。別のキーワードやカテゴリをお試しください。",
       rStore:"店舗／算定基準", manualFee:"手動手数料",
       copyBtn:"結果の要約をコピー", copied:"コピーしました ✓",
@@ -1159,6 +1170,7 @@
       foot2:"Japan tax refund calculator · 日本退稅計算機 · 日本退税计算器 · 일본 택스리펀 계산기 · 消費税還付シミュレーション",
       docTitle:"2026年 日本の免税新制度、実際にいくら戻る？30秒で計算",
       feeUnknown:"未公表", feeZero:"0% 手数料なし", feePerReceipt:"／件",
+    feeNoTaxFree:"免税販売なし", badgeNoTaxFree:"免税販売なし", feeMid:"試算は中間値", gfLabel:"税抜価格の1.5％＋手数料への消費税＋還付額の5％（＋税）",
       feeOfTax:"還付額", feeOfPre:"税抜価格", feeOfIncl:"税込価格",
       badgeUnknown:"未公表", badgeNoFee:"手数料なし", badgeFlat:"1件あたり定額",
       badgeTax:"還付額", badgePre:"税抜価格", badgeIncl:"税込価格",
@@ -1200,7 +1212,7 @@
     fee10:"ทั่วไป / เงินสดที่สนามบิน",
     fee23:"ห้างทาคาชิมายะ",
     storeLab:"เลือกร้านของคุณ — ค่าธรรมเนียมเติมให้อัตโนมัติ",
-    storeHint:"(45 ร้าน · ตรวจเมื่อ ธ.ค. 2026)",
+    storeHint:"(67 ร้าน · ตรวจเมื่อ 13 ธ.ค. 2026)",
     storeSearchPh:"ค้นหาร้าน เช่น Takashimaya / 高島屋 / Bic…",
     sortRec:"แนะนำ", sortLow:"ค่าธรรมเนียมต่ำสุดก่อน",
     catAll:"ทั้งหมด", catDept:"ห้างสรรพสินค้า", catElec:"อิเล็กทรอนิกส์", catDrug:"ร้านขายยา",
@@ -1209,6 +1221,7 @@
     storeNone:"ยังไม่ได้เลือกร้าน — ใช้ค่าธรรมเนียมแบบกำหนดเองในตัวเลือกขั้นสูง เลือกร้านแล้วฐานค่าธรรมเนียมจริงของร้านจะถูกใช้",
     storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — สไลเดอร์ค่าธรรมเนียมในตัวเลือกขั้นสูงจะแทนที่แบบกำหนดเอง";},
     storeUnknown:function(name){return "⚠ "+name+" ไม่เปิดเผยอัตราค่าธรรมเนียม ใช้ค่าธรรมเนียมแบบกำหนดเองด้านล่าง — ถามที่เคาน์เตอร์ว่ากี่เปอร์เซ็นต์ และคิดจากอะไร";},
+      storeNoTaxFree:function(name){return "✕ "+name+" ไม่มีการช้อปปิ้งปลอดภาษี — ไม่มีเงินคืนให้คำนวณ สินค้าเดียวกันที่ซื้อจากร้านปลอดภาษี (เช่น ร้านอิเล็กทรอนิกส์) อาจมีสิทธิ์";},
     storeEmpty:"ไม่พบร้านที่ตรงกัน ลองคำค้นหรือหมวดอื่น",
     rStore:"ร้าน / ฐานค่าธรรมเนียม", manualFee:"ค่าธรรมเนียมกำหนดเอง",
     copyBtn:"คัดลอกสรุปผล", copied:"คัดลอกแล้ว ✓",
@@ -1277,6 +1290,7 @@
     foot2:"เครื่องคำนวณคืนภาษีญี่ปุ่น · Japan tax refund calculator 2026 · 日本退稅計算機",
     docTitle:"คืนภาษีญี่ปุ่น 2026: ได้คืนจริงเท่าไหร่? คำนวณใน 30 วินาที",
     feeUnknown:"ไม่เปิดเผย", feeZero:"0% ไม่มีค่าธรรมเนียม", feePerReceipt:" / ใบเสร็จ",
+    feeNoTaxFree:"ไม่มีการช้อปปิ้งปลอดภาษี", badgeNoTaxFree:"ไม่มีปลอดภาษี", feeMid:"ประมาณการโดยใช้ค่ากลาง", gfLabel:"1.5% ของราคาก่อนภาษี + ภาษีบนค่าธรรมเนียม + 5% ของเงินคืน (+ภาษี)",
     feeOfTax:"ของภาษี", feeOfPre:"ของราคาก่อนภาษี", feeOfIncl:"ของราคารวมภาษี",
     badgeUnknown:"ไม่เปิดเผย", badgeNoFee:"ไม่มีค่าธรรมเนียม", badgeFlat:"คงที่ / ใบเสร็จ",
     badgeTax:"ของภาษี", badgePre:"ของก่อนภาษี", badgeIncl:"ของรวมภาษี",
@@ -1314,7 +1328,7 @@
     fee10:"Thông thường / tiền mặt tại sân bay",
     fee23:"Trung tâm thương mại Takashimaya",
     storeLab:"Chọn cửa hàng của bạn — phí tự động điền",
-    storeHint:"(45 cửa hàng · kiểm tra tháng 12/2026)",
+    storeHint:"(67 cửa hàng · kiểm tra 13/12/2026)",
     storeSearchPh:"Tìm cửa hàng, ví dụ Takashimaya / 高島屋 / Bic…",
     sortRec:"Đề xuất", sortLow:"Phí thấp nhất trước",
     catAll:"Tất cả", catDept:"Trung tâm thương mại", catElec:"Điện tử", catDrug:"Nhà thuốc",
@@ -1323,6 +1337,7 @@
     storeNone:"Chưa chọn cửa hàng — đang dùng phí thủ công trong Tùy chọn nâng cao. Chọn một cửa hàng để áp dụng cơ sở phí thật của cửa hàng đó.",
     storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — thanh trượt phí trong Tùy chọn nâng cao sẽ ghi đè thủ công.";},
     storeUnknown:function(name){return "⚠ "+name+" không công bố mức phí. Đang dùng phí thủ công bên dưới — hãy hỏi tại quầy bao nhiêu phần trăm, và tính trên cơ sở nào.";},
+      storeNoTaxFree:function(name){return "✕ "+name+" không có mua sắm miễn thuế — không có tiền hoàn để tính. Cùng món hàng mua tại cửa hàng miễn thuế (ví dụ chuỗi điện tử) có thể đủ điều kiện.";},
     storeEmpty:"Không có cửa hàng nào khớp. Thử từ khóa hoặc danh mục khác.",
     rStore:"Cửa hàng / cơ sở phí", manualFee:"Phí thủ công",
     copyBtn:"Sao chép tóm tắt kết quả", copied:"Đã sao chép ✓",
@@ -1391,6 +1406,7 @@
     foot2:"Máy tính hoàn thuế Nhật Bản · Japan tax refund calculator 2026 · 日本退稅計算機",
     docTitle:"Hoàn thuế Nhật Bản 2026: Bạn thực nhận lại bao nhiêu? Tính trong 30 giây",
     feeUnknown:"Không công bố", feeZero:"0% không phí", feePerReceipt:" / hóa đơn",
+    feeNoTaxFree:"Không có mua sắm miễn thuế", badgeNoTaxFree:"không miễn thuế", feeMid:"ước tính dùng điểm giữa", gfLabel:"1,5% giá trước thuế + thuế trên phí + 5% tiền hoàn (+thuế)",
     feeOfTax:"tiền thuế", feeOfPre:"giá trước thuế", feeOfIncl:"giá đã gồm thuế",
     badgeUnknown:"không công bố", badgeNoFee:"không phí", badgeFlat:"cố định / hóa đơn",
     badgeTax:"tiền thuế", badgePre:"trước thuế", badgeIncl:"đã gồm thuế",
@@ -1428,7 +1444,7 @@
     fee10:"Umum / tunai bandara",
     fee23:"Department store Takashimaya",
     storeLab:"Pilih toko Anda — biaya terisi otomatis",
-    storeHint:"(45 toko · diperiksa Des 2026)",
+    storeHint:"(67 toko · diperiksa 13 Des 2026)",
     storeSearchPh:"Cari toko, mis. Takashimaya / 高島屋 / Bic…",
     sortRec:"Direkomendasikan", sortLow:"Biaya terendah dulu",
     catAll:"Semua", catDept:"Department store", catElec:"Elektronik", catDrug:"Apotek / drugstore",
@@ -1437,6 +1453,7 @@
     storeNone:"Belum ada toko dipilih — menggunakan biaya manual di Opsi lanjutan. Pilih toko dan basis biaya nyatanya akan berlaku.",
     storePicked:function(name,fee){return "✓ "+name+" · "+fee+" — penggeser biaya di Opsi lanjutan menggantikannya secara manual.";},
     storeUnknown:function(name){return "⚠ "+name+" tidak mempublikasikan tarif biayanya. Biaya manual di bawah digunakan — tanyakan di kasir berapa persen, dan dari apa.";},
+      storeNoTaxFree:function(name){return "✕ "+name+" tidak menawarkan belanja bebas pajak — tidak ada pengembalian untuk dihitung. Barang yang sama dibeli di toko bebas pajak (mis. jaringan elektronik) mungkin memenuhi syarat.";},
     storeEmpty:"Tidak ada toko yang cocok. Coba kata kunci atau kategori lain.",
     rStore:"Toko / basis biaya", manualFee:"Biaya manual",
     copyBtn:"Salin ringkasan hasil", copied:"Tersalin ✓",
@@ -1505,6 +1522,7 @@
     foot2:"Kalkulator pengembalian pajak Jepang · Japan tax refund calculator 2026 · 日本退稅計算機",
     docTitle:"Pengembalian Pajak Jepang 2026: Berapa yang Sebenarnya Anda Terima Kembali? Hitung dalam 30 Detik",
     feeUnknown:"Tidak diungkapkan", feeZero:"0% tanpa biaya", feePerReceipt:" / struk",
+    feeNoTaxFree:"Tidak ada belanja bebas pajak", badgeNoTaxFree:"tanpa bebas pajak", feeMid:"perkiraan memakai nilai tengah", gfLabel:"1,5% harga sebelum pajak + pajak atas biaya + 5% pengembalian (+pajak)",
     feeOfTax:"dari pajak", feeOfPre:"dari harga sebelum pajak", feeOfIncl:"dari harga termasuk pajak",
     badgeUnknown:"tidak diungkapkan", badgeNoFee:"tanpa biaya", badgeFlat:"tetap / struk",
     badgeTax:"dari pajak", badgePre:"dari sebelum pajak", badgeIncl:"dari termasuk pajak",
@@ -1519,7 +1537,7 @@
   var UI = {
     en:{heroSub:"Pay the tax-inclusive price in store, claim the tax back after Customs confirms. Enter your shopping total to see what actually comes back.",
       advTitle:"Advanced options", feeWord:"fee", detailTitle:"See breakdown",
-      storeDbTitle:"45 stores' fees catalogued", storeDbSub:"Don Quijote 0% · Takashimaya 23% — pick your store, fee auto-fills", storePickCta:"Pick store", storeChangeCta:"Change",
+      storeDbTitle:"67 stores' fees catalogued", storeDbSub:"Don Quijote 0% · Takashimaya 23% — pick your store, fee auto-fills", storePickCta:"Pick store", storeChangeCta:"Change",
       summaryLine:function(fee,cost){return "After "+fee+" fee · real cost "+cost;},
       affTitle:"Before you fly", affSub:"Refund sorted. These are the things travellers most often still need.",
       esimTitle:"Japan eSIM", esimSub:"Online the moment you land — no SIM swap, no airport queue.",
@@ -1528,7 +1546,7 @@
       affDisclosure:"Affiliate links — booking through them may earn this site a commission, at no extra cost to you."},
     zh:{heroSub:"先付含稅全額，出境經海關確認後退稅。輸入購物金額，立刻看實際能退回多少。",
       advTitle:"進階選項", feeWord:"手續費", detailTitle:"看明細",
-      storeDbTitle:"45 間店手續費資料庫", storeDbSub:"唐吉訶德 0% · UNIQLO 10% · 高島屋 23% — 選你的店，手續費自動帶入", storePickCta:"選店家", storeChangeCta:"更換",
+      storeDbTitle:"67 間店手續費資料庫", storeDbSub:"唐吉訶德 0% · UNIQLO 10% · 高島屋 23% — 選你的店，手續費自動帶入", storePickCta:"選店家", storeChangeCta:"更換",
       summaryLine:function(fee,cost){return "已扣手續費 "+fee+" · 實際花費 "+cost;},
       affTitle:"出發前順手準備", affSub:"退稅算好了，這幾樣是旅客最常還沒準備的。",
       esimTitle:"日本 eSIM", esimSub:"落地就能上網，不用換卡、不用排隊買網卡。",
@@ -1537,7 +1555,7 @@
       affDisclosure:"以上為聯盟連結，透過連結預訂，本站可能獲得佣金，你的價格不會變貴。"},
     cn:{heroSub:"先付含税全额，离境经海关确认后退税。输入购物金额，立刻看实际能退回多少。",
       advTitle:"高级选项", feeWord:"手续费", detailTitle:"看明细",
-      storeDbTitle:"45 家店手续费数据库", storeDbSub:"唐吉诃德 0% · UNIQLO 10% · 高岛屋 23% — 选你的店，手续费自动带入", storePickCta:"选店家", storeChangeCta:"更换",
+      storeDbTitle:"67 家店手续费数据库", storeDbSub:"唐吉诃德 0% · UNIQLO 10% · 高岛屋 23% — 选你的店，手续费自动带入", storePickCta:"选店家", storeChangeCta:"更换",
       summaryLine:function(fee,cost){return "已扣手续费 "+fee+" · 实际花费 "+cost;},
       affTitle:"出发前顺手准备", affSub:"退税算好了，这几样是旅客最常还没准备的。",
       esimTitle:"日本 eSIM", esimSub:"落地就能上网，不用换卡、不用排队买网卡。",
@@ -1546,7 +1564,7 @@
       affDisclosure:"以上为联盟链接，通过链接预订，本站可能获得佣金，你的价格不会变贵。"},
     ko:{heroSub:"상점에서 세금 포함 전액을 내고, 세관 확인 후 세금을 돌려받습니다. 쇼핑 금액을 입력하면 실제로 돌려받는 금액을 바로 확인할 수 있습니다.",
       advTitle:"고급 옵션", feeWord:"수수료", detailTitle:"내역 보기",
-      storeDbTitle:"45개 상점 수수료 데이터베이스", storeDbSub:"돈키호테 0% · 다카시마야 23% — 상점을 고르면 수수료 자동 입력", storePickCta:"상점 선택", storeChangeCta:"변경",
+      storeDbTitle:"67개 상점 수수료 데이터베이스", storeDbSub:"돈키호테 0% · 다카시마야 23% — 상점을 고르면 수수료 자동 입력", storePickCta:"상점 선택", storeChangeCta:"변경",
       summaryLine:function(fee,cost){return "수수료 "+fee+" 차감 후 · 실제 비용 "+cost;},
       affTitle:"출발 전에 준비하기", affSub:"환급 계산이 끝났다면, 여행자가 가장 자주 빠뜨리는 것들입니다.",
       esimTitle:"일본 eSIM", esimSub:"도착하자마자 바로 연결 — SIM 교체도, 공항 줄도 없습니다.",
@@ -1555,7 +1573,7 @@
       affDisclosure:"제휴 링크입니다. 이 링크로 예약하면 추가 비용 없이 이 사이트가 수수료를 받을 수 있습니다."},
     ja:{heroSub:"店舗で税込価格を全額支払い、税関確認の後に消費税が還付されます。購入金額を入力すると、実際に戻る金額がすぐわかります。",
       advTitle:"詳細オプション", feeWord:"手数料", detailTitle:"内訳を見る",
-      storeDbTitle:"45店舗の手数料データベース", storeDbSub:"ドン・キホーテ 0% · ユニクロ 10% · 高島屋 23% — 店舗を選ぶと手数料が自動入力されます", storePickCta:"店舗を選ぶ", storeChangeCta:"変更",
+      storeDbTitle:"67店舗の手数料データベース", storeDbSub:"ドン・キホーテ 0% · ユニクロ 10% · 高島屋 23% — 店舗を選ぶと手数料が自動入力されます", storePickCta:"店舗を選ぶ", storeChangeCta:"変更",
       summaryLine:function(fee,cost){return "手数料 "+fee+" を差し引き済み · 実際の支払い "+cost;},
       affTitle:"出発前の準備", affSub:"還付額がわかったら、旅行者がよく忘れるものをどうぞ。",
       esimTitle:"日本 eSIM", esimSub:"到着した瞬間からオンライン。SIMの入れ替えも空港の列も不要です。",
@@ -1565,7 +1583,7 @@
   };
   UI.th = {heroSub:"จ่ายราคารวมภาษีในร้าน แล้วขอคืนภาษีหลังศุลกากรยืนยัน ใส่ยอดช้อปปิ้งเพื่อดูว่าได้คืนจริงเท่าไหร่",
     advTitle:"ตัวเลือกขั้นสูง", feeWord:"ค่าธรรมเนียม", detailTitle:"ดูรายละเอียด",
-    storeDbTitle:"ฐานข้อมูลค่าธรรมเนียม 45 ร้าน", storeDbSub:"ดองกิโฮเต้ 0% · ทาคาชิมายะ 23% — เลือกร้าน ค่าธรรมเนียมเติมให้อัตโนมัติ", storePickCta:"เลือกร้าน", storeChangeCta:"เปลี่ยน",
+    storeDbTitle:"ฐานข้อมูลค่าธรรมเนียม 67 ร้าน", storeDbSub:"ดองกิโฮเต้ 0% · ทาคาชิมายะ 23% — เลือกร้าน ค่าธรรมเนียมเติมให้อัตโนมัติ", storePickCta:"เลือกร้าน", storeChangeCta:"เปลี่ยน",
     summaryLine:function(fee,cost){return "หักค่าธรรมเนียม "+fee+" แล้ว · ต้นทุนจริง "+cost;},
     affTitle:"ก่อนบิน", affSub:"คำนวณเงินคืนเรียบร้อย นี่คือสิ่งที่นักเดินทางมักยังต้องการ",
     esimTitle:"eSIM ญี่ปุ่น", esimSub:"ออนไลน์ทันทีที่ลงเครื่อง — ไม่ต้องเปลี่ยนซิม ไม่ต้องต่อคิวที่สนามบิน",
@@ -1574,7 +1592,7 @@
     affDisclosure:"ลิงก์พันธมิตร — การจองผ่านลิงก์อาจทำให้เว็บไซต์นี้ได้รับค่าคอมมิชชัน โดยไม่มีค่าใช้จ่ายเพิ่มสำหรับคุณ"};
   UI.vi = {heroSub:"Trả giá đã gồm thuế tại cửa hàng, nhận lại thuế sau khi Hải quan xác nhận. Nhập tổng tiền mua sắm để xem số tiền thực nhận lại.",
     advTitle:"Tùy chọn nâng cao", feeWord:"phí", detailTitle:"Xem chi tiết",
-    storeDbTitle:"Cơ sở dữ liệu phí 45 cửa hàng", storeDbSub:"Don Quijote 0% · Takashimaya 23% — chọn cửa hàng, phí tự động điền", storePickCta:"Chọn cửa hàng", storeChangeCta:"Đổi",
+    storeDbTitle:"Cơ sở dữ liệu phí 67 cửa hàng", storeDbSub:"Don Quijote 0% · Takashimaya 23% — chọn cửa hàng, phí tự động điền", storePickCta:"Chọn cửa hàng", storeChangeCta:"Đổi",
     summaryLine:function(fee,cost){return "Sau phí "+fee+" · chi phí thực "+cost;},
     affTitle:"Trước khi bay", affSub:"Đã tính xong tiền hoàn. Đây là những thứ du khách thường còn thiếu.",
     esimTitle:"eSIM Nhật Bản", esimSub:"Có mạng ngay khi hạ cánh — không đổi SIM, không xếp hàng ở sân bay.",
@@ -1583,7 +1601,7 @@
     affDisclosure:"Liên kết tiếp thị — đặt qua các liên kết này có thể giúp trang nhận hoa hồng, bạn không tốn thêm chi phí."};
   UI.id = {heroSub:"Bayar harga termasuk pajak di toko, klaim pajak kembali setelah Bea Cukai mengonfirmasi. Masukkan total belanja Anda untuk melihat berapa yang sebenarnya kembali.",
     advTitle:"Opsi lanjutan", feeWord:"biaya", detailTitle:"Lihat rincian",
-    storeDbTitle:"Basis data biaya 45 toko", storeDbSub:"Don Quijote 0% · Takashimaya 23% — pilih toko Anda, biaya terisi otomatis", storePickCta:"Pilih toko", storeChangeCta:"Ganti",
+    storeDbTitle:"Basis data biaya 67 toko", storeDbSub:"Don Quijote 0% · Takashimaya 23% — pilih toko Anda, biaya terisi otomatis", storePickCta:"Pilih toko", storeChangeCta:"Ganti",
     summaryLine:function(fee,cost){return "Setelah biaya "+fee+" · biaya nyata "+cost;},
     affTitle:"Sebelum terbang", affSub:"Pengembalian sudah dihitung. Ini hal-hal yang paling sering masih dibutuhkan wisatawan.",
     esimTitle:"eSIM Jepang", esimSub:"Online begitu Anda mendarat — tanpa ganti SIM, tanpa antre di bandara.",
@@ -1640,52 +1658,75 @@
 
 
   /* Store fee database. feeType basis: tax=% of tax refunded, pre=% of pre-tax price,
-     incl=% of tax-inclusive price, fixed=flat yen per receipt, unknown=not published.
+     incl=% of tax-inclusive price, fixed=flat yen per receipt, unknown=not published, none=no tax-free.
+     feeMin/feeMax = reported range (fee is the midpoint used for the estimate); extraPre = payout layer.
      src: official = store's own page; reported = travel-media/operator roundups, Dec 2026. */
   var STORES = [
     {id:"takashimaya",cat:"dept",en:"Takashimaya",zh:"高島屋",jp:"高島屋",kw:"takashimaya department",feeType:"tax",fee:23,src:"official",discEn:"Guest discounts vary by store",discZh:"訪日客優惠依分店而定",noteEn:"21% of tax when pre-tax total ≥ ¥1,000,000",noteZh:"未稅合計滿 ¥1,000,000 降為退稅額 21%"},
     {id:"daimaru",cat:"dept",en:"Daimaru Matsuzakaya",zh:"大丸・松坂屋",jp:"大丸・松坂屋",kw:"daimaru matsuzakaya",feeType:"pre",fee:2.3,src:"official",discEn:"—",discZh:"—",noteEn:"Up to 2.3% of pre-tax price",noteZh:"最高未稅價 2.3%"},
-    {id:"isetan",cat:"dept",en:"Isetan Mitsukoshi",zh:"三越伊勢丹",jp:"三越伊勢丹",kw:"isetan mitsukoshi",feeType:"pre",fee:1.55,src:"reported",discEn:"5% REWARDS app discount (exclusions apply)",discZh:"App REWARDS 95 折（部分品牌除外）",noteEn:"Official page does not publish the rate; 1.55% is the reported figure",noteZh:"官網未公布費率，1.55% 為公開整理資料"},
-    {id:"hankyu",cat:"dept",en:"Hankyu",zh:"阪急百貨",jp:"阪急百貨店",kw:"hankyu osaka umeda",feeType:"pre",fee:2.3,src:"reported",discEn:"—",discZh:"—",noteEn:"Tiered: 2.1% from ¥1,000,000 pre-tax",noteZh:"級距式：未稅滿 ¥1,000,000 為 2.1%"},
-    {id:"hanshin",cat:"dept",en:"Hanshin",zh:"阪神百貨",jp:"阪神百貨店",kw:"hanshin osaka",feeType:"pre",fee:1.55,src:"reported",discEn:"—",discZh:"—"},
+    {id:"isetan",cat:"dept",en:"Isetan Mitsukoshi",zh:"三越伊勢丹",jp:"三越伊勢丹",kw:"isetan mitsukoshi",feeType:"unknown",fee:0,src:"official",discEn:"5% REWARDS app discount (exclusions apply)",discZh:"App REWARDS 95 折（部分品牌除外）",noteEn:"Fee charged, rate unpublished; 1.55% was the old-system rate, reports now 1.55–2.3% of pre-tax",noteZh:"收手續費但未公布費率；1.55% 是舊制費率，現公開資料約未稅價 1.55–2.3%"},
+    {id:"hankyu",cat:"dept",en:"Hankyu",zh:"阪急百貨",jp:"阪急百貨店",kw:"hankyu osaka umeda",feeType:"pre",fee:2.3,src:"reported",discEn:"—",discZh:"—",noteEn:"Tiered: 2.1% from ¥1M, 1.8% from ¥3M, 1.6% over ¥10M pre-tax; official rate unpublished",noteZh:"級距式：未稅滿 ¥100 萬 2.1%、¥300 萬 1.8%、逾 ¥1,000 萬 1.6%；官方未公布費率"},
+    {id:"hanshin",cat:"dept",en:"Hanshin",zh:"阪神百貨",jp:"阪神百貨店",kw:"hanshin osaka",feeType:"unknown",fee:0,src:"reported",discEn:"—",discZh:"—",noteEn:"Rate unpublished; the 1.55% on some pages is stale old-system text",noteZh:"未公布費率；部分頁面的 1.55% 是舊制殘留文字"},
     {id:"matsuya",cat:"dept",en:"Matsuya Ginza",zh:"松屋銀座",jp:"松屋銀座",kw:"matsuya ginza",feeType:"incl",fee:2.15,src:"official",discEn:"—",discZh:"—"},
-    {id:"seibu",cat:"dept",en:"Seibu & Sogo",zh:"西武・崇光",jp:"西武・そごう",kw:"seibu sogo",feeType:"unknown",fee:0,src:"official",discEn:"—",discZh:"—",noteEn:"Fee charged, rate not published",noteZh:"會收手續費，未公布費率"},
-    {id:"tobu",cat:"dept",en:"Tobu (Ikebukuro)",zh:"東武百貨（池袋）",jp:"東武百貨店",kw:"tobu ikebukuro",feeType:"pre",fee:1,src:"reported",discEn:"5% coupon (food excluded)",discZh:"5% 優惠券（食品除外）"},
-    {id:"keio",cat:"dept",en:"Keio (Shinjuku)",zh:"京王百貨（新宿）",jp:"京王百貨店",kw:"keio shinjuku",feeType:"pre",fee:1.5,src:"reported",discEn:"5% coupon (food excluded)",discZh:"5% 優惠券（食品除外）"},
+    {id:"seibu",cat:"dept",en:"Seibu & Sogo",zh:"西武・崇光",jp:"西武・そごう",kw:"seibu sogo",feeType:"unknown",fee:0,src:"official",discEn:"—",discZh:"—",noteEn:"Fee charged, rate not published; traveller reports 1.55–3% of pre-tax",noteZh:"會收手續費，未公布費率；旅客回報約未稅價 1.55–3%"},
+    {id:"tobu",cat:"dept",en:"Tobu (Ikebukuro)",zh:"東武百貨（池袋）",jp:"東武百貨店",kw:"tobu ikebukuro",feeType:"pre",fee:1,src:"official",discEn:"5% coupon (food excluded)",discZh:"5% 優惠券（食品除外）"},
+    {id:"keio",cat:"dept",en:"Keio (Shinjuku)",zh:"京王百貨（新宿）",jp:"京王百貨店",kw:"keio shinjuku",feeType:"pre",fee:1.5,src:"reported",discEn:"5% coupon (food excluded)",discZh:"5% 優惠券（食品除外）",noteEn:"Operator is Global Blue (official); rate is reported only",noteZh:"退稅業者為 Global Blue（官方確認）；費率為公開資料"},
     {id:"odakyu",cat:"dept",en:"Odakyu (Shinjuku)",zh:"小田急百貨（新宿）",jp:"小田急百貨店",kw:"odakyu shinjuku",feeType:"pre",fee:1.5,src:"reported",discEn:"6% coupon (food excluded)",discZh:"6% 優惠券（食品除外）"},
     {id:"marui",cat:"dept",en:"Marui OIOI",zh:"丸井百貨 OIOI",jp:"丸井",kw:"marui oioi",feeType:"pre",fee:1.55,src:"reported",discEn:"—",discZh:"—"},
-    {id:"lumine",cat:"dept",en:"LUMINE",zh:"LUMINE",jp:"ルミネ",kw:"lumine shinjuku",feeType:"tax",fee:24.2,src:"reported",discEn:"—",discZh:"—"},
+    {id:"lumine",cat:"dept",en:"LUMINE",zh:"LUMINE",jp:"ルミネ",kw:"lumine shinjuku",feeType:"tax",fee:24.2,src:"official",discEn:"—",discZh:"—",noteEn:"Tax-free counter shops only",noteZh:"僅適用退稅櫃檯店家"},
+    {id:"kintetsu",cat:"dept",en:"Abeno Harukas Kintetsu",zh:"阿倍野 Harukas 近鐵本店",jp:"あべのハルカス近鉄本店",kw:"kintetsu abeno harukas osaka",feeType:"pre",fee:2.3,src:"reported",discEn:"—",discZh:"—",noteEn:"Kintetsu chain-wide reported figure; official rate unpublished",noteZh:"近鐵全店公開資料；官方未公布費率"},
     {id:"bic",cat:"elec",en:"Bic Camera",zh:"Bic Camera 必酷",jp:"ビックカメラ",kw:"bic camera electronics",feeType:"tax",fee:0,src:"official",discEn:"Coupon up to 7% off (electronics/camera/toys), 5% / 3% other lines",discZh:"優惠券最高 7%（家電相機玩具）、其他品類 5%／3%",noteEn:"Store absorbs the fee; airport cash extra",noteZh:"店家吸收手續費；機場領現金另收"},
     {id:"yodobashi",cat:"elec",en:"Yodobashi Camera",zh:"Yodobashi 友都八喜",jp:"ヨドバシカメラ",kw:"yodobashi camera",feeType:"pre",fee:2.3,src:"reported",discEn:"No visitor coupon; in-store cash refund at 11 stores",discZh:"無訪日客優惠券；11 間門市可店內領現",noteEn:"Official page does not publish the rate",noteZh:"官網未公布費率，為公開整理資料"},
-    {id:"yamada",cat:"elec",en:"Yamada Denki LABI",zh:"山田電機 LABI",jp:"ヤマダデンキ",kw:"yamada labi",feeType:"tax",fee:0,src:"reported",discEn:"7% coupon (electronics)",discZh:"7% 優惠券（電器）"},
+    {id:"yamada",cat:"elec",en:"Yamada Denki LABI",zh:"山田電機 LABI",jp:"ヤマダデンキ",kw:"yamada labi",feeType:"tax",fee:0,src:"official",discEn:"7% coupon (electronics)",discZh:"7% 優惠券（電器）"},
     {id:"edion",cat:"elec",en:"EDION",zh:"愛電王 EDION",jp:"エディオン",kw:"edion",feeType:"fixed",fee:210,src:"reported",discEn:"7% coupon (electronics)",discZh:"7% 優惠券（電器）"},
     {id:"joshin",cat:"elec",en:"Joshin",zh:"上新電機",jp:"ジョーシン",kw:"joshin osaka kyoto",feeType:"pre",fee:1,src:"reported",discEn:"8% coupon (models/toys, Osaka & Kyoto)",discZh:"8% 優惠券（模型玩具，大阪京都）"},
     {id:"kojima",cat:"elec",en:"Kojima",zh:"小島電器 Kojima",jp:"コジマ",kw:"kojima",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—"},
     {id:"sofmap",cat:"elec",en:"Sofmap",zh:"Sofmap",jp:"ソフマップ",kw:"sofmap akihabara",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—"},
-    {id:"matsukiyo",cat:"drug",en:"Matsumoto Kiyoshi",zh:"松本清",jp:"マツモトキヨシ",kw:"matsumoto kiyoshi matsukiyo drug",feeType:"pre",fee:0.33,src:"reported",discEn:"Coupon 3% / 5% / 7% at ¥10,000 / ¥30,000 / ¥50,000",discZh:"優惠券滿 ¥10,000／30,000／50,000 折 3%／5%／7%",noteEn:"Official coupon page states a 3.3% deduction without naming the base — check the refund screen",noteZh:"官方券頁寫扣 3.3% 未註明基準，請核對退款畫面金額"},
-    {id:"cocokara",cat:"drug",en:"Cocokara Fine",zh:"Cocokara Fine",jp:"ココカラファイン",kw:"cocokara fine drug",feeType:"pre",fee:0.33,src:"reported",discEn:"Coupon up to 7%",discZh:"優惠券最高 7%"},
-    {id:"sundrug",cat:"drug",en:"Sundrug",zh:"尚都樂客 Sundrug",jp:"サンドラッグ",kw:"sundrug drug",feeType:"tax",fee:0,src:"reported",discEn:"Coupon up to 7%",discZh:"優惠券最高 7%"},
+    {id:"matsukiyo",cat:"drug",en:"Matsumoto Kiyoshi",zh:"松本清",jp:"マツモトキヨシ",kw:"matsumoto kiyoshi matsukiyo drug",feeType:"tax",fee:3.3,src:"official",discEn:"Coupon 3% / 5% / 7% at ¥10,000 / ¥30,000 / ¥50,000",discZh:"優惠券滿 ¥10,000／30,000／50,000 折 3%／5%／7%",noteEn:"Official wording: 3.3% (tax incl.) deducted from the refund amount",noteZh:"官方券頁：自退稅額扣除 3.3%（含稅）手續費"},
+    {id:"cocokara",cat:"drug",en:"Cocokara Fine",zh:"Cocokara Fine",jp:"ココカラファイン",kw:"cocokara fine drug",feeType:"tax",fee:3.3,src:"official",discEn:"Coupon up to 7%",discZh:"優惠券最高 7%",noteEn:"Same official wording as Matsumoto Kiyoshi: 3.3% of the refund",noteZh:"與松本清同一官方說明：退稅額 3.3%"},
+    {id:"sundrug",cat:"drug",en:"Sundrug",zh:"尚都樂客 Sundrug",jp:"サンドラッグ",kw:"sundrug drug",feeType:"tax",fee:0,src:"reported",discEn:"Coupon up to 7%",discZh:"優惠券最高 7%",noteEn:"0% via J-TaxRefund; some stores use Global Blue at 1.56% of pre-tax — check the receipt QR",noteZh:"J-TaxRefund 路線 0%；部分分店為 Global Blue 未稅價 1.56%，請看收據 QR"},
     {id:"tsuruha",cat:"drug",en:"Tsuruha Drug",zh:"鶴羽藥妝",jp:"ツルハドラッグ",kw:"tsuruha drug",feeType:"tax",fee:0,src:"reported",discEn:"Coupon up to 7%",discZh:"優惠券最高 7%"},
-    {id:"sugi",cat:"drug",en:"Sugi Pharmacy",zh:"SUGI 杉藥局",jp:"スギ薬局",kw:"sugi pharmacy drug",feeType:"fixed",fee:160,src:"reported",discEn:"Coupon up to 8%",discZh:"優惠券最高 8%",noteEn:"Sources differ — some say the store covers the fee; ¥160/receipt is the conservative figure",noteZh:"資料不一，部分來源稱店家吸收；以每筆 ¥160 保守估算"},
+    {id:"sugi",cat:"drug",en:"Sugi Pharmacy",zh:"SUGI 杉藥局",jp:"スギ薬局",kw:"sugi pharmacy drug",feeType:"tax",fee:0,src:"official",discEn:"Coupon up to 8%",discZh:"優惠券最高 8%",noteEn:"Refund fee free since 1 Dec 2026 (official FAQ); was ¥160 per receipt",noteZh:"官方 FAQ：2026/12/1 起退稅手續費免費（原每筆 ¥160）"},
     {id:"daikoku",cat:"drug",en:"Daikoku Drug",zh:"大國藥妝",jp:"ダイコクドラッグ",kw:"daikoku drug",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—"},
-    {id:"cosmos",cat:"drug",en:"Cosmos Drugstore",zh:"COSMOS 藥妝",jp:"コスモス薬品",kw:"cosmos drug",feeType:"tax",fee:0,src:"reported",discEn:"Coupon up to 9%",discZh:"優惠券最高 9%"},
-    {id:"sapporo",cat:"drug",en:"Sapporo Drug Store",zh:"札幌藥妝",jp:"サツドラ",kw:"sapporo drug satsudora",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—",noteEn:"System charges 1% of pre-tax, offset by a 1% price cut at the till",noteZh:"系統收未稅價 1%，結帳直接降價 1% 補貼"},
+    {id:"cosmos",cat:"drug",en:"Cosmos Drugstore",zh:"COSMOS 藥妝",jp:"コスモス薬品",kw:"cosmos drug",feeType:"unknown",fee:0,src:"reported",discEn:"Coupon up to 9%",discZh:"優惠券最高 9%",noteEn:"Reports conflict — 0% claimed once, elsewhere unpublished",noteZh:"資料互相矛盾：一處稱 0%，其他來源稱未公布"},
+    {id:"sapporo",cat:"drug",en:"Sapporo Drug Store",zh:"札幌藥妝",jp:"サツドラ",kw:"sapporo drug satsudora",feeType:"tax",fee:0,src:"official",discEn:"—",discZh:"—",noteEn:"System charges 1% of pre-tax, offset by a 1% price cut at the till",noteZh:"系統收未稅價 1%，結帳直接降價 1% 補貼"},
+    {id:"bestdenki",cat:"elec",en:"Best Denki",zh:"Best Denki",jp:"ベスト電器",kw:"best denki yamada electronics",feeType:"tax",fee:0,src:"official",discEn:"—",discZh:"—",noteEn:"Yamada scheme: no fee to customer",noteZh:"山田電機體系，顧客免手續費"},
+    {id:"apple",cat:"elec",en:"Apple Store Japan",zh:"Apple Store 日本",jp:"Apple Store",kw:"apple store iphone ipad mac",feeType:"none",fee:0,src:"reported",discEn:"—",discZh:"—",noteEn:"No tax-free shopping since 2022 — buy via Bic Camera / Yamada instead",noteZh:"2022 年起不提供退稅，可改在 Bic Camera／山田電機買"},
+    {id:"welcia",cat:"drug",en:"Welcia",zh:"Welcia 藥妝",jp:"ウエルシア",kw:"welcia drug",feeType:"pre",fee:1.18,src:"reported",discEn:"—",discZh:"—",noteEn:"JPrefund payout charges may stack",noteZh:"JPrefund 提領費可能另計"},
+    {id:"ainz",cat:"drug",en:"Ainz & Tulpe",zh:"Ainz & Tulpe",jp:"アインズ＆トルペ",kw:"ainz tulpe cosmetics drug",feeType:"pre",fee:1.9,src:"reported",discEn:"—",discZh:"—",noteEn:"Single transaction report; mall stores may differ",noteZh:"單筆回報資料；商場內分店可能不同"},
+    {id:"kokumin",cat:"drug",en:"Kokumin Drug",zh:"國民藥妝",jp:"コクミンドラッグ",kw:"kokumin drug",feeType:"pre",fee:1.25,src:"reported",discEn:"—",discZh:"—"},
+    {id:"tomods",cat:"drug",en:"Tomod's",zh:"Tomod's 藥妝",jp:"トモズ",kw:"tomods tomod drug",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—"},
+    {id:"eleven",cat:"drug",en:"Drug Eleven",zh:"Drug Eleven",jp:"ドラッグイレブン",kw:"drug eleven kyushu",feeType:"pre",fee:1,src:"reported",discEn:"—",discZh:"—",noteEn:"Kyushu-centred chain",noteZh:"以九州為主的藥妝連鎖"},
     {id:"donki",cat:"discount",en:"Don Quijote",zh:"唐吉訶德",jp:"ドン・キホーテ",kw:"don quijote donki mega",feeType:"tax",fee:0,src:"official",discEn:"Coupon 5% off ¥11,000+ tax-incl., 7% off ¥33,000+",discZh:"優惠券含稅滿 ¥11,000 折 5%、滿 ¥33,000 折 7%",noteEn:"No store fee; airport cash carries an operator fee",noteZh:"店家免收手續費；機場領現金另收業者費用"},
     {id:"takeya",cat:"discount",en:"Takeya (Ueno)",zh:"多慶屋（上野）",jp:"多慶屋",kw:"takeya ueno",feeType:"tax",fee:0,src:"official",discEn:"—",discZh:"—"},
     {id:"uniqlo",cat:"discount",en:"UNIQLO",zh:"UNIQLO 優衣庫",jp:"ユニクロ",kw:"uniqlo clothing",feeType:"tax",fee:10,src:"official",discEn:"—",discZh:"—",noteEn:"Officially 'about 10% deducted from the refund'",noteZh:"官方說明約扣退稅額 10%"},
     {id:"gu",cat:"discount",en:"GU",zh:"GU",jp:"ジーユー",kw:"gu clothing",feeType:"tax",fee:10,src:"official",discEn:"—",discZh:"—"},
     {id:"muji",cat:"discount",en:"MUJI",zh:"無印良品",jp:"無印良品",kw:"muji",feeType:"pre",fee:1.3,src:"reported",discEn:"—",discZh:"—"},
-    {id:"loft",cat:"discount",en:"Loft",zh:"Loft",jp:"ロフト",kw:"loft",feeType:"incl",fee:1.1,src:"reported",discEn:"—",discZh:"—"},
+    {id:"loft",cat:"discount",en:"Loft",zh:"Loft",jp:"ロフト",kw:"loft",feeType:"unknown",fee:0,src:"official",discEn:"—",discZh:"—",noteEn:"Tax-free at selected stores; official page publishes no fee rate",noteZh:"部分分店提供退稅；官網未公布手續費率"},
     {id:"hands",cat:"discount",en:"Hands",zh:"Hands",jp:"ハンズ",kw:"hands tokyu",feeType:"pre",fee:0.5,src:"reported",discEn:"—",discZh:"—"},
     {id:"3coins",cat:"discount",en:"3COINS",zh:"3COINS",jp:"スリーコインズ",kw:"3coins",feeType:"fixed",fee:320,src:"reported",discEn:"—",discZh:"—",noteEn:"Flat fee — painful on small baskets",noteZh:"定額收費，買少很不划算"},
-    {id:"shimamura",cat:"discount",en:"Shimamura",zh:"思夢樂 Shimamura",jp:"しまむら",kw:"shimamura",feeType:"pre",fee:1.3,src:"reported",discEn:"—",discZh:"—",noteEn:"Reported figures vary by store (1.3–2.5%)",noteZh:"各分店費率不一（約 1.3–2.5%）"},
-    {id:"montbell",cat:"discount",en:"mont-bell",zh:"mont-bell",jp:"モンベル",kw:"montbell outdoor",feeType:"pre",fee:2.5,src:"reported",discEn:"—",discZh:"—",noteEn:"Reported range 2–3%; department-store locations follow the store",noteZh:"公開資料約 2–3%；百貨內門市依百貨費率"},
+    {id:"shimamura",cat:"discount",en:"Shimamura",zh:"思夢樂 Shimamura",jp:"しまむら",kw:"shimamura",feeType:"pre",fee:1.75,feeMin:1,feeMax:2.5,src:"reported",discEn:"—",discZh:"—",noteEn:"1–2.5% of pre-tax, varies by store",noteZh:"未稅價 1–2.5%，依分店而定"},
+    {id:"montbell",cat:"discount",en:"mont-bell",zh:"mont-bell",jp:"モンベル",kw:"montbell outdoor",feeType:"pre",fee:2.5,feeMin:2,feeMax:3,extraPre:0.32,src:"reported",discEn:"—",discZh:"—",noteEn:"2–3% of pre-tax plus PIE payout 0.28–0.36%; mall locations follow the building",noteZh:"未稅價 2–3% 加 PIE 提領費 0.28–0.36%；商場內門市依商場費率"},
     {id:"animate",cat:"discount",en:"animate",zh:"animate 安利美特",jp:"アニメイト",kw:"animate anime",feeType:"pre",fee:2.1,src:"reported",discEn:"—",discZh:"—",noteEn:"Plus a withdrawal fee when cashing out the wallet",noteZh:"錢包提領另收提領費"},
-    {id:"mitsui",cat:"mall",en:"Mitsui Outlet Park",zh:"三井 Outlet Park",jp:"三井アウトレットパーク",kw:"mitsui outlet",feeType:"pre",fee:1.5,src:"reported",discEn:"Outlet prices; mall coupons vary",discZh:"Outlet 價；商場優惠依檔期"},
-    {id:"lalaport",cat:"mall",en:"LaLaport",zh:"LaLaport",jp:"ららぽーと",kw:"lalaport mall",feeType:"pre",fee:1.5,src:"reported",discEn:"—",discZh:"—"},
-    {id:"shibuya109",cat:"mall",en:"SHIBUYA109",zh:"SHIBUYA109",jp:"SHIBUYA109",kw:"shibuya109",feeType:"pre",fee:1.55,src:"reported",discEn:"—",discZh:"—"},
-    {id:"grandfront",cat:"mall",en:"Grand Front Osaka",zh:"Grand Front Osaka",jp:"グランフロント大阪",kw:"grand front osaka umeda",feeType:"pre",fee:1.5,src:"reported",discEn:"—",discZh:"—"},
-    {id:"aeon",cat:"mall",en:"AEON Mall",zh:"AEON Mall 永旺夢樂城",jp:"イオンモール",kw:"aeon mall",feeType:"pre",fee:1.5,src:"reported",discEn:"—",discZh:"—",noteEn:"Operator varies by region (Planet in Okinawa and some areas)",noteZh:"退稅業者依地區而異（沖繩等地為 Planet）"},
+    {id:"mitsui",cat:"mall",en:"Mitsui Outlet Park",zh:"三井 Outlet Park",jp:"三井アウトレットパーク",kw:"mitsui outlet",feeType:"pre",fee:1.5,extraPre:0.32,src:"reported",discEn:"Outlet prices; mall coupons vary",discZh:"Outlet 價；商場優惠依檔期",noteEn:"Plus PIE payout fee 0.28–0.36% of pre-tax (included in estimate)",noteZh:"另加 PIE 提領費未稅價 0.28–0.36%（試算已含）"},
+    {id:"lalaport",cat:"mall",en:"LaLaport",zh:"LaLaport",jp:"ららぽーと",kw:"lalaport mall",feeType:"pre",fee:1.5,extraPre:0.32,src:"reported",discEn:"—",discZh:"—",noteEn:"Plus PIE payout fee 0.28–0.36% of pre-tax (included in estimate)",noteZh:"另加 PIE 提領費未稅價 0.28–0.36%（試算已含）"},
+    {id:"shibuya109",cat:"mall",en:"SHIBUYA109",zh:"SHIBUYA109",jp:"SHIBUYA109",kw:"shibuya109",feeType:"pre",fee:1.55,extraPre:0.32,src:"reported",discEn:"—",discZh:"—",noteEn:"Reports conflict (1.55% vs 2.25% of pre-tax) plus PIE payout 0.28–0.36%",noteZh:"資料矛盾（未稅價 1.55% 與 2.25% 兩說）加 PIE 提領費 0.28–0.36%"},
+    {id:"grandfront",cat:"mall",en:"Grand Front Osaka",zh:"Grand Front Osaka",jp:"グランフロント大阪",kw:"grand front osaka umeda",feeType:"pre",fee:1.5,src:"official",discEn:"—",discZh:"—",noteEn:"Official guide: 1.5% of pre-tax plus tax on the fee, plus remittance 5% of refund (+tax)",noteZh:"官方指南：未稅價 1.5% 加手續費的消費稅，再加匯款費退稅額 5%（＋稅）"},
+    {id:"aeon",cat:"mall",en:"AEON Mall",zh:"AEON Mall 永旺夢樂城",jp:"イオンモール",kw:"aeon mall",feeType:"unknown",fee:0,src:"reported",discEn:"—",discZh:"—",noteEn:"Varies by tenant — reported 1.5% of pre-tax is not mall-wide; operator differs by region",noteZh:"依店家而定，公開資料的未稅價 1.5% 非全館統一；業者依地區而異"},
+    {id:"abcmart",cat:"discount",en:"ABC-MART",zh:"ABC-MART",jp:"ABCマート",kw:"abc-mart shoes sneakers",feeType:"pre",fee:1.5,src:"reported",discEn:"—",discZh:"—",noteEn:"Some stores only; mall locations may differ",noteZh:"部分分店提供；商場內分店可能不同"},
+    {id:"onitsuka",cat:"discount",en:"Onitsuka Tiger",zh:"鬼塚虎",jp:"オニツカタイガー",kw:"onitsuka tiger shoes",feeType:"pre",fee:2,src:"reported",discEn:"—",discZh:"—",noteEn:"About 2%; department-store counters follow the building",noteZh:"約 2%；百貨專櫃依百貨費率"},
+    {id:"workman",cat:"discount",en:"Workman",zh:"Workman",jp:"ワークマン",kw:"workman workwear",feeType:"pre",fee:1.5,src:"reported",discEn:"—",discZh:"—"},
+    {id:"pokemon",cat:"discount",en:"Pokémon Center",zh:"寶可夢中心",jp:"ポケモンセンター",kw:"pokemon center",feeType:"pre",fee:1.5,src:"reported",discEn:"—",discZh:"—",noteEn:"About 1.5%; some stores only",noteZh:"約 1.5%；部分分店提供"},
+    {id:"itoyokado",cat:"discount",en:"Ito-Yokado",zh:"伊藤洋華堂",jp:"イトーヨーカドー",kw:"ito yokado supermarket",feeType:"pre",fee:1.65,src:"reported",discEn:"—",discZh:"—"},
+    {id:"lawson",cat:"discount",en:"Lawson",zh:"Lawson 羅森",jp:"ローソン",kw:"lawson convenience konbini",feeType:"tax",fee:16.5,src:"official",discEn:"—",discZh:"—",noteEn:"Official 16.5% of tax; listed stores only, passport required, apply within 180 days",noteZh:"官方費率退稅額 16.5%；僅指定分店，須持護照，180 天內申請"},
+    {id:"surugaya",cat:"discount",en:"Surugaya",zh:"駿河屋",jp:"駿河屋",kw:"surugaya hobby used anime",feeType:"pre",fee:2.75,feeMin:1.5,feeMax:4,src:"reported",discEn:"—",discZh:"—",noteEn:"About 1.5% or 4% of pre-tax depending on operator — check store signage",noteZh:"依業者約未稅價 1.5% 或 4%，請看店內標示"},
+    {id:"nintendo",cat:"discount",en:"Nintendo TOKYO",zh:"任天堂直營店 Nintendo TOKYO",jp:"Nintendo TOKYO",kw:"nintendo tokyo osaka parco switch",feeType:"none",fee:0,src:"reported",discEn:"—",discZh:"—",noteEn:"Not tax-free eligible (Shibuya PARCO list); Pokémon Center next door is",noteZh:"不提供退稅（澀谷 PARCO 名單）；隔壁寶可夢中心有退稅"},
+    {id:"daiso",cat:"discount",en:"Daiso / Seria / Can Do",zh:"大創／Seria／Can Do",jp:"ダイソー／セリア／キャンドゥ",kw:"daiso seria can do 100 yen standard products",feeType:"none",fee:0,src:"reported",discEn:"—",discZh:"—",noteEn:"100-yen chains generally do not offer tax-free shopping",noteZh:"百元店原則上不提供退稅"},
+    {id:"ichibangai",cat:"mall",en:"Tokyo Station Ichibangai",zh:"東京車站一番街",jp:"東京駅一番街",kw:"tokyo station ichibangai character street",feeType:"pre",fee:2.3,src:"reported",discEn:"—",discZh:"—",noteEn:"Traveller-report figure only",noteZh:"僅旅客回報資料"},
+    {id:"amu",cat:"mall",en:"AMU Plaza",zh:"AMU PLAZA",jp:"アミュプラザ",kw:"amu plaza hakata jr kyushu",feeType:"pre",fee:2.3,src:"reported",discEn:"—",discZh:"—",noteEn:"JR Kyushu station malls (Hakata etc.)",noteZh:"JR 九州車站商場（博多等）"},
+    {id:"tokyuplaza",cat:"mall",en:"Tokyu Plaza",zh:"東急 Plaza",jp:"東急プラザ",kw:"tokyu plaza omokado ginza",feeType:"pre",fee:2.25,feeMin:1.5,feeMax:3,extraPre:0.32,src:"reported",discEn:"—",discZh:"—",noteEn:"PIE range 1.5–3% of pre-tax plus payout 0.28–0.36%",noteZh:"PIE 費率未稅價 1.5–3% 加提領費 0.28–0.36%"},
+    {id:"divercity",cat:"mall",en:"DiverCity Tokyo Plaza",zh:"DiverCity Tokyo Plaza",jp:"ダイバーシティ東京 プラザ",kw:"divercity odaiba gundam",feeType:"pre",fee:2.25,feeMin:1.5,feeMax:3,extraPre:0.32,src:"reported",discEn:"—",discZh:"—",noteEn:"PIE range 1.5–3% of pre-tax plus payout 0.28–0.36%",noteZh:"PIE 費率未稅價 1.5–3% 加提領費 0.28–0.36%"},
+    {id:"canalcity",cat:"mall",en:"Canal City Hakata",zh:"博多運河城",jp:"キャナルシティ博多",kw:"canal city hakata fukuoka",feeType:"pre",fee:2.25,feeMin:1.5,feeMax:3,extraPre:0.32,src:"reported",discEn:"—",discZh:"—",noteEn:"PIE range 1.5–3% of pre-tax plus payout 0.28–0.36%",noteZh:"PIE 費率未稅價 1.5–3% 加提領費 0.28–0.36%"},
     {id:"ana",cat:"duty",en:"ANA Duty Free Shop (airport)",zh:"ANA 機場免稅店",jp:"ANA DUTY FREE SHOP",kw:"ana duty free narita haneda airport",feeType:"tax",fee:0,src:"reported",discEn:"5% coupon (tobacco, alcohol, cosmetics)",discZh:"5% 優惠券（菸酒化妝品）",noteEn:"Duty-free price — no tax-refund procedure; shown for comparison",noteZh:"免稅價販售，無退稅流程；列出供比較"},
     {id:"fasola",cat:"duty",en:"FaSoLa Duty Free (Narita)",zh:"FaSoLa 免稅店（成田）",jp:"Fa-So-La",kw:"fasola duty free narita airport",feeType:"tax",fee:0,src:"reported",discEn:"—",discZh:"—",noteEn:"Duty-free price — no tax-refund procedure; shown for comparison",noteZh:"免稅價販售，無退稅流程；列出供比較"}
   ];
@@ -1930,6 +1971,254 @@
     ana:{n:"Toko Bebas Bea ANA (bandara)",d:"Kupon 5% (tembakau, alkohol, kosmetik)",t:"Harga bebas bea — tanpa prosedur pengembalian pajak; ditampilkan untuk perbandingan"},
     fasola:{n:"Bebas Bea FaSoLa (Narita)",t:"Harga bebas bea — tanpa prosedur pengembalian pajak; ditampilkan untuk perbandingan"}
   };
+
+  /* 2026-12-13 database expansion: names/notes for new stores and corrected rows */
+  Object.assign(STORE_L10N.cn,{
+    isetan:{t:"收手续费但未公布费率；1.55% 是旧制费率，现公开资料约未税价 1.55–2.3%"},
+    hankyu:{t:"级距式：未税满 ¥100 万 2.1%、¥300 万 1.8%、逾 ¥1,000 万 1.6%；官方未公布费率"},
+    hanshin:{t:"未公布费率；部分页面的 1.55% 是旧制残留文字"},
+    seibu:{t:"会收手续费，未公布费率；旅客回报约未税价 1.55–3%"},
+    lumine:{t:"仅适用退税柜台店家"},
+    keio:{t:"退税机构为 Global Blue（官方确认）；费率为公开资料"},
+    matsukiyo:{t:"官方券页：自退税额扣除 3.3%（含税）手续费"},
+    cocokara:{t:"与松本清同一官方说明：退税额 3.3%"},
+    sundrug:{t:"J-TaxRefund 路线 0%；部分分店为 Global Blue 未税价 1.56%，请看收据 QR"},
+    sugi:{t:"官方 FAQ：2026/12/1 起退税手续费免费（原每笔 ¥160）"},
+    cosmos:{t:"资料互相矛盾：一处称 0%，其他来源称未公布"},
+    loft:{t:"部分分店提供退税；官网未公布手续费率"},
+    shimamura:{t:"未税价 1–2.5%，依分店而定"},
+    montbell:{t:"未税价 2–3% 加 PIE 提现费 0.28–0.36%；商场内门店依商场费率"},
+    mitsui:{t:"另加 PIE 提现费未税价 0.28–0.36%（试算已含）"},
+    lalaport:{t:"另加 PIE 提现费未税价 0.28–0.36%（试算已含）"},
+    shibuya109:{t:"资料矛盾（未税价 1.55% 与 2.25% 两说）加 PIE 提现费 0.28–0.36%"},
+    grandfront:{t:"官方指南：未税价 1.5% 加手续费的消费税，再加汇款费退税额 5%（＋税）"},
+    aeon:{t:"依店家而定，公开资料的未税价 1.5% 非全馆统一；机构依地区而异"},
+    kintetsu:{n:"阿倍野 Harukas 近铁本店",t:"近铁全店公开资料；官方未公布费率"},
+    bestdenki:{n:"Best Denki",t:"山田电机体系，顾客免手续费"},
+    apple:{n:"Apple Store 日本",t:"2022 年起不提供退税，可改在 Bic Camera／山田电机买"},
+    welcia:{n:"Welcia 药妆",t:"JPrefund 提现费可能另计"},
+    ainz:{n:"Ainz & Tulpe",t:"单笔回报资料；商场内分店可能不同"},
+    kokumin:{n:"国民药妆"},
+    tomods:{n:"Tomod's 药妆"},
+    eleven:{n:"Drug Eleven",t:"以九州为主的药妆连锁"},
+    abcmart:{n:"ABC-MART",t:"部分分店提供；商场内分店可能不同"},
+    onitsuka:{n:"鬼冢虎",t:"约 2%；百货专柜依百货费率"},
+    workman:{n:"Workman"},
+    pokemon:{n:"宝可梦中心",t:"约 1.5%；部分分店提供"},
+    itoyokado:{n:"伊藤洋华堂"},
+    lawson:{n:"Lawson 罗森",t:"官方费率退税额 16.5%；仅指定分店，须持护照，180 天内申请"},
+    surugaya:{n:"骏河屋",t:"依机构约未税价 1.5% 或 4%，请看店内标示"},
+    nintendo:{n:"任天堂直营店 Nintendo TOKYO",t:"不提供退税（涩谷 PARCO 名单）；隔壁宝可梦中心有退税"},
+    daiso:{n:"大创／Seria／Can Do",t:"百元店原则上不提供退税"},
+    ichibangai:{n:"东京车站一番街",t:"仅旅客回报资料"},
+    amu:{n:"AMU PLAZA",t:"JR 九州车站商场（博多等）"},
+    tokyuplaza:{n:"东急 Plaza",t:"PIE 费率未税价 1.5–3% 加提现费 0.28–0.36%"},
+    divercity:{n:"DiverCity Tokyo Plaza",t:"PIE 费率未税价 1.5–3% 加提现费 0.28–0.36%"},
+    canalcity:{n:"博多运河城",t:"PIE 费率未税价 1.5–3% 加提现费 0.28–0.36%"}
+  });
+  Object.assign(STORE_L10N.ko,{
+    isetan:{t:"수수료는 있으나 요율 미공개. 1.55%는 구제도 요율이며 현재 공개 자료는 세전 가격의 1.55–2.3%"},
+    hankyu:{t:"단계식: 세전 ¥100만 이상 2.1%, ¥300만 이상 1.8%, ¥1,000만 초과 1.6%. 공식 요율 미공개"},
+    hanshin:{t:"요율 미공개. 일부 페이지의 1.55%는 구제도 잔재"},
+    seibu:{t:"수수료는 있으나 요율 미공개. 여행자 보고는 세전 가격의 1.55–3%"},
+    lumine:{t:"면세 카운터 점포에만 적용"},
+    keio:{t:"환급 사업자는 Global Blue(공식 확인). 요율은 공개 자료"},
+    matsukiyo:{t:"공식 쿠폰 안내: 환급액에서 3.3%(세금 포함) 수수료 차감"},
+    cocokara:{t:"마쓰모토 키요시와 같은 공식 안내: 환급액의 3.3%"},
+    sundrug:{t:"J-TaxRefund 경로는 0%. 일부 점포는 Global Blue 세전 가격의 1.56% — 영수증 QR 확인"},
+    sugi:{t:"공식 FAQ: 2026/12/1부터 환급 수수료 무료 (기존 건당 ¥160)"},
+    cosmos:{t:"자료가 엇갈림: 한곳은 0%, 다른 출처는 미공개"},
+    loft:{t:"일부 점포에서 면세 가능. 공식 페이지는 수수료율 미공개"},
+    shimamura:{t:"세전 가격의 1–2.5%, 점포마다 다름"},
+    montbell:{t:"세전 가격의 2–3% + PIE 출금 수수료 0.28–0.36%. 몰 내 점포는 몰 요율 적용"},
+    mitsui:{t:"PIE 출금 수수료 세전 가격의 0.28–0.36% 추가 (추정에 포함)"},
+    lalaport:{t:"PIE 출금 수수료 세전 가격의 0.28–0.36% 추가 (추정에 포함)"},
+    shibuya109:{t:"자료 충돌(세전 가격의 1.55% vs 2.25%) + PIE 출금 수수료 0.28–0.36%"},
+    grandfront:{t:"공식 가이드: 세전 가격의 1.5% + 수수료에 대한 소비세 + 송금 수수료 환급액의 5%(+세금)"},
+    aeon:{t:"점포마다 다름. 공개 자료의 세전 1.5%는 몰 전체 요율이 아님. 사업자는 지역마다 다름"},
+    kintetsu:{n:"아베노 하루카스 긴테쓰 본점",t:"긴테쓰 전점 공개 자료. 공식 요율 미공개"},
+    bestdenki:{n:"베스트 덴키",t:"야마다덴키 체계, 고객 수수료 없음"},
+    apple:{n:"Apple Store 일본",t:"2022년부터 면세 쇼핑 없음 — 빅카메라/야마다덴키에서 구매하세요"},
+    welcia:{n:"웰시아",t:"JPrefund 출금 수수료가 추가될 수 있음"},
+    ainz:{n:"아인즈&토르페",t:"단일 거래 보고. 몰 내 점포는 다를 수 있음"},
+    kokumin:{n:"코쿠민 드럭"},
+    tomods:{n:"토모즈"},
+    eleven:{n:"드럭 일레븐",t:"규슈 중심 약국 체인"},
+    abcmart:{n:"ABC마트",t:"일부 점포만. 몰 내 점포는 다를 수 있음"},
+    onitsuka:{n:"오니츠카 타이거",t:"약 2%. 백화점 매장은 백화점 요율 적용"},
+    workman:{n:"워크맨"},
+    pokemon:{n:"포켓몬 센터",t:"약 1.5%. 일부 점포만"},
+    itoyokado:{n:"이토요카도"},
+    lawson:{n:"로손",t:"공식 요율 환급액의 16.5%. 지정 점포만, 여권 필요, 180일 이내 신청"},
+    surugaya:{n:"스루가야",t:"사업자에 따라 세전 가격의 약 1.5% 또는 4% — 매장 안내 확인"},
+    nintendo:{n:"닌텐도 TOKYO",t:"면세 불가(시부야 PARCO 목록). 옆 포켓몬 센터는 가능"},
+    daiso:{n:"다이소/세리아/캔두",t:"100엔 숍은 원칙적으로 면세 쇼핑 없음"},
+    ichibangai:{n:"도쿄역 이치반가이",t:"여행자 보고 자료뿐"},
+    amu:{n:"아뮤 플라자",t:"JR 규슈 역 몰 (하카타 등)"},
+    tokyuplaza:{n:"도큐 플라자",t:"PIE 요율 세전 가격의 1.5–3% + 출금 수수료 0.28–0.36%"},
+    divercity:{n:"다이버시티 도쿄 플라자",t:"PIE 요율 세전 가격의 1.5–3% + 출금 수수료 0.28–0.36%"},
+    canalcity:{n:"캐널시티 하카타",t:"PIE 요율 세전 가격의 1.5–3% + 출금 수수료 0.28–0.36%"}
+  });
+  Object.assign(STORE_L10N.ja,{
+    isetan:{t:"手数料はかかりますが料率は未公表。1.55％は旧制度の料率で、現在の公開情報は税抜価格の1.55–2.3％"},
+    hankyu:{t:"段階制：税抜¥100万以上2.1％、¥300万以上1.8％、¥1,000万超1.6％。公式料率は未公表"},
+    hanshin:{t:"料率未公表。一部ページの1.55％は旧制度の残存表記"},
+    seibu:{t:"手数料はかかりますが料率は未公表。旅行者報告では税抜価格の1.55–3％"},
+    lumine:{t:"免税カウンター店舗のみ"},
+    keio:{t:"還付事業者はGlobal Blue（公式確認）。料率は公開情報"},
+    matsukiyo:{t:"公式クーポン案内：還付額から3.3％（税込）の手数料を差引"},
+    cocokara:{t:"マツモトキヨシと同じ公式案内：還付額の3.3％"},
+    sundrug:{t:"J-TaxRefund経由は0％。一部店舗はGlobal Blueで税抜価格の1.56％ — レシートのQRを確認"},
+    sugi:{t:"公式FAQ：2026/12/1から還付手数料は無料（従来は1件¥160）"},
+    cosmos:{t:"情報が矛盾：一部は0％、他は未公表"},
+    loft:{t:"一部店舗で免税対応。公式ページは手数料率を公表していません"},
+    shimamura:{t:"税抜価格の1–2.5％、店舗により異なります"},
+    montbell:{t:"税抜価格の2–3％＋PIE出金手数料0.28–0.36％。モール内店舗はモールの料率"},
+    mitsui:{t:"PIE出金手数料 税抜価格の0.28–0.36％が追加（試算に含む）"},
+    lalaport:{t:"PIE出金手数料 税抜価格の0.28–0.36％が追加（試算に含む）"},
+    shibuya109:{t:"情報が矛盾（税抜価格の1.55％と2.25％）＋PIE出金手数料0.28–0.36％"},
+    grandfront:{t:"公式ガイド：税抜価格の1.5％＋手数料への消費税＋送金手数料 還付額の5％（＋税）"},
+    aeon:{t:"店舗により異なります。公開情報の税抜1.5％はモール全体の料率ではありません。事業者は地域により異なります"},
+    kintetsu:{t:"近鉄全店の公開情報。公式料率は未公表"},
+    bestdenki:{t:"ヤマダデンキの仕組みで顧客負担なし"},
+    apple:{t:"2022年から免税販売なし — ビックカメラ／ヤマダデンキで購入を"},
+    welcia:{t:"JPrefundの出金手数料が追加される場合があります"},
+    ainz:{t:"単一取引の報告。モール内店舗は異なる場合があります"},
+    eleven:{t:"九州中心のドラッグストアチェーン"},
+    abcmart:{t:"一部店舗のみ。モール内店舗は異なる場合があります"},
+    onitsuka:{t:"約2％。百貨店内店舗は百貨店の料率"},
+    pokemon:{t:"約1.5％。一部店舗のみ"},
+    lawson:{t:"公式料率 還付額の16.5％。対象店舗のみ、パスポート必須、180日以内に申請"},
+    surugaya:{t:"事業者により税抜価格の約1.5％または4％ — 店内表示を確認"},
+    nintendo:{t:"免税対象外（渋谷PARCOのリスト）。隣のポケモンセンターは対象"},
+    daiso:{t:"100円ショップは原則として免税販売なし"},
+    ichibangai:{t:"旅行者報告のみ"},
+    amu:{t:"JR九州の駅ビル（博多など）"},
+    tokyuplaza:{t:"PIE料率 税抜価格の1.5–3％＋出金手数料0.28–0.36％"},
+    divercity:{t:"PIE料率 税抜価格の1.5–3％＋出金手数料0.28–0.36％"},
+    canalcity:{t:"PIE料率 税抜価格の1.5–3％＋出金手数料0.28–0.36％"}
+  });
+  Object.assign(STORE_L10N.th,{
+    isetan:{t:"เก็บค่าธรรมเนียม ไม่เปิดเผยอัตรา 1.55% เป็นอัตราเดิม ข้อมูลสาธารณะปัจจุบัน 1.55–2.3% ของราคาก่อนภาษี"},
+    hankyu:{t:"แบบขั้นบันได: ก่อนภาษี ¥1 ล้าน 2.1%, ¥3 ล้าน 1.8%, เกิน ¥10 ล้าน 1.6% อัตราทางการไม่เปิดเผย"},
+    hanshin:{t:"ไม่เปิดเผยอัตรา 1.55% ในบางหน้าเป็นข้อความระบบเดิม"},
+    seibu:{t:"เก็บค่าธรรมเนียม ไม่เปิดเผยอัตรา รายงานนักเดินทาง 1.55–3% ของราคาก่อนภาษี"},
+    lumine:{t:"เฉพาะร้านที่เคาน์เตอร์ปลอดภาษี"},
+    keio:{t:"ผู้ให้บริการคือ Global Blue (ทางการยืนยัน) อัตราจากข้อมูลสาธารณะ"},
+    matsukiyo:{t:"คูปองทางการ: หัก 3.3% (รวมภาษี) จากเงินคืน"},
+    cocokara:{t:"ประกาศทางการเดียวกับมัตสึโมโตะ คิโยชิ: 3.3% ของเงินคืน"},
+    sundrug:{t:"ผ่าน J-TaxRefund 0% บางสาขาใช้ Global Blue 1.56% ของราคาก่อนภาษี — ตรวจ QR ใบเสร็จ"},
+    sugi:{t:"FAQ ทางการ: ค่าธรรมเนียมคืนภาษีฟรีตั้งแต่ 1 ธ.ค. 2026 (เดิม ¥160/ใบเสร็จ)"},
+    cosmos:{t:"ข้อมูลขัดกัน: แหล่งหนึ่งว่า 0% แหล่งอื่นว่าไม่เปิดเผย"},
+    loft:{t:"ปลอดภาษีที่บางสาขา หน้าเว็บทางการไม่เปิดเผยอัตรา"},
+    shimamura:{t:"1–2.5% ของราคาก่อนภาษี ต่างกันตามร้าน"},
+    montbell:{t:"2–3% ของราคาก่อนภาษี บวกค่าถอน PIE 0.28–0.36% สาขาในห้างตามอัตราห้าง"},
+    mitsui:{t:"บวกค่าถอน PIE 0.28–0.36% ของราคาก่อนภาษี (รวมในประมาณการ)"},
+    lalaport:{t:"บวกค่าถอน PIE 0.28–0.36% ของราคาก่อนภาษี (รวมในประมาณการ)"},
+    shibuya109:{t:"ข้อมูลขัดกัน (1.55% กับ 2.25% ของราคาก่อนภาษี) บวกค่าถอน PIE 0.28–0.36%"},
+    grandfront:{t:"คู่มือทางการ: 1.5% ของราคาก่อนภาษี บวกภาษีบนค่าธรรมเนียม บวกค่าโอน 5% ของเงินคืน (+ภาษี)"},
+    aeon:{t:"ต่างกันตามร้าน 1.5% ที่รายงานไม่ใช่ทั้งห้าง ผู้ให้บริการต่างกันตามภูมิภาค"},
+    kintetsu:{n:"อาเบโนะ ฮารุคัส คินเท็ตสึ",t:"ตัวเลขรายงานทั้งเครือคินเท็ตสึ อัตราทางการไม่เปิดเผย"},
+    bestdenki:{n:"เบสต์ เด็นกิ",t:"ระบบยามาดะ: ลูกค้าไม่มีค่าธรรมเนียม"},
+    apple:{n:"Apple Store ญี่ปุ่น",t:"ไม่มีช้อปปิ้งปลอดภาษีตั้งแต่ปี 2022 — ซื้อผ่านบิ๊กคาเมร่า/ยามาดะแทน"},
+    welcia:{n:"เวลเซีย",t:"ค่าถอน JPrefund อาจคิดเพิ่ม"},
+    ainz:{n:"Ainz & Tulpe",t:"รายงานธุรกรรมเดียว สาขาในห้างอาจต่างกัน"},
+    kokumin:{n:"โคคุมิน ดรัก"},
+    tomods:{n:"โทโมดส์"},
+    eleven:{n:"ดรัก อีเลฟเว่น",t:"เครือร้านยาเน้นคิวชู"},
+    abcmart:{n:"ABC-MART",t:"เฉพาะบางสาขา สาขาในห้างอาจต่างกัน"},
+    onitsuka:{n:"โอนิซึกะ ไทเกอร์",t:"ราว 2% เคาน์เตอร์ในห้างตามอัตราห้าง"},
+    workman:{n:"เวิร์กแมน"},
+    pokemon:{n:"โปเกมอน เซ็นเตอร์",t:"ราว 1.5% เฉพาะบางสาขา"},
+    itoyokado:{n:"อิโตะ-โยคาโด"},
+    lawson:{n:"ลอว์สัน",t:"ทางการ 16.5% ของภาษี เฉพาะสาขาที่กำหนด ต้องใช้พาสปอร์ต ยื่นภายใน 180 วัน"},
+    surugaya:{n:"สึรุงายะ",t:"ราว 1.5% หรือ 4% ของราคาก่อนภาษีตามผู้ให้บริการ — ดูป้ายในร้าน"},
+    nintendo:{n:"Nintendo TOKYO",t:"ไม่มีสิทธิ์ปลอดภาษี (รายการชิบูย่า PARCO) โปเกมอนเซ็นเตอร์ข้าง ๆ มีสิทธิ์"},
+    daiso:{n:"ไดโซะ / เซเรีย / แคนดู",t:"ร้าน 100 เยนโดยทั่วไปไม่มีช้อปปิ้งปลอดภาษี"},
+    ichibangai:{n:"โตเกียวสเตชั่น อิจิบังไก",t:"ตัวเลขจากรายงานนักเดินทางเท่านั้น"},
+    amu:{n:"AMU Plaza",t:"ห้างสถานี JR คิวชู (ฮากาตะ ฯลฯ)"},
+    tokyuplaza:{n:"โทคิว พลาซ่า",t:"ช่วง PIE 1.5–3% ของราคาก่อนภาษี บวกค่าถอน 0.28–0.36%"},
+    divercity:{n:"ไดเวอร์ซิตี้ โตเกียว พลาซ่า",t:"ช่วง PIE 1.5–3% ของราคาก่อนภาษี บวกค่าถอน 0.28–0.36%"},
+    canalcity:{n:"คาแนลซิตี้ ฮากาตะ",t:"ช่วง PIE 1.5–3% ของราคาก่อนภาษี บวกค่าถอน 0.28–0.36%"}
+  });
+  Object.assign(STORE_L10N.vi,{
+    isetan:{t:"Có thu phí, không công bố mức phí; 1,55% là mức của hệ thống cũ, số liệu công khai nay 1,55–2,3% giá trước thuế"},
+    hankyu:{t:"Theo bậc: trước thuế ¥1 triệu 2,1%, ¥3 triệu 1,8%, trên ¥10 triệu 1,6%; mức chính thức không công bố"},
+    hanshin:{t:"Không công bố mức phí; 1,55% trên một số trang là chữ của hệ thống cũ"},
+    seibu:{t:"Có thu phí, không công bố mức phí; du khách báo 1,55–3% giá trước thuế"},
+    lumine:{t:"Chỉ cửa hàng tại quầy miễn thuế"},
+    keio:{t:"Đơn vị vận hành là Global Blue (chính thức); mức phí từ số liệu công khai"},
+    matsukiyo:{t:"Phiếu chính thức: trừ 3,3% (đã gồm thuế) từ tiền hoàn"},
+    cocokara:{t:"Cùng thông báo chính thức với Matsumoto Kiyoshi: 3,3% tiền hoàn"},
+    sundrug:{t:"Qua J-TaxRefund 0%; một số cửa hàng dùng Global Blue 1,56% giá trước thuế — kiểm tra QR hóa đơn"},
+    sugi:{t:"FAQ chính thức: miễn phí hoàn thuế từ 1/12/2026 (trước là ¥160/hóa đơn)"},
+    cosmos:{t:"Số liệu mâu thuẫn — một nguồn nói 0%, nơi khác nói không công bố"},
+    loft:{t:"Miễn thuế tại một số cửa hàng; trang chính thức không công bố mức phí"},
+    shimamura:{t:"1–2,5% giá trước thuế, tùy cửa hàng"},
+    montbell:{t:"2–3% giá trước thuế cộng phí rút PIE 0,28–0,36%; chi nhánh trong trung tâm theo mức của trung tâm"},
+    mitsui:{t:"Cộng phí rút PIE 0,28–0,36% giá trước thuế (đã gồm trong ước tính)"},
+    lalaport:{t:"Cộng phí rút PIE 0,28–0,36% giá trước thuế (đã gồm trong ước tính)"},
+    shibuya109:{t:"Số liệu mâu thuẫn (1,55% so với 2,25% giá trước thuế) cộng phí rút PIE 0,28–0,36%"},
+    grandfront:{t:"Hướng dẫn chính thức: 1,5% giá trước thuế cộng thuế trên phí, cộng phí chuyển 5% tiền hoàn (+thuế)"},
+    aeon:{t:"Tùy cửa hàng — 1,5% công khai không áp dụng toàn trung tâm; đơn vị vận hành tùy khu vực"},
+    kintetsu:{t:"Số liệu công khai toàn chuỗi Kintetsu; mức chính thức không công bố"},
+    bestdenki:{t:"Hệ thống Yamada: khách không mất phí"},
+    apple:{n:"Apple Store Nhật Bản",t:"Không mua sắm miễn thuế từ 2022 — mua qua Bic Camera / Yamada thay thế"},
+    welcia:{t:"Phí rút JPrefund có thể tính thêm"},
+    ainz:{t:"Báo cáo một giao dịch; cửa hàng trong trung tâm có thể khác"},
+    eleven:{t:"Chuỗi nhà thuốc tập trung ở Kyushu"},
+    abcmart:{t:"Chỉ một số cửa hàng; chi nhánh trong trung tâm có thể khác"},
+    onitsuka:{t:"Khoảng 2%; quầy trong trung tâm thương mại theo mức của trung tâm"},
+    pokemon:{t:"Khoảng 1,5%; chỉ một số cửa hàng"},
+    lawson:{t:"Chính thức 16,5% tiền thuế; chỉ cửa hàng được liệt kê, cần hộ chiếu, nộp trong 180 ngày"},
+    surugaya:{t:"Khoảng 1,5% hoặc 4% giá trước thuế tùy đơn vị vận hành — xem bảng trong cửa hàng"},
+    nintendo:{t:"Không đủ điều kiện miễn thuế (danh sách Shibuya PARCO); Pokémon Center bên cạnh thì có"},
+    daiso:{t:"Chuỗi 100 yên thường không có mua sắm miễn thuế"},
+    ichibangai:{t:"Chỉ là số liệu du khách báo cáo"},
+    amu:{t:"Trung tâm ga JR Kyushu (Hakata v.v.)"},
+    tokyuplaza:{t:"Khoảng PIE 1,5–3% giá trước thuế cộng phí rút 0,28–0,36%"},
+    divercity:{t:"Khoảng PIE 1,5–3% giá trước thuế cộng phí rút 0,28–0,36%"},
+    canalcity:{t:"Khoảng PIE 1,5–3% giá trước thuế cộng phí rút 0,28–0,36%"}
+  });
+  Object.assign(STORE_L10N.id,{
+    isetan:{t:"Biaya dikenakan, tarif tidak dipublikasikan; 1,55% adalah tarif sistem lama, data publik kini 1,55–2,3% harga sebelum pajak"},
+    hankyu:{t:"Bertingkat: sebelum pajak ¥1 juta 2,1%, ¥3 juta 1,8%, di atas ¥10 juta 1,6%; tarif resmi tidak dipublikasikan"},
+    hanshin:{t:"Tarif tidak dipublikasikan; 1,55% di beberapa halaman adalah teks sistem lama"},
+    seibu:{t:"Biaya dikenakan, tarif tidak dipublikasikan; laporan wisatawan 1,55–3% harga sebelum pajak"},
+    lumine:{t:"Hanya toko di konter bebas pajak"},
+    keio:{t:"Operatornya Global Blue (resmi); tarif dari data publik"},
+    matsukiyo:{t:"Kupon resmi: 3,3% (termasuk pajak) dipotong dari pengembalian"},
+    cocokara:{t:"Pengumuman resmi yang sama dengan Matsumoto Kiyoshi: 3,3% dari pengembalian"},
+    sundrug:{t:"Lewat J-TaxRefund 0%; sebagian toko memakai Global Blue 1,56% harga sebelum pajak — periksa QR struk"},
+    sugi:{t:"FAQ resmi: biaya pengembalian gratis sejak 1 Des 2026 (sebelumnya ¥160/struk)"},
+    cosmos:{t:"Data bertentangan — satu sumber menyebut 0%, sumber lain tidak dipublikasikan"},
+    loft:{t:"Bebas pajak di toko tertentu; halaman resmi tidak mempublikasikan tarif"},
+    shimamura:{t:"1–2,5% harga sebelum pajak, bervariasi menurut toko"},
+    montbell:{t:"2–3% harga sebelum pajak ditambah biaya penarikan PIE 0,28–0,36%; lokasi mal mengikuti gedung"},
+    mitsui:{t:"Ditambah biaya penarikan PIE 0,28–0,36% harga sebelum pajak (termasuk dalam perkiraan)"},
+    lalaport:{t:"Ditambah biaya penarikan PIE 0,28–0,36% harga sebelum pajak (termasuk dalam perkiraan)"},
+    shibuya109:{t:"Data bertentangan (1,55% vs 2,25% harga sebelum pajak) ditambah biaya penarikan PIE 0,28–0,36%"},
+    grandfront:{t:"Panduan resmi: 1,5% harga sebelum pajak ditambah pajak atas biaya, ditambah biaya kirim 5% pengembalian (+pajak)"},
+    aeon:{t:"Bervariasi menurut penyewa — 1,5% yang dilaporkan bukan untuk seluruh mal; operator berbeda menurut wilayah"},
+    kintetsu:{t:"Angka publik seluruh jaringan Kintetsu; tarif resmi tidak dipublikasikan"},
+    bestdenki:{t:"Skema Yamada: tanpa biaya bagi pelanggan"},
+    apple:{n:"Apple Store Jepang",t:"Tanpa belanja bebas pajak sejak 2022 — beli lewat Bic Camera / Yamada"},
+    welcia:{t:"Biaya penarikan JPrefund dapat ditambahkan"},
+    ainz:{t:"Laporan satu transaksi; toko di mal dapat berbeda"},
+    eleven:{t:"Jaringan apotek berpusat di Kyushu"},
+    abcmart:{t:"Hanya toko tertentu; lokasi mal dapat berbeda"},
+    onitsuka:{t:"Sekitar 2%; konter department store mengikuti gedung"},
+    pokemon:{t:"Sekitar 1,5%; hanya toko tertentu"},
+    lawson:{t:"Resmi 16,5% dari pajak; hanya toko terdaftar, wajib paspor, ajukan dalam 180 hari"},
+    surugaya:{t:"Sekitar 1,5% atau 4% harga sebelum pajak tergantung operator — periksa papan di toko"},
+    nintendo:{t:"Tidak memenuhi syarat bebas pajak (daftar Shibuya PARCO); Pokémon Center di sebelahnya bisa"},
+    daiso:{t:"Jaringan 100 yen umumnya tidak menawarkan belanja bebas pajak"},
+    ichibangai:{t:"Hanya angka laporan wisatawan"},
+    amu:{t:"Mal stasiun JR Kyushu (Hakata dll.)"},
+    tokyuplaza:{t:"Kisaran PIE 1,5–3% harga sebelum pajak ditambah biaya penarikan 0,28–0,36%"},
+    divercity:{t:"Kisaran PIE 1,5–3% harga sebelum pajak ditambah biaya penarikan 0,28–0,36%"},
+    canalcity:{t:"Kisaran PIE 1,5–3% harga sebelum pajak ditambah biaya penarikan 0,28–0,36%"}
+  });
   function getStore(){ for(var i=0;i<STORES.length;i++) if(STORES[i].id===state.storeId) return STORES[i]; return null; }
   function storeLoc(st){ var m = STORE_L10N[state.lang]; return (m && m[st.id]) || {}; }
   function storeName(st){
@@ -1942,6 +2231,9 @@
   }
   function feeLabel(st){
     var t = I18N[state.lang];
+    if(st.feeType==="none") return t.feeNoTaxFree;
+    if(st.id==="grandfront") return t.gfLabel;
+    if(st.feeMin!==undefined) return st.feeMin+"–"+st.feeMax+"% "+t.feeOfPre+" ("+t.feeMid+")";
     if(st.feeType==="unknown") return t.feeUnknown;
     if(st.fee===0) return t.feeZero;
     if(st.feeType==="fixed") return "¥"+st.fee+t.feePerReceipt;
@@ -1951,6 +2243,9 @@
   }
   function feeBadge(st){
     var t = I18N[state.lang];
+    if(st.feeType==="none") return {main:"✕",sub:t.badgeNoTaxFree,cls:"unknown"};
+    if(st.id==="grandfront") return {main:"1.5%+5%",sub:t.badgePre,cls:""};
+    if(st.feeMin!==undefined) return {main:st.feeMin+"–"+st.feeMax+"%",sub:t.badgePre,cls:""};
     if(st.feeType==="unknown") return {main:"—",sub:t.badgeUnknown,cls:"unknown"};
     if(st.fee===0) return {main:"0%",sub:t.badgeNoFee,cls:"zero"};
     if(st.feeType==="fixed") return {main:"¥"+st.fee,sub:t.badgeFlat,cls:""};
@@ -1959,6 +2254,7 @@
     return {main:st.fee+"%",sub:t.badgeIncl,cls:""};
   }
   function equivTaxPct(st, taxApprox){
+    if(st.feeType==="none") return 1000;
     if(st.feeType==="unknown") return 999;
     if(st.feeType==="tax") return st.fee;
     if(st.feeType==="pre") return st.fee*10;
@@ -1966,7 +2262,12 @@
     return st.fee/Math.max(taxApprox||1000,1)*100;
   }
   function storeFeeAmt(st, incl, pre, tax){
-    if(!st || st.feeType==="unknown") return null;
+    if(!st || st.feeType==="unknown" || st.feeType==="none") return null;
+    if(st.id==="grandfront") return Math.min(pre*0.0165 + tax*0.055, tax);
+    if(st.id==="hankyu"){
+      var hr = pre>10000000 ? 1.6 : pre>=3000000 ? 1.8 : pre>=1000000 ? 2.1 : 2.3;
+      return Math.min(pre*hr/100, tax);
+    }
     var amt;
     if(st.feeType==="tax"){
       var rate = st.fee;
@@ -1975,6 +2276,7 @@
     } else if(st.feeType==="pre") amt = pre*st.fee/100;
     else if(st.feeType==="incl") amt = incl*st.fee/100;
     else amt = st.fee;
+    if(st.extraPre) amt += pre*st.extraPre/100;
     return Math.min(amt, tax);
   }
   function renderStores(){
@@ -2011,12 +2313,13 @@
           state.storeId = state.storeId===btn.getAttribute("data-store") ? null : btn.getAttribute("data-store");
           renderStores(); calc();
           var pickedNow = getStore();
-          if(!pickedNow || pickedNow.feeType!=="unknown") $("storePick").open = false;
+          if(!pickedNow || (pickedNow.feeType!=="unknown" && pickedNow.feeType!=="none")) $("storePick").open = false;
         });
       });
     }
     var st = getStore();
     $("storePicked").textContent = !st ? t.storeNone
+      : st.feeType==="none" ? t.storeNoTaxFree(storeName(st))
       : st.feeType==="unknown" ? t.storeUnknown(storeName(st))
       : t.storePicked(storeName(st), feeLabel(st));
     var u = UI[state.lang] || UI.en;
