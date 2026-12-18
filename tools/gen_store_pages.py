@@ -243,6 +243,54 @@ ADDR_T = {
 "id": dict(addr_h="Toko perwakilan", addr_note="Hanya toko perwakilan. Cabang lain mungkin memakai tarif sama; pemberitahuan di toko yang berlaku.", maps="Buka di Google Maps →", official="Situs resmi →", taxfree="Panduan bebas pajak resmi →"),
 }
 
+# Refund operator / app info for hot stores (query demand 2026-12-18).
+# Sources: store-fee-research-2026-12-13.md; Don Quijote=J-TaxRefund and
+# Takashimaya=Global Blue (reported, official page does not name operator)
+# verified via public guides 2026-12-18.
+OPERATORS = {
+  "workman": ("JPrefund (Smart Detax)", "jprefund"),
+  "aeon": ("Planet (Global Tax Free) / JPrefund", "varies"),
+  "donki": ("J-TaxRefund (J&J Tax Free)", "jtax"),
+  "takashimaya": ("Global Blue", "globalblue"),
+  "uniqlo": ("J-TaxRefund (J&J Tax Free)", "jtax"),
+  "shimamura": ("JPrefund (Smart Detax)", "jprefund"),
+  "daikoku": ("J-TaxRefund (J&J Tax Free)", "jtax"),
+}
+OP_T = {
+"en": dict(h="Refund company / app", jtax="Refunds are handled by <strong>{op}</strong>. There is no app to install: scan the QR code on your receipt, register your passport and refund method on the operator website within 180 days of purchase. Registering on another company's site will not work. Payout to card or mobile payment; airport cash carries an extra operator fee.",
+ jprefund="Refunds are handled by <strong>{op}</strong> (publicly reported). Scan the QR code on your receipt and register on the operator website within 200 days of purchase; no separate store app is needed. Remittance to cards/apps may carry an extra fee on top of the store fee above.",
+ globalblue="Refunds are handled by <strong>{op}</strong> (publicly reported; the store's official page does not name the operator). Register at the tax-free counter on the day of purchase, with a card in the same name as your passport, and follow the QR/email instructions on your refund document. The fee deducted is printed on that document.",
+ varies="The refund operator <strong>varies by store and tenant</strong> — publicly reported as Planet (Global Tax Free) in some regions (e.g. Okinawa), with some tenants on JPrefund. There is no single AEON tax refund app: scan the QR code on your receipt and register with the operator named there. The reported 1.5% of pre-tax fee is not mall-wide."),
+"zh-tw": dict(h="退稅公司／App", jtax="退稅由 <strong>{op}</strong> 處理。沒有 App 要裝：掃收據上的 QR code，在業者網站登記護照與退款方式，須在購買後 180 天內完成。在別家退稅公司網站登記會無法處理。退款可入卡或行動支付；機場領現金另收業者費用。",
+ jprefund="退稅由 <strong>{op}</strong> 處理（公開資料）。掃收據 QR code，在業者網站登記，須在購買後 200 天內完成，不需另裝店家 App。匯到卡片／App 可能另收匯款費，疊加在上表手續費之上。",
+ globalblue="退稅由 <strong>{op}</strong> 處理（公開資料；店家官方頁未寫業者名稱）。購物當天先到免稅櫃台登記，卡片姓名須與護照相同，再依退款文件上的 QR／Email 指示操作，扣除金額會印在文件上。",
+ varies="退稅業者<strong>依分店與專櫃而異</strong>：公開資料顯示部分地區（如沖繩）為 Planet (Global Tax Free)，部分專櫃為 JPrefund。沒有統一的 AEON 退稅 App：掃收據 QR code，向收據上寫明的業者登記即可。公開資料的未稅價 1.5% 非全館統一。"),
+"zh-cn": dict(h="退税公司／App", jtax="退税由 <strong>{op}</strong> 处理。没有 App 要装：扫描收据上的 QR code，在机构网站登记护照与退款方式，须在购买后 180 天内完成。在别家退税公司网站登记将无法处理。退款可入卡或移动支付；机场领现金另收机构费用。",
+ jprefund="退税由 <strong>{op}</strong> 处理（公开资料）。扫描收据 QR code，在机构网站登记，须在购买后 200 天内完成，无需另装商家 App。汇到卡片／App 可能另收汇款费，叠加在上表手续费之上。",
+ globalblue="退税由 <strong>{op}</strong> 处理（公开资料；商家官方页未写机构名称）。购物当天先到免税柜台登记，卡片姓名须与护照相同，再按退款文件上的 QR／Email 指示操作，扣除金额会印在文件上。",
+ varies="退税机构<strong>依分店与专柜而异</strong>：公开资料显示部分地区（如冲绳）为 Planet (Global Tax Free)，部分专柜为 JPrefund。没有统一的 AEON 退税 App：扫描收据 QR code，向收据上写明的机构登记即可。公开资料的未税价 1.5% 非全馆统一。"),
+"ko": dict(h="환급 회사 / 앱", jtax="환급은 <strong>{op}</strong>가 처리합니다. 설치할 앱은 없습니다. 영수증 QR 코드를 스캔해 사업자 웹사이트에서 여권과 환급 방법을 구매 후 180일 이내에 등록하세요. 다른 회사 사이트에 등록하면 처리되지 않습니다. 카드·모바일 결제로 지급되며 공항 현금 수령은 별도 수수료가 있습니다.",
+ jprefund="환급은 <strong>{op}</strong>가 처리합니다(공개 자료). 영수증 QR 코드를 스캔해 사업자 웹사이트에서 구매 후 200일 이내에 등록하세요. 별도 상점 앱은 필요 없습니다. 카드/앱 송금 시 위 수수료에 송금 수수료가 추가될 수 있습니다.",
+ globalblue="환급은 <strong>{op}</strong>가 처리합니다(공개 자료, 공식 페이지에는 사업자명 미표기). 구매 당일 면세 카운터에서 여권과 같은 이름의 카드로 등록하고 환급 문서의 QR/이메일 안내를 따르세요. 공제 금액은 문서에 인쇄됩니다.",
+ varies="환급 사업자는 <strong>점포와 입점 매장마다 다릅니다</strong>. 공개 자료로는 일부 지역(오키나와 등)이 Planet (Global Tax Free), 일부 매장은 JPrefund입니다. 통일된 AEON 환급 앱은 없습니다. 영수증 QR 코드를 스캔해 영수증에 적힌 사업자에 등록하세요. 세전 1.5%는 전관 통일이 아닙니다."),
+"ja": dict(h="還付事業者／アプリ", jtax="還付は <strong>{op}</strong> が行います。アプリのインストールは不要です。レシートのQRコードを読み取り、事業者サイトでパスポートと還付方法を購入後180日以内に登録してください。他社サイトでの登録では処理できません。カード・モバイル決済への支払いが可能で、空港での現金受取には別途手数料がかかります。",
+ jprefund="還付は <strong>{op}</strong> が行います（公開資料）。レシートのQRコードを読み取り、事業者サイトで購入後200日以内に登録してください。店舗アプリは不要です。カード／アプリへの送金には上記手数料に加え送金手数料がかかる場合があります。",
+ globalblue="還付は <strong>{op}</strong> が行います（公開資料。公式ページに事業者名の記載はありません）。購入当日に免税カウンターで、パスポートと同名義のカードで登録し、還付書類のQR／メール案内に従ってください。控除額は書類に印字されます。",
+ varies="還付事業者は<strong>店舗・テナントにより異なります</strong>。公開資料では一部地域（沖縄など）は Planet (Global Tax Free)、一部テナントは JPrefund です。統一のAEON還付アプリはありません。レシートのQRコードを読み取り、レシート記載の事業者に登録してください。税抜1.5%は全館統一ではありません。"),
+"th": dict(h="บริษัทคืนภาษี / แอป", jtax="การคืนภาษีดำเนินการโดย <strong>{op}</strong> ไม่มีแอปให้ติดตั้ง สแกน QR บนใบเสร็จ ลงทะเบียนหนังสือเดินทางและวิธีรับเงินบนเว็บไซต์ของผู้ให้บริการภายใน 180 วันหลังซื้อ ลงทะเบียนกับบริษัทอื่นจะใช้ไม่ได้ จ่ายเข้าบัตรหรือมือถือ รับเงินสดที่สนามบินมีค่าธรรมเนียมเพิ่ม",
+ jprefund="การคืนภาษีดำเนินการโดย <strong>{op}</strong> (ข้อมูลสาธารณะ) สแกน QR บนใบเสร็จและลงทะเบียนบนเว็บไซต์ของผู้ให้บริการภายใน 200 วันหลังซื้อ ไม่ต้องใช้แอปร้านแยก การโอนเข้าบัตร/แอปอาจมีค่าธรรมเนียมเพิ่มจากค่าธรรมเนียมข้างต้น",
+ globalblue="การคืนภาษีดำเนินการโดย <strong>{op}</strong> (ข้อมูลสาธารณะ หน้าเว็บทางการของร้านไม่ได้ระบุชื่อผู้ให้บริการ) ลงทะเบียนที่เคาน์เตอร์ปลอดภาษีในวันซื้อ ด้วยบัตรชื่อเดียวกับหนังสือเดินทาง และทำตาม QR/อีเมลในเอกสารคืนภาษี จำนวนที่หักจะพิมพ์ในเอกสาร",
+ varies="ผู้ให้บริการคืนภาษี<strong>แตกต่างกันตามสาขาและร้านค้า</strong> ข้อมูลสาธารณะระบุบางพื้นที่ (เช่น โอกินาวา) เป็น Planet (Global Tax Free) และบางร้านเป็น JPrefund ไม่มีแอปคืนภาษี AEON เดียว สแกน QR บนใบเสร็จและลงทะเบียนกับผู้ให้บริการที่ระบุในใบเสร็จ ค่าธรรมเนียม 1.5% ของราคาก่อนภาษีไม่ใช่ทั้งห้าง"),
+"vi": dict(h="Công ty hoàn thuế / ứng dụng", jtax="Việc hoàn thuế do <strong>{op}</strong> xử lý. Không cần cài ứng dụng: quét mã QR trên hóa đơn, đăng ký hộ chiếu và cách nhận tiền trên trang web của công ty trong vòng 180 ngày sau khi mua. Đăng ký ở trang của công ty khác sẽ không được xử lý. Hoàn qua thẻ hoặc ví điện tử; nhận tiền mặt tại sân bay mất thêm phí.",
+ jprefund="Việc hoàn thuế do <strong>{op}</strong> xử lý (thông tin công khai). Quét mã QR trên hóa đơn và đăng ký trên trang web của công ty trong vòng 200 ngày sau khi mua; không cần ứng dụng riêng của cửa hàng. Chuyển vào thẻ/ứng dụng có thể mất thêm phí chuyển tiền ngoài phí ở bảng trên.",
+ globalblue="Việc hoàn thuế do <strong>{op}</strong> xử lý (thông tin công khai; trang chính thức của cửa hàng không nêu tên công ty). Đăng ký tại quầy miễn thuế ngay ngày mua, thẻ phải cùng tên với hộ chiếu, và làm theo hướng dẫn QR/email trên chứng từ hoàn thuế. Số tiền bị trừ được in trên chứng từ.",
+ varies="Công ty hoàn thuế <strong>khác nhau theo chi nhánh và gian hàng</strong>: thông tin công khai cho thấy một số khu vực (như Okinawa) dùng Planet (Global Tax Free), một số gian hàng dùng JPrefund. Không có một ứng dụng hoàn thuế AEON thống nhất: quét mã QR trên hóa đơn và đăng ký với công ty ghi trên hóa đơn. Mức 1,5% giá trước thuế không áp dụng cho toàn bộ trung tâm."),
+"id": dict(h="Perusahaan pengembalian / aplikasi", jtax="Pengembalian ditangani oleh <strong>{op}</strong>. Tidak ada aplikasi yang perlu dipasang: pindai QR pada struk, daftarkan paspor dan cara pengembalian di situs operator dalam 180 hari setelah pembelian. Mendaftar di situs perusahaan lain tidak akan diproses. Dibayar ke kartu atau pembayaran seluler; tunai di bandara dikenai biaya tambahan.",
+ jprefund="Pengembalian ditangani oleh <strong>{op}</strong> (informasi publik). Pindai QR pada struk dan daftar di situs operator dalam 200 hari setelah pembelian; tidak perlu aplikasi toko terpisah. Transfer ke kartu/aplikasi mungkin dikenai biaya transfer di atas biaya pada tabel.",
+ globalblue="Pengembalian ditangani oleh <strong>{op}</strong> (informasi publik; halaman resmi toko tidak menyebut nama operator). Daftar di konter bebas pajak pada hari pembelian dengan kartu atas nama yang sama dengan paspor, lalu ikuti petunjuk QR/email pada dokumen pengembalian. Jumlah potongan tercetak pada dokumen.",
+ varies="Operator pengembalian <strong>berbeda menurut cabang dan tenant</strong>: informasi publik menyebut Planet (Global Tax Free) di beberapa wilayah (mis. Okinawa), sebagian tenant memakai JPrefund. Tidak ada satu aplikasi pengembalian AEON: pindai QR pada struk dan daftar ke operator yang tertulis di struk. Tarif 1,5% harga sebelum pajak bukan untuk seluruh mal."),
+}
+
 STYLE = """:root{--bg:#f6f0e2;--surface:#fffdf6;--ink:#28201a;--muted:#6e6050;--line:#ddd0b8;--accent:#b93a2b;--navy:#26436b}
 @media(prefers-color-scheme:dark){:root{--bg:#171310;--surface:#221c16;--ink:#f3ead8;--muted:#bfae94;--line:#4a3b29;--accent:#e0684f;--navy:#9db8d9}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai","Noto Sans",sans-serif;line-height:1.7}
@@ -388,6 +436,11 @@ def render(st, lang, l10n, all_stores, addresses=None):
         parts.append(f"<p class=\"meta\">{at['addr_note']}</p>")
         addr_html = "".join(parts)
     note_html = f"<h2>{t['note_h']}</h2><p>{html.escape(note)}</p>" if note else ""
+    op_html = ""
+    if st["id"] in OPERATORS:
+        op_name, op_kind = OPERATORS[st["id"]]
+        ot = OP_T[lang]
+        op_html = f"<h2>{ot['h']}</h2><p>{ot[op_kind].format(op=op_name)}</p>"
     disc_html = f"<h2>{t['coupon_h']}</h2><p>{html.escape(disc)}</p>" if disc and disc != "—" else ""
     return f"""<!doctype html>
 <html lang="{HREFLANG[lang]}">
@@ -421,7 +474,7 @@ def render(st, lang, l10n, all_stores, addresses=None):
 <h2>{t['table_h']}</h2>
 <table><tr><th>{t['col_amt']}</th><th>{t['col_tax']}</th><th>{t['col_fee']}</th><th>{t['col_back']}</th></tr>{rows}</table>
 <p class="meta">{t['table_note']}</p>
-{disc_html}{note_html}{addr_html}
+{disc_html}{note_html}{op_html}{addr_html}
 <div class="cta"><strong>{t['cta_text']}</strong><br><a href="/?lang={lang}">{t['cta']}</a></div>
 <h2>{t['steps_h']}</h2>
 <ol>{steps}</ol>
