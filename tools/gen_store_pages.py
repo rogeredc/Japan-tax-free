@@ -15,8 +15,14 @@ L10N_KEY = {"zh-cn": "cn", "ko": "ko", "ja": "ja", "th": "th", "vi": "vi", "id":
 CHECKED = "2026-12-13"
 AMOUNTS = [11000, 33000, 55000, 110000]
 
-KKDAY_ESIM = "https://www.kkday.com/en/product/productlist/A03-001?cid=28766"
-KKDAY_AIRPORT = "https://www.kkday.com/en/product/productlist/A01-003?cid=28766"
+# Real product pages (verified 2026-12-20); old category list landed on
+# empty search and airport list returned 404.
+KKDAY_ESIM_ZH = "https://www.kkday.com/zh-tw/product/263150?cid=28766"
+KKDAY_ESIM_EN = "https://www.kkday.com/en/product/137689?cid=28766"
+KKDAY_AIRPORT = "https://www.kkday.com/en/product/147371?cid=28766"
+
+def kkday_esim(lang):
+    return KKDAY_ESIM_ZH if lang in ("zh-tw", "zh-cn") else KKDAY_ESIM_EN
 KLOOK = "https://affiliate.klook.com/redirect?aid=147794&aff_adid=1641958&k_site=https%3A%2F%2Fwww.klook.com%2F"
 
 # Template strings per language. {name} {fee} placeholders.
@@ -480,7 +486,7 @@ def render(st, lang, l10n, all_stores, addresses=None):
 <ol>{steps}</ol>
 <p><strong>{t['popular']}:</strong> {popular}</p>
 <div class="slot"><strong>{t['trip']}</strong><br>
-<a href="{KKDAY_ESIM}" target="_blank" rel="noopener sponsored">{t['esim']}</a><br>
+<a href="{kkday_esim(lang)}" target="_blank" rel="noopener sponsored">{t['esim']}</a><br>
 <a href="{KKDAY_AIRPORT}" target="_blank" rel="noopener sponsored">{t['airport']}</a><br>
 <a href="{KLOOK}" target="_blank" rel="noopener sponsored">{t['klook']}</a></div>
 <footer>{t['footer']}</footer>

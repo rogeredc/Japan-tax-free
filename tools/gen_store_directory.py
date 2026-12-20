@@ -7,7 +7,7 @@ Rerunnable: python3 tools/gen_store_directory.py
 import html, json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from gen_store_pages import (LANGS, HREFLANG, T, STYLE, CHECKED, KKDAY_ESIM,
+from gen_store_pages import (LANGS, HREFLANG, T, STYLE, CHECKED, kkday_esim,
                              KKDAY_AIRPORT, KLOOK, load_data, fee_text,
                              store_name, PUB, ROOT)
 
@@ -111,7 +111,7 @@ def render_dir(lang, stores, l10n):
 <table><tr><th>{html.escape(d['all'])}</th><th>{t['fee_h']}</th></tr>{rows}</table>
 <p class="meta">{t['table_note']}</p>
 <div class="slot"><strong>{t['trip']}</strong><br>
-<a href="{KKDAY_ESIM}" target="_blank" rel="noopener sponsored">{t['esim']}</a><br>
+<a href="{kkday_esim(lang)}" target="_blank" rel="noopener sponsored">{t['esim']}</a><br>
 <a href="{KKDAY_AIRPORT}" target="_blank" rel="noopener sponsored">{t['airport']}</a><br>
 <a href="{KLOOK}" target="_blank" rel="noopener sponsored">{t['klook']}</a></div>
 <footer>{t['footer']}</footer>
